@@ -90,6 +90,11 @@ The authors of arXiv 2606.29493 audit five Lean theorem-proving benchmarks and r
 4. Was a cross-check against an independent formalisation of the claim, or a hand check of special cases, made?
 5. What is the denominator behind an "AI-discovered" claim (attempts, failures, human edits), and where does the proof live (in the tree, or behind a pointer)?
 6. Are the logged checks complete at the time of the announcement?
+7. **Smoke Test for Audits** (run in minutes, no proof-reading required; draws on A.6, A.11, A.14 and A.15's unfinished "seeded-fault control" idea lead below):
+   1. Pick one load-bearing statement in the export (a headline theorem's conclusion is enough).
+   2. Change one symbol in it that a trivial text edit can flip without touching any proof term — a comparison operator (`≤`→`<`), a quantifier, or a hypothesis's sign — then re-run the same checker(s) the claim relies on.
+   3. Confirm the checker rejects the mutated statement, with a visible mismatch, not a silent pass or a crash. Restore the original before drawing any conclusion.
+   A checker that accepts the mutation, or that cannot be re-run this way at all (A.14), has not demonstrated it can fail — see A.15.
 
 ## 9. Limitations: what this does and does not establish
 
@@ -204,7 +209,7 @@ By layer (section 2):
 
 *Idea leads and a rebuild.* Falsifiability and the asymmetry between verifying a universal claim and refuting it with one counter-instance are Popper's (passages checked in the Stanford Encyclopedia entry on Karl Popper); the severity of a test, meaning how probable it is that the test would have detected the error, is Mayo's (*Statistical Inference as Severe Testing*, Cambridge University Press, 2018; bibliographic record checked, text not read). These are leads; the following is derived from the definitions. Let H be the claim, and suppose a test passes with probability 1 when H holds and with probability q when H is false. A pass multiplies the odds of H by 1/q, so q = 1 (a test that passes whatever the truth) has no force; condition (3) is q < 1. For k tests the multiplier is 1/P(all pass | H false), and when the tests share a pass-through path (positive dependence) P(all pass | H false) exceeds the product of the q's, so such tests add less than their product; condition (2) restores the product. A failure gives P(H | fail) = 0 in this model, and no number of passes with q > 0 raises P(H | passes) to 1 unless the prior was 1: contact refutes and cannot confirm. Condition (1) is needed for "H is false" to have a meaning, and (4) states how many tests and what range. Numeric check: `lean_verification_layers_v1_replication/idea_leads_rebuild/`.
 
-*Three questions to put to any claim of "verified".* What is its intended function, and who stated it? What input independent of the producer could have made the test fail, and did it run? What is the breadth? The cheapest additions here are a seeded-fault control at the statement level (a known-false variant of each headline statement that the pipeline must not accept), a statement written independently with an equivalence proof, and dated counterexample-search results cited with their breadth.
+*Three questions to put to any claim of "verified".* What is its intended function, and who stated it? What input independent of the producer could have made the test fail, and did it run? What is the breadth? The cheapest additions here are a seeded-fault control at the statement level (a known-false variant of each headline statement that the pipeline must not accept — §8 item 7 gives this as a runnable protocol), a statement written independently with an equivalence proof, and dated counterexample-search results cited with their breadth.
 
 *Limits.* A candidate description from a few cases and one reader; offered as a separate axis beside the layers, not an eighth layer. Contact tests for a universal claim cannot confirm it. The criterion needs the intended function stated first, and nothing in this draft supplies that for any proof discussed. Nothing here says a proof is right or wrong.
 
