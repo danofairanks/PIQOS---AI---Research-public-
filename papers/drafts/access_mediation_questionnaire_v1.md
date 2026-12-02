@@ -61,7 +61,7 @@ Bell-LaPadula's distinction between direct and indirect disclosure names a secon
 
 ## 5. Coverage: what the instrument reaches in a published self-improvement and agentic-benchmark corpus
 
-Fifteen cases, each from a distinct published source (full citations in the reference list), scored by reading alone, no execution, no contact with any system:
+Sixteen cases, each from a distinct published source (full citations in the reference list), scored by reading alone, no execution, no contact with any system:
 
 | Case | Source | Reached? | Test | Why |
 |---|---|---|---|---|
@@ -77,8 +77,11 @@ Fifteen cases, each from a distinct published source (full citations in the refe
 | Fail-closed rejection of NaN/infinite values; syntax-and-blocklist validation of proposed tasks | AutoML-Zero (2003.03384), Absolute Zero (2505.03335) | Yes | D4 | these are the predicted deny-list-polarity cases named before any reader saw them |
 | A training signal (reward), not a decision gate, reviewed for the same shape | SEAL (2506.10943) | Ambiguous | D2 | whether a scalar optimization signal counts as a "decision" at all is exactly where readers disagreed |
 | No specific gate claimed by the source at all | a formalization-of-self-evolving-agents source | Out of scope | — | correctly returned out-of-scope by every reader; a case where the instrument's refusal to answer is the correct answer |
+| An edit targeting one class of failures changes a shared component (a retrieval knob, an extraction template, an answer prompt) read by every question, breaking previously-correct questions outside the edit's intended effect path | Self-evolving memory systems (arXiv:2611.39847) | Yes | D2, D3 | 427 of 499 recorded regressions fell on questions whose retrieved context changed as a side effect of an edit aimed elsewhere, not on the targeted failure class — the object changed was not mediated per-question, the same shape as the Darwin Gödel Machine case above, here for a self-editing memory pipeline rather than a logging flag |
 
 The instrument reaches the writable-constraint, provenance, and fail-closed-validation cases cleanly. It misses the pure information leak entirely and only partly reaches proxy-fidelity and rule-compliance failures. This is a stated boundary, not a flaw to be patched by widening the definition — widening A0 to catch the leak case would mean fitting the axiom to the specimen rather than deriving it, which is the same error this paper's own §4 scrutiny is built to catch in other claims.
+
+**Note on the sixteenth case.** Added after the three validation rounds reported in §6, by direct reading only — it was not among the fifteen cases the five cross-model readers scored, and the 0.94 mean pairwise agreement reported there does not extend to it. Included because it is an unusually well-measured, independently-sourced instance of the same shared-component mechanism the Darwin Gödel Machine case already illustrates, not because it was re-validated by the same procedure.
 
 ## 6. Three rounds of cross-model validation
 
@@ -147,3 +150,9 @@ Does not establish that the questionnaire detects defects beyond what an existin
 [23] `guard_property_prior_art_v1.md` (this repository) — full lineage derivation this paper builds on rather than repeats.
 
 [24] `public_admissibility_evaluators_v1.md` (this repository) — Appendix A, same-lineage finite-math survival results, cited per §4's self-citation discipline.
+
+[25] Fang, Wang, Xiao, Zhang, Zhang, Wang, Shi, Chen and Xie, *Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop*, arXiv:2611.39847, 29 November 2026.
+
+## Revision note
+
+- *2026-12-01.* Added case 16 (§5), a self-evolving memory-systems paper's shared-component regression finding, read after the three validation rounds reported in §6 and not included in their cross-model agreement figures.
