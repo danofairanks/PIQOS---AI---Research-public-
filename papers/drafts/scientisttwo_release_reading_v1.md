@@ -1,6 +1,6 @@
 # Reading a Verification Claim Against Its Own Tables: A Public Release of 86 Machine-Written Papers
 
-**Draft v1.1 for review. Not peer reviewed; may be revised or withdrawn.**
+**Draft v1.3 for review. Not peer reviewed; may be revised or withdrawn.**
 
 **Scope of naming.** The objects examined are one public preprint, "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI" (arXiv 2609.19644v1, dated 2026-09-18, affiliation line "Google Cloud AI Research / University of Waterloo"), the project site and public repository that accompany it (`scientist-two.github.io`, GitHub organisation `scientist-two`), and 37 of the 86 machine-written papers the site hosts. The organisation is named as the release names itself. No individual is named, no intent is attributed, and nothing here is a statement about how the release was produced beyond what it says. The seven generated papers are anonymous and are identified by the method name in their titles.
 
@@ -168,6 +168,50 @@ The first version of this draft preregistered a 30-paper extension with the pred
 3. **Explained mismatches.** Any counted mismatch explained in an appendix not read is moved to "explained" and reported.
 4. **Not comparable to the release's success rate.** The release's 80.4% is a rate of beating a baseline; a mismatch rate is a different quantity, and the two are not to be set against each other.
 
+## 10b. Twelve-week check (2026-12-07): nothing has changed, and the one external critique traces to a dead link
+
+The preprint resurfaced in social-media reposts in early December 2026, about twelve weeks after its
+September posting, prompting this check of whether anything material had changed since v1.2. It had not.
+
+- **arXiv 2609.19644 is still v1** (submitted 2026-09-17 UTC; the submission history shows no v2). No
+  author correction, erratum, or response to any criticism was found.
+- **The project repository's latest commit is still 2026-09-18** — before this draft's v1 was even written.
+  It remains a static site holding 86 PDFs under `generated-papers/`, with no source code, data, review
+  scores, or audit reports added in the intervening weeks.
+- **No independent human expert review, rebuttal, or major outlet coverage was found** by search, matching
+  this draft's own finding in section 5 that the release's human evaluation (33 papers, 9 reviewers) favours
+  the human-authored papers on method soundness, with no third-party evaluation added since.
+- **The one apparent external critique checked turns out to restate this draft's own finding, not add to
+  it, and its citation trail is now broken.** A Japanese-language critique document (dated 2026-09-20, three
+  days after the preprint posted, and explicitly self-labelled in its own title page as written by an AI
+  model, "Claude Fable 5.1") cites a GitHub issue, `jjakimoto/research-issues#1615`, for the claim that
+  ScientistTwo's in-loop reviewer (ScholarPeer) shows a rising accept rate across rebuttal rounds while the
+  held-out reviewer's falls — the same Goodhart-law signature this draft already reports in section 5,
+  finding 3, and section 6, Table 5 (in-loop 79.6% → 93.9%; held-out 73.5% → 69.4%). The critique document's
+  own reference list marks that GitHub issue as "AI自動生成のレビュー" (AI-auto-generated review), and states
+  plainly that the issue derives its point from the preprint's own Table 5 rather than from any independent
+  measurement. **The issue no longer resolves** (`https://github.com/jjakimoto/research-issues/issues/1615`
+  returns 404 as of this check) — a second instance, after the DeepMind `formal-papers` aggregator figures
+  checked elsewhere in this corpus's current reading, of a citation trail terminating in content that was
+  itself machine-generated and has since vanished. No correction to this draft follows from it: the
+  underlying Table 5 signature is this draft's own, independently derived from the preprint's tables
+  (section 5, finding 3), not borrowed from the now-dead issue.
+- **Landscape context not in v1.2, added here without altering any finding above.** A predecessor system,
+  "ScientistOne" (arXiv 2605.26340, same Google Cloud AI Research group, overlapping authorship including
+  Rui Meng, a "Chain-of-Evidence" framework linking claims to evidence), exists and is named by ScientistTwo
+  as the verification framework it extends; this draft had not previously located or read it, and its
+  claims are not evaluated here. A separate, unrelated evaluation paper, CRUX (arXiv 2607.27191), ran a
+  "shadow evaluation" in which original authors judged agents against their own then-unpublished NeurIPS
+  2026 submissions and reported that agents completed engineering work but made no material progress on
+  open-ended research questions — offered here only as landscape context for where automated-research
+  claims sit more broadly, not as a comparison this draft has checked against ScientistTwo's own claims.
+
+Net effect on this draft: no finding above is revised. The twelve-week gap between posting and this check
+is itself the only new fact — a claim this specific, unrebutted and unverified for this long, with its sole
+located external "critique" turning out to be another AI system restating this draft's own table reading
+and then disappearing, is weak evidence for the reading in section 7 that the community has not yet engaged
+rather than that engagement found nothing to say.
+
 ## 11. Reproduction
 
 Everything in `scientisttwo_release_reading_v1/`: `select_sample.py` (the hash rule for E), `ext30_selection.txt` (the 30 of F), `ext30_coding.jsonl` (per-paper claims checked, counted mismatch, other issues), `ext30_table.md`, `ext30_summary.py`, `pdf_keyword_scan.py` and its output, `host_table_checks.py`, `sample6_checks.py`, `specimen_checks.py` and their outputs. To repeat: clone the release's public repository, run the selection rule on `generated-papers/`, open each PDF, and transcribe the cited tables. The preprint is arXiv 2609.19644v1.
@@ -178,6 +222,11 @@ Sources: the preprint arXiv 2609.19644v1 ("ScientistTwo: Pioneering the Human Kn
 
 ## Revision log
 
+- *2026-12-07, v1.3.* Added section 10b: a twelve-week check prompted by the preprint recirculating on
+  social media. No arXiv revision, code release, or author response found. The one located external
+  critique (a GitHub issue cited by an AI-authored Japanese-language report) restates this draft's own
+  Table 5 finding rather than adding to it, and the issue itself no longer resolves. No finding revised;
+  landscape context (ScientistOne, CRUX) added without altering any claim above.
 - *2026-10-21, v1.2.* Added section 6c: one hash-selected paper read in full (predictions scored, equation and table checks). Not pooled into the rates.
 - *2026-10-21, v1.1.* Ran the preregistered 30-paper extension (section 6b): 12 of 30 with a counted mismatch, below the preregistered 60%; combined 17 of 36. Section 10 now lists what remains (human reference class, second reader). Coding conventions stated in section 4.
 - *2026-10-21, v1.* First version: preprint, site, repository listing, 86-PDF keyword scan, one specimen, six hash-selected papers.
