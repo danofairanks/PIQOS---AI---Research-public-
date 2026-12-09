@@ -1,0 +1,28 @@
+{
+  "path": "README.md",
+  "ok": true,
+  "gap_count": 1,
+  "severe_gap_count": 0,
+  "unattributed_quotes": [],
+  "uncited_statistics": [
+    {
+      "kind": "fraction_count",
+      "value": "3/4",
+      "start": 2682,
+      "end": 2685,
+      "context": "g uses the prose statements of their margins, not a re-derivation of the chart's own bars, and does not claim to have independently recomputed Figure 3/4 from their raw numbers. The paper does not evaluate models from the assisting model's developer; its own Opus-evolved-harness source-RSI arm does, an"
+    }
+  ],
+  "disclaimer": {
+    "present": true,
+    "applicable": true,
+    "word_count": 2435,
+    "min_word_count": 400,
+    "gap": false
+  },
+  "sourcing": {
+    "has_sources_statement": true,
+    "has_framework_citation": false,
+    "has_end_sourcing": true
+  }
+}
