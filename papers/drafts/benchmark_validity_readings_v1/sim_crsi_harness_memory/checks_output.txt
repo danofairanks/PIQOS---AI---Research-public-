@@ -1,0 +1,18 @@
+Table 1 deltas (CRSI minus Fresh RSI):
+  2.5 Flash: +1.0
+  3.5 Flash: +3.5
+  3.8 Flash: +1.6
+  4 Argon: -0.8
+  Paper's own text: '+3.5 on 3.5 Flash, +1.6 on 3.8 Flash, -0.8 on 4 Argon' (first generation excluded, same seed for both procedures)
+
+Table 3 recomputation:
+  Mean Start:  18.36 (printed: 18.36)
+  Mean No SIM: 19.33 (printed: 19.33)
+  Mean SIM:    21.70 (printed: 21.70)
+  Per-row deltas: [1.81, 1.81, 0.61, 5.46, 1.82, 3.64, 1.82, -0.61, 4.85, 2.42]
+  Mean delta: 2.363 (printed: +2.36; abstract: 'average of 2.36 points')
+  SIM wins 9 of 10 pairs, loses 1 (printed: '9 of 10 pairs... one pair favoring continuation without SIM by 0.61 points')
+
+  Recomputed paired t-statistic: t(9) = 4.06 (printed: t(9) = 4.06)
+  Recomputed SD of deltas: 1.842, SE: 0.582
+  Approx 95% CI (t_crit=2.262, df=9): [1.05, 3.68] (printed: [1.05, 3.68])
