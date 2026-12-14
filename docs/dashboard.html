@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repository dashboard — PIQOS AI Research (Public)</title>
+<meta name="description" content="Static snapshot of the PIQOS research repository: commit and paper counts, files per area, and a grid of the 10 tools against the 28 published papers and 2 protocols.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 64px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0 8px; }
+  .kpi { border: 1px solid #d8dee8; border-radius: 10px; padding: 12px 14px; background: #fbfcfe; }
+  .kpi .n { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .kpi .k { display: block; font-size: 13px; color: #4a5568; margin-top: 4px; }
+  .card { border: 1px solid #d8dee8; border-radius: 12px; padding: 16px 18px; margin: 18px 0; background: #fff; }
+  .card h2 { margin: 0 0 4px; font-size: 18px; }
+  .card .src { margin: 0 0 14px; font-size: 12px; color: #6b7280; }
+  .row { display: grid; grid-template-columns: 180px 1fr 56px; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+  .row .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .track { background: #eef2f7; border-radius: 4px; height: 12px; overflow: hidden; }
+  .row .fill { display: block; height: 100%; background: #3b6fb6; }
+  .row .fill.zero { background: #c9d2df; }
+  .row .val { text-align: right; font-variant-numeric: tabular-nums; color: #374151; }
+  .cols { display: flex; gap: 14px; align-items: end; height: 210px; border-bottom: 1px solid #d8dee8; padding-top: 8px; }
+  .col { flex: 1 1 0; display: flex; flex-direction: column; justify-content: end; align-items: center; height: 100%; }
+  .col .stack { display: flex; align-items: end; gap: 4px; height: 100%; width: 100%; justify-content: center; }
+  .col .b1 { display: block; width: 42%; background: #3b6fb6; border-radius: 3px 3px 0 0; }
+  .col .b2 { display: block; width: 22%; background: #e0a03a; border-radius: 3px 3px 0 0; }
+  .col .axis { font-size: 11px; color: #6b7280; margin-top: 6px; white-space: nowrap; }
+  .legend { font-size: 12px; color: #4a5568; margin-top: 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 12px; }
+  table.grid { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.grid th, table.grid td { border-bottom: 1px solid #e5eaf1; padding: 5px 4px; text-align: center; }
+  table.grid th { font-weight: 600; color: #374151; }
+  table.grid th.tool { font-size: 10px; line-height: 1.15; writing-mode: vertical-rl; transform: rotate(180deg); height: 108px; vertical-align: bottom; }
+  table.grid td.doc, table.grid th.doc { text-align: left; min-width: 240px; }
+  table.grid td.kind { color: #6b7280; font-size: 11px; }
+  table.grid td.cell { font-variant-numeric: tabular-nums; color: #9aa4b2; }
+  table.grid td.cell.on { background: #dbe7f7; color: #1e4c8a; font-weight: 700; }
+  table.grid td.total { font-weight: 700; color: #374151; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5eaf1; border-radius: 10px; }
+  .note { font-size: 12px; color: #6b7280; }
+  .missing li { font-size: 13px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="index.html">PIQOS AI Research (Public)</a>
+    <nav class="site-nav">
+      <a href="index.html">Index</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="scan.html">Scan a Paper</a>
+      <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-">Repository</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Repository dashboard</h1>
+  <p class="note">Counts for the public repository on 14 December 2026, from a clone of branch
+  <code>Main</code> at commit <code>d1b8ff7</code> and from the GitHub API. A static snapshot:
+  no numbers change on this page.</p>
+
+  <h2>Headline counts</h2>
+  <div class="kpis">
+<div class="kpi"><span class="n">592</span><span class="k">Commits, all time</span></div><div class="kpi"><span class="n">12</span><span class="k">Commits, latest week</span></div><div class="kpi"><span class="n">28</span><span class="k">Published papers</span></div><div class="kpi"><span class="n">10</span><span class="k">Tools</span></div><div class="kpi"><span class="n">560</span><span class="k">Test functions in tools</span></div><div class="kpi"><span class="n">18</span><span class="k">Case studies</span></div><div class="kpi"><span class="n">1,515</span><span class="k">Tracked files</span></div><div class="kpi"><span class="n">1</span><span class="k">Stars</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Commits per week</h2>
+    <p class="src">Source: git log on the clone, weeks starting Monday.</p>
+<div class="row"><span class="lbl">Jul 27</span><span class="track"><span class="fill" style="width:72.4%"></span></span><span class="val">63</span></div>
+<div class="row"><span class="lbl">Aug 3</span><span class="track"><span class="fill" style="width:36.8%"></span></span><span class="val">32</span></div>
+<div class="row"><span class="lbl">Aug 10</span><span class="track"><span class="fill" style="width:9.2%"></span></span><span class="val">8</span></div>
+<div class="row"><span class="lbl">Aug 17</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">87</span></div>
+<div class="row"><span class="lbl">Aug 24</span><span class="track"><span class="fill" style="width:19.5%"></span></span><span class="val">17</span></div>
+<div class="row"><span class="lbl">Aug 31</span><span class="track"><span class="fill" style="width:25.3%"></span></span><span class="val">22</span></div>
+<div class="row"><span class="lbl">Sep 7</span><span class="track"><span class="fill" style="width:10.3%"></span></span><span class="val">9</span></div>
+<div class="row"><span class="lbl">Sep 14</span><span class="track"><span class="fill" style="width:24.1%"></span></span><span class="val">21</span></div>
+<div class="row"><span class="lbl">Sep 21</span><span class="track"><span class="fill" style="width:78.2%"></span></span><span class="val">68</span></div>
+<div class="row"><span class="lbl">Sep 28</span><span class="track"><span class="fill" style="width:50.6%"></span></span><span class="val">44</span></div>
+<div class="row"><span class="lbl">Oct 5</span><span class="track"><span class="fill" style="width:49.4%"></span></span><span class="val">43</span></div>
+<div class="row"><span class="lbl">Oct 12</span><span class="track"><span class="fill" style="width:34.5%"></span></span><span class="val">30</span></div>
+<div class="row"><span class="lbl">Oct 19</span><span class="track"><span class="fill" style="width:25.3%"></span></span><span class="val">22</span></div>
+<div class="row"><span class="lbl">Oct 26</span><span class="track"><span class="fill" style="width:29.9%"></span></span><span class="val">26</span></div>
+<div class="row"><span class="lbl">Nov 2</span><span class="track"><span class="fill" style="width:3.4%"></span></span><span class="val">3</span></div>
+<div class="row"><span class="lbl">Nov 9</span><span class="track"><span class="fill" style="width:54.0%"></span></span><span class="val">47</span></div>
+<div class="row"><span class="lbl">Nov 16</span><span class="track"><span class="fill" style="width:11.5%"></span></span><span class="val">10</span></div>
+<div class="row"><span class="lbl">Nov 23</span><span class="track"><span class="fill" style="width:18.4%"></span></span><span class="val">16</span></div>
+<div class="row"><span class="lbl">Nov 30</span><span class="track"><span class="fill" style="width:13.8%"></span></span><span class="val">12</span></div>
+<div class="row"><span class="lbl">Dec 7</span><span class="track"><span class="fill" style="width:13.8%"></span></span><span class="val">12</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Commits and new published papers per month</h2>
+    <p class="src">Source: git log by month, and the first commit date of each file in
+    <code>papers/published</code>.</p>
+    <div class="cols">
+<div class="col"><span class="stack"><span class="b1" style="height:24.0%" title="41 commits"></span><span class="b2" style="height:11.7%" title="2 new papers (shown x10)"></span></span><span class="axis">Jul 2026</span></div>
+<div class="col"><span class="stack"><span class="b1" style="height:100.0%" title="171 commits"></span><span class="b2" style="height:40.9%" title="7 new papers (shown x10)"></span></span><span class="axis">Aug 2026</span></div>
+<div class="col"><span class="stack"><span class="b1" style="height:71.3%" title="122 commits"></span><span class="b2" style="height:35.1%" title="6 new papers (shown x10)"></span></span><span class="axis">Sep 2026</span></div>
+<div class="col"><span class="stack"><span class="b1" style="height:92.4%" title="158 commits"></span><span class="b2" style="height:64.3%" title="11 new papers (shown x10)"></span></span><span class="axis">Oct 2026</span></div>
+<div class="col"><span class="stack"><span class="b1" style="height:46.2%" title="79 commits"></span><span class="b2" style="height:5.8%" title="1 new papers (shown x10)"></span></span><span class="axis">Nov 2026</span></div>
+<div class="col"><span class="stack"><span class="b1" style="height:12.3%" title="21 commits"></span><span class="b2" style="height:5.8%" title="1 new papers (shown x10)"></span></span><span class="axis">Dec 2026</span></div>
+    </div>
+    <p class="legend"><i style="background:#3b6fb6"></i>commits
+    <i style="background:#e0a03a"></i>new papers (drawn at ten times their count, so 11 papers fills the same height as 110 commits)</p>
+  </div>
+
+  <div class="card">
+    <h2>Tracked files per area</h2>
+    <p class="src">Source: file counts per top-level folder in the clone.</p>
+<div class="row"><span class="lbl">papers/drafts</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">1,245</span></div>
+<div class="row"><span class="lbl">tools</span><span class="track"><span class="fill" style="width:14.7%"></span></span><span class="val">183</span></div>
+<div class="row"><span class="lbl">papers/published</span><span class="track"><span class="fill" style="width:2.6%"></span></span><span class="val">32</span></div>
+<div class="row"><span class="lbl">case_studies</span><span class="track"><span class="fill" style="width:1.5%"></span></span><span class="val">19</span></div>
+<div class="row"><span class="lbl">root and .github</span><span class="track"><span class="fill" style="width:1.4%"></span></span><span class="val">17</span></div>
+<div class="row"><span class="lbl">docs</span><span class="track"><span class="fill" style="width:1.2%"></span></span><span class="val">15</span></div>
+<div class="row"><span class="lbl">protocols</span><span class="track"><span class="fill" style="width:0.2%"></span></span><span class="val">2</span></div>
+<div class="row"><span class="lbl">skills</span><span class="track"><span class="fill" style="width:0.1%"></span></span><span class="val">1</span></div>
+<div class="row"><span class="lbl">audits</span><span class="track"><span class="fill" style="width:0.1%"></span></span><span class="val">1</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Papers that name each tool</h2>
+    <p class="src">Source: each of the 10 folder names in <code>tools/</code> searched in all 28 files in
+    <code>papers/published</code> and both files in <code>protocols</code>.</p>
+<div class="row"><span class="lbl">bifp</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">10</span></div>
+<div class="row"><span class="lbl">basin_depth</span><span class="track"><span class="fill" style="width:80.0%"></span></span><span class="val">8</span></div>
+<div class="row"><span class="lbl">paper_rigor</span><span class="track"><span class="fill" style="width:50.0%"></span></span><span class="val">5</span></div>
+<div class="row"><span class="lbl">verification_lint</span><span class="track"><span class="fill" style="width:50.0%"></span></span><span class="val">5</span></div>
+<div class="row"><span class="lbl">attractor_scan</span><span class="track"><span class="fill" style="width:40.0%"></span></span><span class="val">4</span></div>
+<div class="row"><span class="lbl">debasinizer</span><span class="track"><span class="fill" style="width:30.0%"></span></span><span class="val">3</span></div>
+<div class="row"><span class="lbl">case_scaffold</span><span class="track"><span class="fill zero" style="width:0.0%"></span></span><span class="val">0</span></div>
+<div class="row"><span class="lbl">hedge_dogwhistle</span><span class="track"><span class="fill zero" style="width:0.0%"></span></span><span class="val">0</span></div>
+<div class="row"><span class="lbl">research_mcp</span><span class="track"><span class="fill zero" style="width:0.0%"></span></span><span class="val">0</span></div>
+<div class="row"><span class="lbl">rigor_cosplay</span><span class="track"><span class="fill zero" style="width:0.0%"></span></span><span class="val">0</span></div>
+  </div>
+
+  <h2>Tool coverage grid</h2>
+  <p class="note">One row per published paper or protocol, one column per tool. <strong>1</strong> means the
+  tool's name appears in that file. 16 of the 30 files name a tool; four tools are named by nothing:
+  <code>case_scaffold</code>, <code>hedge_dogwhistle</code>, <code>research_mcp</code> and
+  <code>rigor_cosplay</code>. A mark reads a name, not a run of that tool. Mentions in case studies, docs
+  and tool READMEs are not counted.</p>
+<div class="table-scroll">
+<table class="grid"><thead><tr><th class="doc">Paper or protocol</th><th class="kind">Kind</th><th class="tool">attractor_scan</th><th class="tool">basin_depth</th><th class="tool">bifp</th><th class="tool">case_scaffold</th><th class="tool">debasinizer</th><th class="tool">hedge_dogwhistle</th><th class="tool">paper_rigor</th><th class="tool">research_mcp</th><th class="tool">rigor_cosplay</th><th class="tool">verification_lint</th><th class="tool">Total</th></tr></thead><tbody><tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/jagged_judges_meta_protocol_grounding_v1.md">External Grounding: Jagged Judges v1</a></td><td class="kind">Paper</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell total">4</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/jagged_judges_meta_protocol_grounding_v2.md">External Grounding: Jagged Judges v2</a></td><td class="kind">Paper</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell total">4</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/laundered_vocabulary_v1.md">Laundered Vocabulary</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell total">4</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/execution_gate_channel_collapse_v1.md">Execution-Gate Channel Collapse</a></td><td class="kind">Paper</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell total">3</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/validation_that_can_fail_v1.md">Validation That Can Fail</a></td><td class="kind">Paper</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell total">3</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v1.md">Basin Attractors v1</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v2.md">Basin Attractors v2</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v3.md">Basin Attractors v3</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v4.md">Basin Attractors v4</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v5.md">Basin Attractors v5</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v6.md">Basin Attractors v6</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v7.md">Basin Attractors v7</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v8.md">Basin Attractors v8</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell on">1</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">2</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/protocols/elaboration_drift_prevalence_protocol_v1.md">Elaboration-Drift Prevalence (v1.3)</a></td><td class="kind">Protocol</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">1</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/protocols/noether_coherence_test_protocol_v1.md">Noether-Temporal Coherence Test (v1.0)</a></td><td class="kind">Protocol</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">1</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/mission_premise_v1.md">The Mission Premise</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell on">1</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">1</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/before_you_adopt_a_governance_packet_twenty_tests_v1.md">Before You Adopt a Governance Packet</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/closed_path_confirmation_v1.md">Closed-Path Confirmation</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/governance_packets_levels_depth_twenty_tests_v1.md">Governance Packets v1</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/governance_packets_levels_depth_twenty_tests_v2.md">Governance Packets v2</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/model_collapse_vs_alignment_failure_v1.md">Model Collapse Is Not Alignment Failure</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/rsi_gate_audit_preregistered_predictions_v1.md">RSI Gate Audit: Preregistered Predictions</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/rsi_gate_audit_results_v1.md">RSI Gate Audit: Results</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/substrate_binding_deficit_v1.md">Substrate Binding Deficit</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/governance_binding_axiom_v1.md">The Binding Problem v1</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/governance_binding_axiom_v2.md">The Binding Problem v2</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/conjecture_tracker_v1.md">The Conjecture Tracker</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/ai_generated_csam_deepfake_scale_v1.md">The Deepfake-CSAM Convergence</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/mirror_test_v1.md">The Mirror Test</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr>
+<tr><td class="doc"><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/continuity_weighted_caring_risk_aversion_exclusion_v1.md">The Risk-Aversion Exclusion</a></td><td class="kind">Paper</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell">0</td><td class="cell total">0</td></tr></tbody></table>
+</div>
+
+  <div class="card">
+    <h2>Not on this page</h2>
+    <p class="src">These parts of the full dashboard need data that is not in this static page yet.</p>
+    <ul class="missing">
+      <li><strong>Draft gate:</strong> 66 draft entries, 50 ready and 16 not ready.</li>
+      <li><strong>Promotion backlog:</strong> 30 ready drafts, none published, waited 0 to 130 days.</li>
+      <li><strong>Claim ledger:</strong> 18 papers, one row each.</li>
+      <li><strong>Confidence map:</strong> 9 of 18 papers state neither an evidence tier nor a defeat condition.</li>
+      <li><strong>Links and CI:</strong> 320 Markdown files, 2 local links that miss, 375 workflow runs, 13 failed.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
