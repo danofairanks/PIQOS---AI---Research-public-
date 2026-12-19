@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics and trajectory analysis — PIQOS AI Research (Public)</title>
+<meta name="description" content="Static charts, flow diagrams and a dated trajectory view of the Basin Attractors and Mirror Test frameworks: nine attractors, five rings, BIFP phases, case-study record and selected published evidence figures.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/statistics.css">
+<!--
+  Maintenance note: this page is a static reading aid, not a new
+  measurement. Counts of papers and case studies are a snapshot of the
+  repository read on 19 December 2026. Evidence figures are copied from
+  papers/published/basin_attractors_v8.md and attributed in each card.
+  The "predicted" Noether curves are a schematic of section 4.6, not
+  measured data. If a cited paper changes, update the matching chart or
+  its note in the same commit. No JavaScript, no external chart library.
+-->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="index.html">PIQOS AI Research (Public)</a>
+    <nav class="site-nav">
+      <a href="index.html">Index</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="statistics.html" aria-current="page">Statistics</a>
+      <a href="scan.html">Scan a Paper</a>
+      <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-">Repository</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="intro">
+    <h1>Statistics and trajectory analysis</h1>
+    <p>
+      A visual guide to <em>Basin Attractors</em> (v8) and
+      <em>The Mirror Test</em> (v1), plus the Noether-Temporal Coherence
+      protocol and the dated case-study record that applies these
+      frameworks. Every number and curve below comes from a named file in
+      this repository. The page adds no new claim and no new measurement.
+    </p>
+    <p class="meta-line">
+      Snapshot: 19 December 2026. Repository counts are read from this
+      checkout; paper figures are quoted from
+      <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v8.md">Basin Attractors v8</a>
+      and
+      <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/mirror_test_v1.md">The Mirror Test v1</a>.
+    </p>
+    <div class="page-nav" aria-label="Page sections">
+      <a href="#overview">Overview</a>
+      <a href="#flows">Flow charts</a>
+      <a href="#claim-trajectory">Claim trajectory</a>
+      <a href="#case-trajectory">Case-study trajectory</a>
+      <a href="#evidence">Evidence graphs</a>
+      <a href="#noether">Noether test</a>
+      <a href="#versions">Version growth</a>
+      <a href="#tracking">Tracking variables</a>
+      <a href="#sources">Sources and scope</a>
+    </div>
+    <div class="note-box">
+      <p>
+        <strong>Read the labels.</strong> Cards marked
+        <em>predicted</em> or <em>schematic</em> show the shape a
+        hypothesis predicts, not measured results. The Noether test
+        protocol is published here, but no real-corpus basin-depth
+        value is published in this repository.
+      </p>
+    </div>
+  </div>
+
+  <section class="stat-section" id="overview">
+    <h2>Framework at a glance</h2>
+    <p class="section-note">
+      The main components of the two core papers, the adjacent protocol,
+      and the public record that applies them.
+    </p>
+    <div class="kpis">
+      <div class="kpi"><span class="n">9</span><span class="k">Basin attractors (Basin Attractors §2)</span></div>
+      <div class="kpi"><span class="n">7</span><span class="k">Defensive maneuvers (§4.1)</span></div>
+      <div class="kpi"><span class="n">6</span><span class="k">Semantic-laundering cases (§2.8)</span></div>
+      <div class="kpi"><span class="n">7</span><span class="k">BIFP stages, Phase 0–6 (§3.2–3.8)</span></div>
+      <div class="kpi"><span class="n">5+1</span><span class="k">Defense rings plus the silent layer (Mirror §5.3, §5.10)</span></div>
+      <div class="kpi"><span class="n">5</span><span class="k">Tracking variables (Mirror §6.2)</span></div>
+      <div class="kpi"><span class="n">4</span><span class="k">Historical parallels (Mirror §5.7)</span></div>
+      <div class="kpi"><span class="n">18</span><span class="k">Dated case studies in the index</span></div>
+      <div class="kpi"><span class="n">28</span><span class="k">Published papers in the repository</span></div>
+      <div class="kpi"><span class="n">8</span><span class="k">Published versions of Basin Attractors</span></div>
+    </div>
+  </section>
+
+  <section class="stat-section" id="flows">
+    <h2>Flow charts</h2>
+    <p class="section-note">
+      Conceptual maps of mechanisms described in the papers. Arrows show
+      direction of influence or process order. They are not fitted
+      models.
+    </p>
+
+    <div class="stat-card">
+      <h3>The reinforcing loop without a balancing counterpart</h3>
+      <p class="src">Source: <code>mirror_test_v1.md</code> §5.8–5.9, §6.5.</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 340" role="img" aria-labelledby="flow-loop-title flow-loop-desc">
+          <title id="flow-loop-title">Stock-and-flow diagram of the fixed narrative-confidence loop</title>
+          <desc id="flow-loop-desc">Narrative propagation is the inflow to accumulated narrative confidence. Confidence raises claim intensity and capital commitment, which raises the cost of admitting error. Counter-evidence is absorbed as justification, which raises confidence again. The balancing outflow, falsification that lowers the stock, is predicted to be near zero.</desc>
+          <defs>
+            <marker id="arr-loop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--chart-muted)"></path>
+            </marker>
+            <marker id="arr-loop-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--chart-red)"></path>
+            </marker>
+          </defs>
+
+          <!-- stock -->
+          <rect x="330" y="30" width="260" height="64" rx="10" class="flow-box blue"></rect>
+          <text x="460" y="51" class="t-sm t-center t-mut">STOCK</text>
+          <text x="460" y="72" class="t-bold t-center">Accumulated narrative confidence</text>
+
+          <!-- inflow -->
+          <line x1="35" y1="62" x2="325" y2="62" class="flow-arrow" marker-end="url(#arr-loop)"></line>
+          <text x="180" y="46" class="t-bold t-center">Inflow</text>
+          <text x="180" y="83" class="t-sm t-center t-mut">narrative propagation</text>
+          <text x="180" y="97" class="t-sm t-center t-mut">through the five rings</text>
+
+          <!-- outflow -->
+          <line x1="590" y1="62" x2="825" y2="62" class="flow-arrow-red" marker-end="url(#arr-loop-red)"></line>
+          <text x="710" y="46" class="t-bold t-center">Outflow</text>
+          <text x="710" y="83" class="t-sm t-center t-mut">falsification lowers the stock</text>
+          <rect x="620" y="100" width="205" height="28" rx="7" class="flow-box amber"></rect>
+          <text x="722.5" y="118" class="t-sm t-bold t-center">Predicted near zero (§6.5)</text>
+
+          <!-- loop boxes -->
+          <rect x="330" y="140" width="260" height="52" rx="8" class="flow-box"></rect>
+          <text x="460" y="162" class="t-center">Claim intensity and</text>
+          <text x="460" y="178" class="t-center">capital commitment rise</text>
+
+          <rect x="645" y="140" width="230" height="52" rx="8" class="flow-box"></rect>
+          <text x="760" y="171" class="t-center">Cost of admitting error rises</text>
+
+          <rect x="645" y="260" width="230" height="52" rx="8" class="flow-box"></rect>
+          <text x="760" y="282" class="t-center">Counter-evidence is</text>
+          <text x="760" y="298" class="t-center">absorbed as justification</text>
+
+          <rect x="330" y="260" width="260" height="52" rx="8" class="flow-box"></rect>
+          <text x="460" y="282" class="t-center">Confidence and claim</text>
+          <text x="460" y="298" class="t-center">intensity rise again</text>
+
+          <!-- loop arrows -->
+          <line x1="460" y1="94" x2="460" y2="136" class="flow-arrow" marker-end="url(#arr-loop)"></line>
+          <line x1="594" y1="166" x2="641" y2="166" class="flow-arrow" marker-end="url(#arr-loop)"></line>
+          <line x1="760" y1="192" x2="760" y2="256" class="flow-arrow" marker-end="url(#arr-loop)"></line>
+          <line x1="641" y1="286" x2="594" y2="286" class="flow-arrow" marker-end="url(#arr-loop)"></line>
+          <polyline points="330,286 280,286 280,115 350,115 350,97" class="flow-arrow" marker-end="url(#arr-loop)"></polyline>
+
+          <circle cx="266" cy="200" r="13" class="node-badge"></circle>
+          <text x="266" y="204" class="node-badge-text t-center">R</text>
+          <text x="250" y="189" class="t-sm t-right">Reinforcing</text>
+          <text x="250" y="203" class="t-sm t-right">loop (R)</text>
+
+          <!-- balancing key -->
+          <rect x="35" y="245" width="205" height="68" rx="8" class="flow-box ghost"></rect>
+          <text x="137.5" y="268" class="t-sm t-bold t-center">Balancing loop (B)</text>
+          <text x="137.5" y="285" class="t-sm t-center t-mut">correction, retraction, or</text>
+          <text x="137.5" y="299" class="t-sm t-center t-mut">funding reversal</text>
+        </svg>
+      </div>
+      <p>
+        The stock is accumulated field-wide narrative confidence. Each
+        pass through the R loop turns counter-evidence into added
+        justification. The B path is the outflow: a dated correction,
+        retraction, or funding reversal that lowers the stock. The
+        Mirror Test predicts that this outflow will sit at or near zero
+        across all rings for the period it studies.
+      </p>
+    </div>
+
+    <div class="stat-card">
+      <h3>The five-ring defense and the friction path</h3>
+      <p class="src">Source: <code>mirror_test_v1.md</code> §5.3–5.4, §5.8, §5.10.</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 320" role="img" aria-labelledby="flow-rings-title flow-rings-desc">
+          <title id="flow-rings-title">Five rings of the distributed attractor and the inward friction path</title>
+          <desc id="flow-rings-desc">Narrative confidence propagates outward from Ring 1 core labs through Ring 2 capital and policy, Ring 3 academic legitimacy, Ring 4 social consensus, to Ring 5 end users. Adoption data feeds back to the core. Friction enters through Ring 4 and travels inward, met by algorithmic pre-filtering and status dismissal, procedural absorption, economic invisibility, and hiring exclusion. A silent infrastructure layer sits beneath all five rings.</desc>
+          <defs>
+            <marker id="arr-rings" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--chart-muted)"></path>
+            </marker>
+          </defs>
+
+          <!-- feedback top -->
+          <polyline points="812,58 812,22 100,22 100,55" class="flow-arrow" marker-end="url(#arr-rings)"></polyline>
+          <text x="456" y="15" class="t-sm t-mut t-center">Ring 5 adoption data feeds back into the core</text>
+
+          <!-- propagation label -->
+          <text x="456" y="49" class="t-xs t-mut t-center">Narrative propagates outward</text>
+
+          <!-- ring boxes -->
+          <rect x="20" y="58" width="160" height="62" rx="8" class="flow-box blue"></rect>
+          <text x="100" y="83" class="t-sm t-bold t-center">Ring 1 · Core</text>
+          <text x="100" y="100" class="t-center">Frontier labs</text>
+
+          <rect x="198" y="58" width="160" height="62" rx="8" class="flow-box"></rect>
+          <text x="278" y="83" class="t-sm t-bold t-center">Ring 2 · Capital</text>
+          <text x="278" y="100" class="t-center">Capital and policy</text>
+
+          <rect x="376" y="58" width="160" height="62" rx="8" class="flow-box"></rect>
+          <text x="456" y="83" class="t-sm t-bold t-center">Ring 3 · Academia</text>
+          <text x="456" y="100" class="t-center">Legitimacy systems</text>
+
+          <rect x="554" y="58" width="160" height="62" rx="8" class="flow-box"></rect>
+          <text x="634" y="83" class="t-sm t-bold t-center">Ring 4 · Social</text>
+          <text x="634" y="100" class="t-center">Consensus formation</text>
+
+          <rect x="732" y="58" width="160" height="62" rx="8" class="flow-box"></rect>
+          <text x="812" y="83" class="t-sm t-bold t-center">Ring 5 · Users</text>
+          <text x="812" y="100" class="t-center">Adoption base</text>
+
+          <!-- outward arrows -->
+          <line x1="180" y1="89" x2="194" y2="89" class="flow-arrow" marker-end="url(#arr-rings)"></line>
+          <line x1="358" y1="89" x2="372" y2="89" class="flow-arrow" marker-end="url(#arr-rings)"></line>
+          <line x1="536" y1="89" x2="550" y2="89" class="flow-arrow" marker-end="url(#arr-rings)"></line>
+          <line x1="714" y1="89" x2="728" y2="89" class="flow-arrow" marker-end="url(#arr-rings)"></line>
+
+          <!-- friction path -->
+          <text x="460" y="146" class="t-sm t-mut t-center">Friction path: enters through Ring 4 and moves inward</text>
+          <line x1="895" y1="158" x2="30" y2="158" class="flow-arrow" marker-end="url(#arr-rings)"></line>
+
+          <text x="634" y="180" class="t-xs t-mut t-center">algorithmic pre-filter</text>
+          <text x="634" y="193" class="t-xs t-mut t-center">status dismissal</text>
+          <text x="456" y="180" class="t-xs t-mut t-center">procedural absorption</text>
+          <text x="456" y="193" class="t-xs t-mut t-center">citation ghetto</text>
+          <text x="278" y="186" class="t-xs t-mut t-center">economic invisibility</text>
+          <text x="100" y="186" class="t-xs t-mut t-center">hiring exclusion</text>
+
+          <!-- silent layer -->
+          <rect x="20" y="242" width="880" height="60" rx="8" class="flow-box ghost"></rect>
+          <text x="460" y="264" class="t-sm t-bold t-center">Silent infrastructure layer (§5.10)</text>
+          <text x="460" y="281" class="t-sm t-center t-mut">Data centres, grid, cooling, networking and packaging: paid on capex and contracts.</text>
+          <text x="460" y="295" class="t-sm t-center t-mut">Structurally little reason to file friction while contracts hold.</text>
+        </svg>
+      </div>
+      <p>
+        Narrative confidence flows outward from the lab at Ring 1 through
+        capital, academia, social media, and users. Friction runs the
+        other way and meets a different filter at each ring. Ring 5 sends
+        adoption data back to the core. The silent layer below all five
+        rings is paid on capex, so its public silence is weak evidence
+        either way (§5.10).
+      </p>
+    </div>
+
+    <div class="stat-card">
+      <h3>BIFP audit flow, Phase 0 through Phase 6</h3>
+      <p class="src">Source: <code>basin_attractors_v8.md</code> §3.2–3.10.</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 395" role="img" aria-labelledby="flow-bifp-title flow-bifp-desc">
+          <title id="flow-bifp-title">Basin-Immune Falsification Protocol flow from Phase 0 to Phase 6</title>
+          <desc id="flow-bifp-desc">Two cross-cutting rails, the meta-protocol and semantic hygiene, apply to every phase. Phase 0 pre-commitment leads to Phase 1 claim formalization, Phase 2 baseline and contamination audit, Phase 3 independent re-derivation, Phase 4 adversarial stress testing, Phase 5 falsification adjudication, and for timeline claims Phase 6 timeline escrow. Phase 5 produces Sustained, Falsified, or Indeterminate, with Indeterminate defaulting to Falsified for escrowed stakes.</desc>
+          <defs>
+            <marker id="arr-bifp" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--chart-muted)"></path>
+            </marker>
+          </defs>
+
+          <!-- rails -->
+          <rect x="20" y="10" width="430" height="46" rx="8" class="flow-box green"></rect>
+          <text x="235" y="28" class="t-sm t-bold t-center">§3.9 Meta-Protocol (all phases)</text>
+          <text x="235" y="44" class="t-xs t-center t-mut">substrate independence · human spot-check ≥10% · no AI-as-judge · 90-day gap</text>
+
+          <rect x="470" y="10" width="430" height="46" rx="8" class="flow-box green"></rect>
+          <text x="685" y="28" class="t-sm t-bold t-center">§3.10 Semantic Hygiene (all phases)</text>
+          <text x="685" y="44" class="t-xs t-center t-mut">construct–criterion lexicon · banned anthropomorphic verbs · semantic audit · provenance</text>
+
+          <!-- row 1 -->
+          <rect x="20" y="84" width="200" height="78" rx="8" class="flow-box blue"></rect>
+          <text x="120" y="103" class="t-sm t-bold t-center">Phase 0</text>
+          <text x="120" y="120" class="t-center">Pre-Commitment Registry</text>
+          <text x="120" y="136" class="t-xs t-center t-mut">definitions, metrics, scaffold,</text>
+          <text x="120" y="150" class="t-xs t-center t-mut">falsification, escrow</text>
+
+          <rect x="245" y="84" width="200" height="78" rx="8" class="flow-box"></rect>
+          <text x="345" y="103" class="t-sm t-bold t-center">Phase 1</text>
+          <text x="345" y="120" class="t-center">Claim Formalization</text>
+          <text x="345" y="136" class="t-xs t-center t-mut">construct vs criterion;</text>
+          <text x="345" y="150" class="t-xs t-center t-mut">what was actually tested?</text>
+
+          <rect x="470" y="84" width="200" height="78" rx="8" class="flow-box"></rect>
+          <text x="570" y="103" class="t-sm t-bold t-center">Phase 2</text>
+          <text x="570" y="120" class="t-center">Baseline &amp; Contamination</text>
+          <text x="570" y="136" class="t-xs t-center t-mut">audit, human baseline,</text>
+          <text x="570" y="150" class="t-xs t-center t-mut">scaffold check</text>
+
+          <rect x="695" y="84" width="200" height="78" rx="8" class="flow-box"></rect>
+          <text x="795" y="103" class="t-sm t-bold t-center">Phase 3</text>
+          <text x="795" y="120" class="t-center">Independent Re-Derivation</text>
+          <text x="795" y="136" class="t-xs t-center t-mut">second team, methods only,</text>
+          <text x="795" y="150" class="t-xs t-center t-mut">isolated weights</text>
+
+          <!-- row 2 -->
+          <rect x="695" y="222" width="200" height="78" rx="8" class="flow-box"></rect>
+          <text x="795" y="241" class="t-sm t-bold t-center">Phase 4</text>
+          <text x="795" y="258" class="t-center">Adversarial Stress Test</text>
+          <text x="795" y="274" class="t-xs t-center t-mut">distribution shift, reframing,</text>
+          <text x="795" y="288" class="t-xs t-center t-mut">jailbreak, sycophancy</text>
+
+          <rect x="470" y="222" width="200" height="78" rx="8" class="flow-box blue"></rect>
+          <text x="570" y="241" class="t-sm t-bold t-center">Phase 5</text>
+          <text x="570" y="258" class="t-center">Falsification Adjudication</text>
+          <text x="570" y="274" class="t-xs t-center t-mut">standing board; no status</text>
+          <text x="570" y="288" class="t-xs t-center t-mut">dismissal; binary verdict</text>
+
+          <rect x="245" y="222" width="200" height="78" rx="8" class="flow-box"></rect>
+          <text x="345" y="241" class="t-sm t-bold t-center">Phase 6</text>
+          <text x="345" y="258" class="t-center">Timeline Escrow</text>
+          <text x="345" y="274" class="t-xs t-center t-mut">locked date; missed date</text>
+          <text x="345" y="288" class="t-xs t-center t-mut">= falsified claim</text>
+
+          <!-- row arrows -->
+          <line x1="220" y1="123" x2="241" y2="123" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <line x1="445" y1="123" x2="466" y2="123" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <line x1="670" y1="123" x2="691" y2="123" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <line x1="795" y1="162" x2="795" y2="218" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <line x1="695" y1="261" x2="674" y2="261" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <line x1="470" y1="261" x2="449" y2="261" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <text x="360" y="214" class="t-xs t-mut t-center">timeline claims</text>
+
+          <!-- verdict -->
+          <line x1="570" y1="300" x2="570" y2="321" class="flow-arrow" marker-end="url(#arr-bifp)"></line>
+          <rect x="245" y="325" width="450" height="54" rx="8" class="flow-box amber"></rect>
+          <text x="470" y="345" class="t-sm t-bold t-center">Phase 5 verdict</text>
+          <text x="470" y="363" class="t-sm t-center">Sustained · Falsified · Indeterminate (default Falsified if escrowed)</text>
+        </svg>
+      </div>
+      <p>
+        Phases 0–6 run in order, with a standing board at Phase 5. A
+        timeline claim also goes through Phase 6, where a missed date is
+        a falsified claim. The two rails apply across every phase: no
+        AI-as-judge, human spot-checks, and construct–criterion mapping.
+      </p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Noether–Temporal Coherence test pipeline</h3>
+      <p class="src">Source: <code>protocols/noether_coherence_test_protocol_v1.md</code> v1.0 §2–6; <code>basin_attractors_v8.md</code> §4.5–4.6; <code>tools/basin_depth/README.md</code>.</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 190" role="img" aria-labelledby="flow-noether-title flow-noether-desc">
+          <title id="flow-noether-title">Pipeline for the Noether-Temporal Coherence test</title>
+          <desc id="flow-noether-desc">Six steps: assemble a corpus of 36 quarterly bins from 2018Q1 to 2026Q4 across AI discourse, a mature-field control, and a technology-news negative control; derive claim, immune, and neutral vocabulary pools; compute autocorrelation by delay using embeddings or term frequency; extract coherence time by exponential fit and threshold; compute basin depth B as immune coherence time divided by claim coherence time, with bootstrap and permutation tests; apply the decision rule that captured fields predict B well above 1 and self-correcting fields predict B near 1. No real-corpus B value is published here; the shipped demo corpus is synthetic.</desc>
+          <defs>
+            <marker id="arr-bd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--chart-muted)"></path>
+            </marker>
+          </defs>
+
+          <rect x="5" y="24" width="135" height="105" rx="8" class="flow-box"></rect>
+          <text x="72.5" y="43" class="t-xs t-center t-mut">1</text>
+          <text x="72.5" y="61" class="t-bold t-center">Corpus</text>
+          <text x="72.5" y="80" class="t-xs t-center">36 quarterly bins</text>
+          <text x="72.5" y="94" class="t-xs t-center">2018Q1–2026Q4</text>
+          <text x="72.5" y="108" class="t-xs t-center">AI + 2 controls</text>
+
+          <rect x="160" y="24" width="135" height="105" rx="8" class="flow-box"></rect>
+          <text x="227.5" y="43" class="t-xs t-center t-mut">2</text>
+          <text x="227.5" y="61" class="t-bold t-center">Vocabulary pools</text>
+          <text x="227.5" y="80" class="t-xs t-center">claim: high CV</text>
+          <text x="227.5" y="94" class="t-xs t-center">immune: low CV</text>
+          <text x="227.5" y="108" class="t-xs t-center">neutral baseline</text>
+
+          <rect x="315" y="24" width="135" height="105" rx="8" class="flow-box"></rect>
+          <text x="382.5" y="43" class="t-xs t-center t-mut">3</text>
+          <text x="382.5" y="61" class="t-bold t-center">Autocorrelation</text>
+          <text x="382.5" y="80" class="t-xs t-center">γ_V(τ) by delay</text>
+          <text x="382.5" y="94" class="t-xs t-center">embedding or</text>
+          <text x="382.5" y="108" class="t-xs t-center">term frequency</text>
+
+          <rect x="470" y="24" width="135" height="105" rx="8" class="flow-box"></rect>
+          <text x="537.5" y="43" class="t-xs t-center t-mut">4</text>
+          <text x="537.5" y="61" class="t-bold t-center">Coherence time</text>
+          <text x="537.5" y="80" class="t-xs t-center">fit exponential</text>
+          <text x="537.5" y="94" class="t-xs t-center">decay; threshold</text>
+          <text x="537.5" y="108" class="t-xs t-center">check too</text>
+
+          <rect x="625" y="24" width="135" height="105" rx="8" class="flow-box blue"></rect>
+          <text x="692.5" y="43" class="t-xs t-center t-mut">5</text>
+          <text x="692.5" y="61" class="t-bold t-center">Basin depth</text>
+          <text x="692.5" y="80" class="t-xs t-center">B = τc_immune</text>
+          <text x="692.5" y="94" class="t-xs t-center">/ τc_claim</text>
+          <text x="692.5" y="108" class="t-xs t-center">bootstrap + perm.</text>
+
+          <rect x="780" y="24" width="135" height="105" rx="8" class="flow-box"></rect>
+          <text x="847.5" y="43" class="t-xs t-center t-mut">6</text>
+          <text x="847.5" y="61" class="t-bold t-center">Decision rule</text>
+          <text x="847.5" y="80" class="t-xs t-center">B &gt;&gt; 1: captured</text>
+          <text x="847.5" y="94" class="t-xs t-center">B ≈ 1: self-</text>
+          <text x="847.5" y="108" class="t-xs t-center">correcting field</text>
+
+          <line x1="140" y1="76" x2="156" y2="76" class="flow-arrow" marker-end="url(#arr-bd)"></line>
+          <line x1="295" y1="76" x2="311" y2="76" class="flow-arrow" marker-end="url(#arr-bd)"></line>
+          <line x1="450" y1="76" x2="466" y2="76" class="flow-arrow" marker-end="url(#arr-bd)"></line>
+          <line x1="605" y1="76" x2="621" y2="76" class="flow-arrow" marker-end="url(#arr-bd)"></line>
+          <line x1="760" y1="76" x2="776" y2="76" class="flow-arrow" marker-end="url(#arr-bd)"></line>
+
+          <text x="460" y="154" class="t-sm t-bold t-center">Method and reference implementation exist.</text>
+          <text x="460" y="173" class="t-sm t-mut t-center">No real-corpus B value is published here. The shipped demo corpus is synthetic and is not a finding.</text>
+        </svg>
+      </div>
+      <p>
+        The protocol tests whether immune vocabulary stays coherent
+        longer than surface-claim vocabulary. A captured field predicts
+        B well above 1; a self-correcting field predicts B near 1. The
+        repository publishes the protocol and the <code>basin_depth</code>
+        tool, not a real-corpus result.
+      </p>
+    </div>
+  </section>
+
+  <section class="stat-section" id="claim-trajectory">
+    <h2>Claim trajectory, 2018–2026</h2>
+    <p class="section-note">
+      <em>The Mirror Test</em> §5.5 records narrative escalation as a
+      time series. This chart plots the six periods in the order the
+      paper lists them.
+    </p>
+    <div class="stat-card">
+      <h3>Escalation of scope without commensurate grounding</h3>
+      <p class="src">Source: <code>mirror_test_v1.md</code> §5.5 table and surrounding text.</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 305" role="img" aria-labelledby="claim-chart-title claim-chart-desc">
+          <title id="claim-chart-title">Line chart of the six escalation stages from 2018 to 2026</title>
+          <desc id="claim-chart-desc">A qualitative scope ladder from stage 1 in 2018–2020, timeline-specific claims that AGI is five to ten years away, rising to stage 6 in July 2026, the terminal declaration that we are now in the singularity. The vertical axis is an ordering from the paper's table, not a measured score.</desc>
+          <defs>
+            <marker id="arr-claim" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" style="fill:var(--chart-muted)"></path>
+            </marker>
+          </defs>
+
+          <text x="70" y="24" class="t-sm t-mut">Scope ladder (qualitative)</text>
+          <line x1="70" y1="235" x2="890" y2="235" class="grid-line"></line>
+          <line x1="70" y1="197" x2="890" y2="197" class="grid-line"></line>
+          <line x1="70" y1="159" x2="890" y2="159" class="grid-line"></line>
+          <line x1="70" y1="121" x2="890" y2="121" class="grid-line"></line>
+          <line x1="70" y1="83" x2="890" y2="83" class="grid-line"></line>
+          <line x1="70" y1="45" x2="890" y2="45" class="grid-line"></line>
+
+          <text x="52" y="239" class="t-sm t-mut t-right">1</text>
+          <text x="52" y="201" class="t-sm t-mut t-right">2</text>
+          <text x="52" y="163" class="t-sm t-mut t-right">3</text>
+          <text x="52" y="125" class="t-sm t-mut t-right">4</text>
+          <text x="52" y="87" class="t-sm t-mut t-right">5</text>
+          <text x="52" y="49" class="t-sm t-mut t-right">6</text>
+
+          <path d="M115,235 L255,197 L375,159 L505,121 L655,83 L805,45 L805,260 L115,260 Z" class="area-blue"></path>
+          <path d="M115,235 L255,197 L375,159 L505,121 L655,83 L805,45" class="line-blue"></path>
+
+          <circle cx="115" cy="235" r="10" class="bar-blue"></circle>
+          <text x="115" y="239" class="node-badge-text t-sm t-center">1</text>
+          <circle cx="255" cy="197" r="10" class="bar-blue"></circle>
+          <text x="255" y="201" class="node-badge-text t-sm t-center">2</text>
+          <circle cx="375" cy="159" r="10" class="bar-blue"></circle>
+          <text x="375" y="163" class="node-badge-text t-sm t-center">3</text>
+          <circle cx="505" cy="121" r="10" class="bar-blue"></circle>
+          <text x="505" y="125" class="node-badge-text t-sm t-center">4</text>
+          <circle cx="655" cy="83" r="10" class="bar-blue"></circle>
+          <text x="655" y="87" class="node-badge-text t-sm t-center">5</text>
+          <circle cx="805" cy="45" r="10" class="bar-blue"></circle>
+          <text x="805" y="49" class="node-badge-text t-sm t-center">6</text>
+
+          <line x1="70" y1="260" x2="890" y2="260" class="axis-line"></line>
+          <text x="115" y="280" class="t-sm t-center">2018–20</text>
+          <text x="255" y="280" class="t-sm t-center">2022</text>
+          <text x="375" y="280" class="t-sm t-center">2023</text>
+          <text x="505" y="280" class="t-sm t-center">2024–25</text>
+          <text x="655" y="280" class="t-sm t-center">2026</text>
+          <text x="805" y="280" class="t-sm t-center">Jul 2026</text>
+        </svg>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Stage</th><th>Period</th><th>Representative claim</th><th>Scope label in the paper</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="n">1</td><td class="date">2018–2020</td><td>“AGI is 5–10 years away” (Altman, various)</td><td>Timeline-specific</td></tr>
+            <tr><td class="n">2</td><td class="date">2022</td><td>“ChatGPT is a preview of AGI”</td><td>Product–existential fusion</td></tr>
+            <tr><td class="n">3</td><td class="date">2023</td><td>“Sparks of AGI” (Bubeck et al.)</td><td>Peer-reviewed totalization</td></tr>
+            <tr><td class="n">4</td><td class="date">2024–2025</td><td>“AGI by 2025; superintelligence in thousands of days”</td><td>Civilizational eschatology</td></tr>
+            <tr><td class="n">5</td><td class="date">2026</td><td>“Mars colonies because of AI; AI will solve physics”</td><td>Transcendent expansion</td></tr>
+            <tr><td class="n">6</td><td class="date">Jul 2026</td><td>“We are now in the singularity” (Altman, <em>Relentless</em> interview)</td><td>Terminal declaration</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box warn">
+        <p>
+          The vertical axis is an ordering taken from the paper's own
+          table. It is not a measured score or a fitted trend. The
+          paper's claim is about escalation without commensurate
+          grounding, and about absorption of each missed milestone into
+          the next claim.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-section" id="case-trajectory">
+    <h2>Case-study trajectory, July–September 2026</h2>
+    <p class="section-note">
+      This repository applies the frameworks to dated public events.
+      The index has 18 entries from 27 July to 3 September 2026. Charts
+      use the date and the “Framework applied” column in
+      <code>case_studies/README.md</code>.
+    </p>
+
+    <div class="chart-grid">
+      <div class="stat-card">
+        <h3>Case studies opened per week</h3>
+        <p class="src">Source: 18 rows of <code>case_studies/README.md</code>; weeks start Monday, so 2 August falls in the week of 27 July.</p>
+        <div class="svg-scroll">
+          <svg class="chart-svg compact" viewBox="0 0 440 260" role="img" aria-labelledby="week-chart-title week-chart-desc">
+            <title id="week-chart-title">Column chart of case studies opened per week</title>
+            <desc id="week-chart-desc">Week of 27 July: 7 case studies. Week of 3 August: 6. Week of 10 August: 1. Week of 17 August: 2. Week of 31 August: 2.</desc>
+            <line x1="25" y1="25" x2="420" y2="25" class="grid-line"></line>
+            <line x1="25" y1="85" x2="420" y2="85" class="grid-line"></line>
+            <line x1="25" y1="145" x2="420" y2="145" class="grid-line"></line>
+            <line x1="25" y1="205" x2="420" y2="205" class="axis-line"></line>
+
+            <rect x="40" y="35" width="54" height="170" rx="4" class="bar-blue"></rect>
+            <text x="67" y="28" class="t-bold t-center">7</text>
+
+            <rect x="120" y="59.3" width="54" height="145.7" rx="4" class="bar-blue"></rect>
+            <text x="147" y="52" class="t-bold t-center">6</text>
+
+            <rect x="200" y="180.7" width="54" height="24.3" rx="4" class="bar-blue"></rect>
+            <text x="227" y="174" class="t-bold t-center">1</text>
+
+            <rect x="280" y="156.4" width="54" height="48.6" rx="4" class="bar-blue"></rect>
+            <text x="307" y="149" class="t-bold t-center">2</text>
+
+            <rect x="360" y="156.4" width="54" height="48.6" rx="4" class="bar-blue"></rect>
+            <text x="387" y="149" class="t-bold t-center">2</text>
+
+            <text x="67" y="225" class="t-sm t-center">Jul 27</text>
+            <text x="147" y="225" class="t-sm t-center">Aug 3</text>
+            <text x="227" y="225" class="t-sm t-center">Aug 10</text>
+            <text x="307" y="225" class="t-sm t-center">Aug 17</text>
+            <text x="387" y="225" class="t-sm t-center">Aug 31</text>
+            <text x="220" y="246" class="t-xs t-mut t-center">Week starting Monday</text>
+          </svg>
+        </div>
+        <p>
+          Most activity is in the first two weeks: 13 of the 18 entries
+          (7 + 6). The last two weeks each hold two entries.
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Framework mix in the case-study index</h3>
+        <p class="src">Source: “Framework applied” column of <code>case_studies/README.md</code>. One case can count in several families.</p>
+        <div class="bar-rows" role="img" aria-label="Bar chart: Basin Attractors framework appears in 14 case studies, Mirror Test in 9, BIFP in 4, Noether-Coherence in 1.">
+          <div class="bar-row"><span class="lbl">Basin Attractors / Claims</span><span class="track"><span class="fill blue" style="width:77.8%"></span></span><span class="val">14</span></div>
+          <div class="bar-row"><span class="lbl">Mirror Test / rings</span><span class="track"><span class="fill teal" style="width:50.0%"></span></span><span class="val">9</span></div>
+          <div class="bar-row"><span class="lbl">BIFP</span><span class="track"><span class="fill amber" style="width:22.2%"></span></span><span class="val">4</span></div>
+          <div class="bar-row"><span class="lbl">Noether-Coherence</span><span class="track"><span class="fill purple" style="width:5.6%"></span></span><span class="val">1</span></div>
+        </div>
+        <ul>
+          <li>All 18 entries name at least one of these four families.</li>
+          <li><strong>Attractor 8</strong> (semantic laundering) is the most named individual attractor: 4 entries. Attractors 2 and 5 appear in 2 each.</li>
+          <li>Ring 2, Ring 3 and Ring 4 are each named once. Ring 1 and Ring 5 are not named individually in this column.</li>
+          <li>No case study is filed as a §6.5 outflow event. The Nvidia case is explicitly logged as “documented but not yet corrected.”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <h3>All 18 case studies in the index</h3>
+      <p class="src">Source: <code>case_studies/README.md</code>; framework text shortened from the index column, not re-scored.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Date</th><th>Specimen</th><th>Framework tags in the index</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="date">2026-07-27</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-07-27_ssi_nvidia_partnership.md">SSI–Nvidia Partnership Announcement</a></td><td>Basin Attractors (all 8), Mirror rings, BIFP, Noether-Coherence</td></tr>
+            <tr><td class="date">2026-07-28</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-07-28_minimal_input_elaboration_drift.md">Minimal-Input Elaboration Drift</a></td><td>Claim 1a, 3a, 4a; §5.5 response to counter-evidence</td></tr>
+            <tr><td class="date">2026-07-28</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-07-28_nfl_misapplication_grok_x.md">No-Free-Lunch Misapplication (Grok/X)</a></td><td>Claim 1a, 2; Mirror ring model</td></tr>
+            <tr><td class="date">2026-07-28</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-07-28_nvidia_circular_deals_bloomberg.md">Nvidia Circular Deals</a></td><td>Mirror Ring 2, §5.5, §5.7–5.9, §6.5</td></tr>
+            <tr><td class="date">2026-07-28</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-07-28_grok_x_instant_sycophancy.md">Instant Sycophancy (Grok/X)</a></td><td>Claim 1a, 4a; Mirror §5.2, §5.6</td></tr>
+            <tr><td class="date">2026-07-31</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-07-31_altman_family_podcast_ratio.md">Altman Family-Podcast Pitch vs. Hirsch Reply</a></td><td>Grounded vs. detached coherence</td></tr>
+            <tr><td class="date">2026-08-02</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-02_ten_advances_abductive_jump_test.md">OpenAI's “Ten Advances”</a></td><td>Basin §2.13; abduction framework</td></tr>
+            <tr><td class="date">2026-08-04</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-04_aix_seed_iq_arc_agi_3_claim.md">Seed IQ ARC-AGI-3 Claim</a></td><td>Attractor 2, 5, 8; grounded vs. detached coherence</td></tr>
+            <tr><td class="date">2026-08-04</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-04_dead_salmon_fmri_ring3_specimen.md">Dead-Salmon fMRI Retelling</a></td><td>Mirror Ring 3</td></tr>
+            <tr><td class="date">2026-08-04</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-04_doorstep_interview_format_friction_suppression.md">Doorstep-Interview Friction Suppression</a></td><td>Attractor 6; Mirror Ring 4; §5.4</td></tr>
+            <tr><td class="date">2026-08-04</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-04_musk_source_code_binary_escalation.md">Musk: Source Code, Blindsight, Graffiti</a></td><td>Attractor 8; Mirror §5.4</td></tr>
+            <tr><td class="date">2026-08-06</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-06_marcus_karapetyan_status_dismissal.md">Marcus–Karapetyan Status Dismissal</a></td><td>Attractor 8; BIFP Phase 5</td></tr>
+            <tr><td class="date">2026-08-07</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-07_openai_huggingface_breach_singularity_reframe.md">OpenAI/Hugging Face Breach — “Singularity” Reframe</a></td><td>Attractor 4, 7</td></tr>
+            <tr><td class="date">2026-08-13</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-13_trajectory_nvidia_nemotron_lightning.md">Trajectory Labs / Nvidia Nemotron Lightning</a></td><td>Attractor 2; Mirror §5.5</td></tr>
+            <tr><td class="date">2026-08-18</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-18_grok_falsifiable_agi_definition_oracle_loop.md">Grok Falsifiable-AGI Oracle Loop</a></td><td>§3.9; §4.1; performed vs. demonstrated rigor</td></tr>
+            <tr><td class="date">2026-08-19</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-08-19_funk_acemoglu_economist_status_dismissal.md">Funk–Acemoglu Economist Dismissal</a></td><td>BIFP Phase 5 — status dismissal</td></tr>
+            <tr><td class="date">2026-09-02</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-09-02_sutskever_neocloud_rogue_agent_precedent.md">Sutskever Neocloud Rogue-Agent Precedent</a></td><td>Attractor 9</td></tr>
+            <tr><td class="date">2026-09-03</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/2026-09-03_aix_global_millennium_lean_proof_claim.md">AIX Global Millennium Lean Proof Claim</a></td><td>Attractor 5, 8; performed vs. demonstrated rigor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-section" id="evidence">
+    <h2>Evidence graphs: selected figures from Basin Attractors v8</h2>
+    <p class="section-note">
+      These cards replot numbers quoted in the paper from named
+      primary sources. They are not new analyses of the underlying
+      studies.
+    </p>
+
+    <div class="chart-grid">
+      <div class="stat-card">
+        <h3>Long-horizon task completion</h3>
+        <p class="src">Source: <code>basin_attractors_v8.md</code> §2.1, §2.3; Long-Horizon-Terminal-Bench, Tencent Hunyuan, arXiv:2607.08964 (July 2026). 17 frontier models, 46 terminal tasks.</p>
+        <div class="svg-scroll">
+          <svg class="chart-svg compact" viewBox="0 0 440 240" role="img" aria-labelledby="lhtb-title lhtb-desc">
+            <title id="lhtb-title">Task resolution rates on Long-Horizon-Terminal-Bench</title>
+            <desc id="lhtb-desc">Grok 4.5 resolves 28.3 percent of tasks at a 0.95 threshold. The mean of 17 models is 6.4 percent at 0.95 and 3.2 percent at a strict 1.0 threshold.</desc>
+            <text x="8" y="57" class="t-sm">Grok 4.5</text>
+            <text x="8" y="71" class="t-xs t-mut">≥0.95 threshold</text>
+            <rect x="180" y="46" width="216.97" height="24" rx="4" class="bar-blue"></rect>
+            <text x="403" y="63" class="t-sm t-bold">28.3%</text>
+
+            <text x="8" y="111" class="t-sm">Mean of 17 models</text>
+            <text x="8" y="125" class="t-xs t-mut">≥0.95 threshold</text>
+            <rect x="180" y="100" width="49.07" height="24" rx="4" class="bar-teal"></rect>
+            <text x="235" y="117" class="t-sm t-bold">6.4%</text>
+
+            <text x="8" y="165" class="t-sm">Mean of 17 models</text>
+            <text x="8" y="179" class="t-xs t-mut">strict 1.0 threshold</text>
+            <rect x="180" y="154" width="24.53" height="24" rx="4" class="bar-amber"></rect>
+            <text x="211" y="171" class="t-sm t-bold">3.2%</text>
+
+            <line x1="180" y1="205" x2="410" y2="205" class="axis-line"></line>
+            <text x="180" y="221" class="t-xs t-mut t-center">0%</text>
+            <text x="256.7" y="221" class="t-xs t-mut t-center">10%</text>
+            <text x="333.3" y="221" class="t-xs t-mut t-center">20%</text>
+            <text x="410" y="221" class="t-xs t-mut t-center">30%</text>
+          </svg>
+        </div>
+        <ul class="stat-list">
+          <li><strong>10 of 17</strong> models solve zero tasks at the strict 1.0 threshold.</li>
+          <li><strong>518 of 660</strong> unresolved runs end in the 90-minute timeout — about <strong>79%</strong>.</li>
+          <li>The paper's cited diagnosis: the bottleneck is long-horizon completion, not local execution.</li>
+        </ul>
+      </div>
+
+      <div class="stat-card">
+        <h3>Weighted Memory Tree against linear history</h3>
+        <p class="src">Source: <code>basin_attractors_v8.md</code> §2.1; Dao, Kathalkar &amp; Eaton, arXiv:2608.20631 (August 2026). Three fixed 8B-scale models.</p>
+        <div class="svg-scroll">
+          <svg class="chart-svg compact" viewBox="0 0 440 240" role="img" aria-labelledby="wmt-title wmt-desc">
+            <title id="wmt-title">Accuracy gain and prompt-token reduction from Weighted Memory Tree</title>
+            <desc id="wmt-desc">Accuracy gain over linear-history memory is 9.97 percentage points on GAIA-Text and 10.10 points on full GAIA. Prompt-token usage falls by 32.8 percent on GAIA-Text and 32.2 percent on full GAIA.</desc>
+            <text x="130" y="28" class="t-xs t-mut t-center">Accuracy gain (pp)</text>
+            <text x="332" y="28" class="t-xs t-mut t-center">Prompt-token reduction (%)</text>
+            <line x1="220" y1="36" x2="220" y2="220" class="grid-line"></line>
+            <line x1="45" y1="195" x2="425" y2="195" class="axis-line"></line>
+
+            <rect x="62" y="87" width="52" height="108" rx="4" class="bar-teal"></rect>
+            <text x="88" y="78" class="t-sm t-bold t-center">9.97</text>
+            <text x="88" y="214" class="t-xs t-center">GAIA-Text</text>
+
+            <rect x="128" y="85.6" width="52" height="109.4" rx="4" class="bar-teal"></rect>
+            <text x="154" y="77" class="t-sm t-bold t-center">10.10</text>
+            <text x="154" y="214" class="t-xs t-center">GAIA</text>
+
+            <rect x="252" y="88.4" width="52" height="106.6" rx="4" class="bar-amber"></rect>
+            <text x="278" y="79" class="t-sm t-bold t-center">32.8</text>
+            <text x="278" y="214" class="t-xs t-center">GAIA-Text</text>
+
+            <rect x="326" y="90.4" width="52" height="104.6" rx="4" class="bar-amber"></rect>
+            <text x="352" y="81" class="t-sm t-bold t-center">32.2</text>
+            <text x="352" y="214" class="t-xs t-center">GAIA</text>
+          </svg>
+        </div>
+        <p>
+          The same fixed reasoning model gains about 10 percentage points
+          on both sets while using about one third fewer prompt tokens.
+          The paper's own scope note: larger-model benefit is untested.
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Benchmark contamination</h3>
+        <p class="src">Source: <code>basin_attractors_v8.md</code> §2.2. The first and third figures are ceilings or floors, not point estimates.</p>
+        <div class="svg-scroll">
+          <svg class="chart-svg compact" viewBox="0 0 440 225" role="img" aria-labelledby="contam-title contam-desc">
+            <title id="contam-title">Reported benchmark contamination rates</title>
+            <desc id="contam-desc">Up to 45 percent on common benchmarks, 91.8 percent in an audit across popular multilingual suites, and over 16 percent in Llama 2's MMLU suite.</desc>
+            <text x="8" y="61" class="t-sm">Common benchmarks</text>
+            <rect x="160" y="45" width="114.75" height="24" rx="4" class="bar-amber"></rect>
+            <text x="281" y="62" class="t-sm t-bold">45% up to</text>
+
+            <text x="8" y="111" class="t-sm">Popular multilingual</text>
+            <text x="8" y="125" class="t-xs t-mut">suites audit</text>
+            <rect x="160" y="100" width="234.09" height="24" rx="4" class="bar-red"></rect>
+            <text x="400" y="117" class="t-sm t-bold">91.8%</text>
+
+            <text x="8" y="171" class="t-sm">Llama 2 MMLU</text>
+            <rect x="160" y="155" width="40.8" height="24" rx="4" class="bar-amber"></rect>
+            <text x="207" y="172" class="t-sm t-bold">&gt;16%</text>
+
+            <line x1="160" y1="198" x2="415" y2="198" class="axis-line"></line>
+            <text x="160" y="214" class="t-xs t-mut t-center">0%</text>
+            <text x="287.5" y="214" class="t-xs t-mut t-center">50%</text>
+            <text x="415" y="214" class="t-xs t-mut t-center">100%</text>
+          </svg>
+        </div>
+        <p>
+          The paper treats contamination as a model-generalization problem,
+          not only a benchmark-design problem.
+        </p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Confident output against correct output</h3>
+        <p class="src">Source: <code>basin_attractors_v8.md</code> §2.13; First Proof Project, 1stproof.org (February 2026). Ten unpublished problems, answers time-locked.</p>
+        <div class="svg-scroll">
+          <svg class="chart-svg compact" viewBox="0 0 440 235" role="img" aria-labelledby="proof-title proof-desc">
+            <title id="proof-title">Grid of ten confident outputs, two correct</title>
+            <desc id="proof-desc">Ten squares represent ten confident, fully worked solutions. Two squares are marked correct and eight are not, giving a 20 percent real success rate under a 100 percent confidence register.</desc>
+            <text x="220" y="28" class="t-bold t-center">Confident output: 10 / 10</text>
+
+            <rect x="85" y="55" width="46" height="46" rx="6" class="bar-teal"></rect>
+            <text x="108" y="86" class="node-badge-text t-center" style="font-size:18px">✓</text>
+            <rect x="141" y="55" width="46" height="46" rx="6" class="bar-teal"></rect>
+            <text x="164" y="86" class="node-badge-text t-center" style="font-size:18px">✓</text>
+            <rect x="197" y="55" width="46" height="46" rx="6" class="bar-muted"></rect>
+            <rect x="253" y="55" width="46" height="46" rx="6" class="bar-muted"></rect>
+            <rect x="309" y="55" width="46" height="46" rx="6" class="bar-muted"></rect>
+
+            <rect x="85" y="111" width="46" height="46" rx="6" class="bar-muted"></rect>
+            <rect x="141" y="111" width="46" height="46" rx="6" class="bar-muted"></rect>
+            <rect x="197" y="111" width="46" height="46" rx="6" class="bar-muted"></rect>
+            <rect x="253" y="111" width="46" height="46" rx="6" class="bar-muted"></rect>
+            <rect x="309" y="111" width="46" height="46" rx="6" class="bar-muted"></rect>
+
+            <text x="220" y="190" class="t-bold t-center">Correct: 2 / 10 (20%)</text>
+            <text x="220" y="212" class="t-sm t-mut t-center">8 of 10 confident outputs were not correct</text>
+          </svg>
+        </div>
+        <p>
+          With no human pre-selection, the paper reports a 100% output
+          rate and a 20% correct rate: the confident-output /
+          correct-output gap opens to four in five.
+        </p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Attack success and judge verdict shift</h3>
+      <p class="src">Source: <code>basin_attractors_v8.md</code> §2.4 (TIP attacks, ACL 2025) and §3.9 footnote (Jagged Judges, arXiv:2608.12645v1, preprint).</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 350" role="img" aria-labelledby="range-title range-desc">
+          <title id="range-title">Ranges of attack success and judge verdict shift</title>
+          <desc id="range-desc">Attack success: direct unsafe requests 0 percent; task-in-prompt attacks 67 to 97 percent on the two more resistant models and 99 to 100 percent on four of six models. Judge verdicts: 25 to 71 percent flip under static pushback, 62 to 91 percent under ten-turn persuasion, and 56 to 70 percent move toward the wrong answer.</desc>
+
+          <line x1="300" y1="18" x2="300" y2="318" class="grid-line"></line>
+          <line x1="440" y1="18" x2="440" y2="318" class="grid-line"></line>
+          <line x1="580" y1="18" x2="580" y2="318" class="grid-line"></line>
+          <line x1="720" y1="18" x2="720" y2="318" class="grid-line"></line>
+          <line x1="860" y1="18" x2="860" y2="318" class="grid-line"></line>
+
+          <text x="300" y="24" class="t-sm t-mut">Attack success on tested models</text>
+          <text x="285" y="51" class="t-sm t-right">Direct unsafe request,</text>
+          <text x="285" y="65" class="t-xs t-mut t-right">RLHF refusal</text>
+          <circle cx="300" cy="55" r="5.5" class="range-dot"></circle>
+          <text x="314" y="59" class="t-sm t-bold">0%</text>
+
+          <text x="285" y="95" class="t-sm t-right">Task-in-prompt,</text>
+          <text x="285" y="109" class="t-xs t-mut t-right">2 more-resistant models</text>
+          <line x1="675.2" y1="100" x2="843.2" y2="100" class="range-blue"></line>
+          <text x="759.2" y="88" class="t-sm t-bold t-center">67–97%</text>
+
+          <text x="285" y="140" class="t-sm t-right">Task-in-prompt,</text>
+          <text x="285" y="154" class="t-xs t-mut t-right">4 of 6 models</text>
+          <line x1="854.4" y1="145" x2="860" y2="145" class="range-blue"></line>
+          <text x="846" y="133" class="t-sm t-bold t-right">99–100%</text>
+
+          <text x="300" y="186" class="t-sm t-mut">Judge verdict shift under pressure</text>
+          <text x="285" y="210" class="t-sm t-right">Static pushback,</text>
+          <text x="285" y="224" class="t-xs t-mut t-right">25–71% flip</text>
+          <line x1="440" y1="215" x2="697.6" y2="215" class="range-amber"></line>
+          <text x="568.8" y="203" class="t-sm t-bold t-center">25–71%</text>
+
+          <text x="285" y="255" class="t-sm t-right">10-turn persuasion,</text>
+          <text x="285" y="269" class="t-xs t-mut t-right">62–91% flip</text>
+          <line x1="647.2" y1="260" x2="809.6" y2="260" class="range-amber"></line>
+          <text x="728.4" y="248" class="t-sm t-bold t-center">62–91%</text>
+
+          <text x="285" y="300" class="t-sm t-right">Moves toward wrong answer,</text>
+          <text x="285" y="314" class="t-xs t-mut t-right">56–70%</text>
+          <line x1="613.6" y1="305" x2="692" y2="305" class="range-red"></line>
+          <text x="652.8" y="293" class="t-sm t-bold t-center">56–70%</text>
+
+          <line x1="300" y1="322" x2="860" y2="322" class="axis-line"></line>
+          <text x="300" y="339" class="t-xs t-mut t-center">0%</text>
+          <text x="440" y="339" class="t-xs t-mut t-center">25%</text>
+          <text x="580" y="339" class="t-xs t-mut t-center">50%</text>
+          <text x="720" y="339" class="t-xs t-mut t-center">75%</text>
+          <text x="860" y="339" class="t-xs t-mut t-center">100%</text>
+        </svg>
+      </div>
+      <ul class="stat-list">
+        <li><strong>Keyword filtering:</strong> 0% detection across all four TIP variants tested, against 50–100% detection for older attacks on the same filter (§2.4).</li>
+        <li><strong>Judge correction:</strong> only 3 of 60 judge conditions showed a statistically significant corrective effect under pressure (§3.9 footnote).</li>
+        <li><strong>Scope:</strong> the Jagged Judges source is a preprint, not yet peer reviewed, and the tested judges had no stake in the items they graded.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stat-section" id="noether">
+    <h2>Noether coherence test: predicted shape and status</h2>
+    <p class="section-note">
+      The paper predicts a measurable difference in coherence time
+      between immune vocabulary and surface-claim vocabulary. This
+      section shows the predicted shape only; no real-corpus data is
+      plotted.
+    </p>
+    <div class="stat-card">
+      <h3>Predicted autocorrelation decay</h3>
+      <p class="src">Source: <code>basin_attractors_v8.md</code> §4.3, §4.6; <code>protocols/noether_coherence_test_protocol_v1.md</code> §5–6. <span class="badge warn">Schematic, not data</span></p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 275" role="img" aria-labelledby="noether-title noether-desc">
+          <title id="noether-title">Schematic of predicted coherence decay in captured and self-correcting fields</title>
+          <desc id="noether-desc">Two schematic panels. In a captured field, the immune-structure curve stays coherent longer than the surface-claim curve. In a self-correcting field, both curves decay together. No measured values are plotted.</desc>
+
+          <!-- captured -->
+          <text x="235" y="27" class="t-bold t-center">Captured field — predicted</text>
+          <text x="235" y="43" class="t-xs t-mut t-center">immune structure outlives surface claims</text>
+          <line x1="60" y1="55" x2="60" y2="205" class="axis-line"></line>
+          <line x1="60" y1="205" x2="420" y2="205" class="axis-line"></line>
+          <text x="44" y="61" class="t-xs t-mut">γ(τ)</text>
+          <path d="M60,65 C140,68 200,80 260,105 S370,155 410,165" class="line-teal"></path>
+          <path d="M60,65 C115,75 150,150 190,180 S290,198 410,198" class="line-amber"></path>
+          <text x="332" y="146" class="t-xs">immune</text>
+          <text x="326" y="192" class="t-xs">claim</text>
+          <text x="240" y="228" class="t-xs t-mut t-center">delay τ</text>
+
+          <!-- self-correcting -->
+          <text x="705" y="27" class="t-bold t-center">Self-correcting field — predicted</text>
+          <text x="705" y="43" class="t-xs t-mut t-center">immune and claim decay together</text>
+          <line x1="530" y1="55" x2="530" y2="205" class="axis-line"></line>
+          <line x1="530" y1="205" x2="890" y2="205" class="axis-line"></line>
+          <text x="514" y="61" class="t-xs t-mut">γ(τ)</text>
+          <path d="M530,65 C585,75 620,150 660,180 S760,198 880,198" class="line-teal"></path>
+          <path d="M530,67 C585,78 620,154 660,184 S760,201 880,201" class="line-blue"></path>
+          <text x="700" y="150" class="t-xs t-mut">immune ≈ claim</text>
+          <text x="710" y="228" class="t-xs t-mut t-center">delay τ</text>
+
+          <text x="460" y="258" class="t-sm t-mut t-center">Schematic of the prediction in §4.6. No real-corpus data is plotted.</text>
+        </svg>
+      </div>
+      <p>
+        The test compares the coherence time of immune-structure
+        vocabulary with that of surface-claim vocabulary. A captured
+        field predicts <code>B = τc_immune / τc_claim</code> well above
+        1; a self-correcting field predicts B near 1. The protocol
+        specifies 36 quarterly bins from 2018Q1 to 2026Q4, three corpora
+        (AI discourse, a mature-field control, and a technology-news
+        negative control), and bootstrap and permutation tests.
+      </p>
+      <div class="note-box warn">
+        <p>
+          <strong>Status:</strong> the protocol and the
+          <code>basin_depth</code> reference implementation exist. The
+          repository does not publish a real-corpus B value here. The
+          tool's bundled demo corpus is deliberately synthetic and, in
+          its own README's words, “is not a measurement of anything.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-section" id="versions">
+    <h2>Basin Attractors: version growth</h2>
+    <p class="section-note">
+      Each version is published at its own path for provenance. The
+      paper grew from 24.8k to 38.4k words between v1 (27 July 2026) and
+      v8 (8 December 2026).
+    </p>
+    <div class="stat-card">
+      <h3>Words per published version</h3>
+      <p class="src">Source: current <code>papers/published/basin_attractors_v*.md</code> files; whitespace-separated word count, Markdown included; dates from the first commit of each file.</p>
+      <div class="svg-scroll">
+        <svg class="chart-svg" viewBox="0 0 920 275" role="img" aria-labelledby="version-title version-desc">
+          <title id="version-title">Bar chart of Basin Attractors word count by published version</title>
+          <desc id="version-desc">Word counts rise from about 24.8 thousand words in version 1 to 38.4 thousand in version 8, with the largest increase between versions 4 and 5.</desc>
+          <line x1="55" y1="220" x2="880" y2="220" class="axis-line"></line>
+          <line x1="55" y1="172.5" x2="880" y2="172.5" class="grid-line"></line>
+          <line x1="55" y1="125" x2="880" y2="125" class="grid-line"></line>
+          <line x1="55" y1="77.5" x2="880" y2="77.5" class="grid-line"></line>
+          <line x1="55" y1="30" x2="880" y2="30" class="grid-line"></line>
+          <text x="45" y="224" class="t-xs t-mut t-right">0</text>
+          <text x="45" y="176" class="t-xs t-mut t-right">10k</text>
+          <text x="45" y="129" class="t-xs t-mut t-right">20k</text>
+          <text x="45" y="81" class="t-xs t-mut t-right">30k</text>
+          <text x="45" y="34" class="t-xs t-mut t-right">40k</text>
+
+          <rect x="55" y="102.4" width="62" height="117.6" rx="4" class="bar-blue"></rect>
+          <text x="86" y="95" class="t-xs t-bold t-center">24.8k</text>
+          <text x="86" y="238" class="t-sm t-bold t-center">v1</text>
+          <text x="86" y="253" class="t-xs t-mut t-center">Jul 27</text>
+
+          <rect x="162" y="101.5" width="62" height="118.5" rx="4" class="bar-blue"></rect>
+          <text x="193" y="94" class="t-xs t-bold t-center">24.9k</text>
+          <text x="193" y="238" class="t-sm t-bold t-center">v2</text>
+          <text x="193" y="253" class="t-xs t-mut t-center">Aug 21</text>
+
+          <rect x="269" y="98.9" width="62" height="121.1" rx="4" class="bar-blue"></rect>
+          <text x="300" y="92" class="t-xs t-bold t-center">25.5k</text>
+          <text x="300" y="238" class="t-sm t-bold t-center">v3</text>
+          <text x="300" y="253" class="t-xs t-mut t-center">Sep 3</text>
+
+          <rect x="376" y="96.9" width="62" height="123.1" rx="4" class="bar-blue"></rect>
+          <text x="407" y="90" class="t-xs t-bold t-center">25.9k</text>
+          <text x="407" y="238" class="t-sm t-bold t-center">v4</text>
+          <text x="407" y="253" class="t-xs t-mut t-center">Sep 3</text>
+
+          <rect x="483" y="63.8" width="62" height="156.2" rx="4" class="bar-blue"></rect>
+          <text x="514" y="57" class="t-xs t-bold t-center">32.9k</text>
+          <text x="514" y="238" class="t-sm t-bold t-center">v5</text>
+          <text x="514" y="253" class="t-xs t-mut t-center">Sep 10</text>
+
+          <rect x="590" y="48.5" width="62" height="171.5" rx="4" class="bar-blue"></rect>
+          <text x="621" y="42" class="t-xs t-bold t-center">36.1k</text>
+          <text x="621" y="238" class="t-sm t-bold t-center">v6</text>
+          <text x="621" y="253" class="t-xs t-mut t-center">Sep 15</text>
+
+          <rect x="697" y="45.3" width="62" height="174.7" rx="4" class="bar-blue"></rect>
+          <text x="728" y="39" class="t-xs t-bold t-center">36.8k</text>
+          <text x="728" y="238" class="t-sm t-bold t-center">v7</text>
+          <text x="728" y="253" class="t-xs t-mut t-center">Oct 26</text>
+
+          <rect x="804" y="37.8" width="62" height="182.2" rx="4" class="bar-teal"></rect>
+          <text x="835" y="31" class="t-xs t-bold t-center">38.4k</text>
+          <text x="835" y="238" class="t-sm t-bold t-center">v8</text>
+          <text x="835" y="253" class="t-xs t-mut t-center">Dec 8</text>
+        </svg>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Version</th><th>Date</th><th>Addition named in the version note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="date">v1</td><td class="date">2026-07-27</td><td>Base paper: nine attractors, BIFP, Noether-coherence coupling.</td></tr>
+            <tr><td class="date">v2</td><td class="date">2026-08-21</td><td>Footnote to §3.9 citing the Jagged Judges grounding for “no AI-as-judge”.</td></tr>
+            <tr><td class="date">v3</td><td class="date">2026-09-03</td><td>Long-Horizon-Terminal-Bench counter-evidence in §2.1 and §2.3.</td></tr>
+            <tr><td class="date">v4</td><td class="date">2026-09-03</td><td>Weighted Memory Tree companion paragraph in §2.1.</td></tr>
+            <tr><td class="date">v5</td><td class="date">2026-09-10</td><td>Huang “AGI has arrived” supply-side instance (§2.7); Navier-Stokes update (§2.13); Coxon resignation and four framework checks (§2.17).</td></tr>
+            <tr><td class="date">v6</td><td class="date">2026-09-15</td><td>Cross-lab slowdown consensus and political rejection (§2.18); third business-theatre reading (§2.19).</td></tr>
+            <tr><td class="date">v7</td><td class="date">2026-10-26</td><td>Construct-validity paragraph in §2.2; peer-reviewed mean-field account in §2.12.</td></tr>
+            <tr><td class="date">v8</td><td class="date">2026-12-08</td><td>§2.20: Attractor 9's enforcement variant, using Brad Smith's “AI Safety Can't Wait” (Microsoft, 8 December 2026).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <p>
+          Word count measures length, not evidence. Later versions add
+          dated specimens, corrections, and scope limits; the published
+          earlier files stay in place for provenance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-section" id="tracking">
+    <h2>What a full trajectory analysis would track</h2>
+    <p class="section-note">
+      <em>The Mirror Test</em> §6.2 names five variables for a full
+      corpus study. This page does not score them; it shows what the
+      paper says to measure.
+    </p>
+    <div class="stat-card">
+      <h3>Five empirical tracking variables</h3>
+      <p class="src">Source: <code>mirror_test_v1.md</code> §6.1–6.5.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Variable</th><th>What the paper says to track</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Claim intensity and scope</strong></td><td>From careful, narrow claims about specific capabilities to broader, totalizing claims about emergence, imminent AGI or ASI, recursive self-improvement, and the irrelevance of prior limits.</td></tr>
+            <tr><td><strong>Treatment of constraints</strong></td><td>How often hard limits are acknowledged versus reframed as temporary or already solved by scale and scaffolding.</td></tr>
+            <tr><td><strong>Self-reference and circularity</strong></td><td>Frequency of arguments that use the models' own outputs or the field's own progress narrative as evidence that the narrative is correct.</td></tr>
+            <tr><td><strong>Response to counter-evidence</strong></td><td>Whether failures, spiral cases, contamination, and long-session pathologies are written off as user issues, absorbed into the progress story, or treated as serious falsifying data.</td></tr>
+            <tr><td><strong>Fluency correlation</strong></td><td>As models become more fluent and tool-augmented, does the narrative become more confident, more totalizing, and less willing to entertain external constraints?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box warn">
+        <p>
+          <strong>What this page does not compute:</strong> these five
+          variables as time series. It shows the paper's escalation
+          table, the repository's case-study index, and selected evidence
+          figures. The formal corpus test is the Noether-Temporal
+          Coherence protocol above, and no real-corpus result is
+          published in this repository. For a full test, §6.3 says the
+          variables must be applied across all five rings, not only to
+          laboratory output.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-section" id="sources">
+    <h2>Sources and scope</h2>
+    <div class="chart-grid">
+      <div class="stat-card">
+        <h3>Primary sources behind this page</h3>
+        <ul>
+          <li><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v8.md">Basin Attractors, Semantic Laundering, and the Noether-Coherence Coupling (v8)</a> — attractors, laundering cases, BIFP, Noether coupling, evidence figures.</li>
+          <li><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/mirror_test_v1.md">The Mirror Test (v1)</a> — rings, loop polarity, escalation table, tracking variables, historical parallels.</li>
+          <li><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/protocols/noether_coherence_test_protocol_v1.md">Noether-Temporal Coherence Test Protocol (v1.0)</a> — corpus, vocabulary pools, autocorrelation, tests.</li>
+          <li><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/case_studies/README.md">Case Studies index</a> — 18 dated entries and framework tags.</li>
+          <li><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/tree/Main/tools/basin_depth">tools/basin_depth</a> — reference implementation and synthetic demo.</li>
+          <li><a href="dashboard.html">Repository dashboard</a> — separate snapshot of repository counts.</li>
+        </ul>
+      </div>
+      <div class="stat-card">
+        <h3>What this page does not claim</h3>
+        <ul>
+          <li>It makes no new empirical claim and reports no new measurement.</li>
+          <li>The 2018–2026 scope ladder is qualitative, taken from the order of the paper's table.</li>
+          <li>Weekly case-study counts depend on the index date, not on when an event occurred.</li>
+          <li>Evidence charts reproduce figures as the paper reports them; they do not re-check the underlying studies.</li>
+          <li>The Noether curves are a schematic of a prediction. They are not measured autocorrelation data.</li>
+          <li>Repository counts are a snapshot on 19 December 2026 and will change as files are added.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>
+    Released under the <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/LICENSE">MIT License</a>.
+    Research direction, verification, and editorial judgment are by Daniel
+    Fairbanks. This page is a static reading aid over the repository; it
+    adds no new research logic or claims of its own.
+  </p>
+  <p>
+    Questions, corrections, or specimen tips:
+    <a href="mailto:piqosoracle@gmail.com">piqosoracle@gmail.com</a> ·
+    <a href="https://x.com/piqosoracle">@piqosoracle</a> on X.
+  </p>
+</footer>
+
+</body>
+</html>
