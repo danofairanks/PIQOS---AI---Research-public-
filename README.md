@@ -26,7 +26,10 @@ New to the vocabulary this repo uses ("basin," "attractor," "coherence,"
 "defeat condition")? [`docs/lay_bridge.md`](docs/lay_bridge.md) maps each
 term in plain language to the specific paper and section that actually
 defines it — no new claim, just a reading guide, including an explicit
-"what this project is not claiming" section up front.
+"what this project is not claiming" section up front. For a visual view,
+[`docs/statistics.html`](docs/statistics.html) collects flow charts,
+selected evidence graphs, and a dated trajectory view of the framework
+and case-study record, with each figure tied to its source file.
 
 ## Index
 
