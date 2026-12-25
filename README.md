@@ -1,5 +1,8 @@
 # PIQOS AI Research (Public)
 
+[![GitHub Sponsors](https://img.shields.io/badge/sponsor-GitHub-ea4aaa?logo=github&logoColor=white)](https://github.com/sponsors/danofairanks)
+[![Donate via PayPal](https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=nolasigns123%40gmail.com&currency_code=USD)
+
 Public research output related to the PIQOS Oracle framework —
 protocols, papers, and reproducible test methodology. This repository
 is for research artifacts only: operational protocols, empirical
