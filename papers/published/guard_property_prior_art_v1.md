@@ -44,7 +44,7 @@ The enumeration over 13 states checks a model whose only edge into the effect st
 - The primary wording of the 1972 report and of the 1973 notes, which would settle the attribution dispute noted in the encyclopedia article (one oral history credits a 1972 conference paper by other authors).
 - Sections 3–5 of the 2000 paper, the 1985, 1986 and 1988 papers, HALO's evaluation, and the access-matrix papers of 1969–1976.
 
-- Prior art for a different question, how an assurance claim is inherited across components (assume-guarantee reasoning, defeaters, vacuity and mutation checks, inherited controls), is not covered here; it is in section 7b of [`model_local_proofs_travel_v1.md`](model_local_proofs_travel_v1.md), read at search-summary level only.
+- Prior art for a different question, how an assurance claim is inherited across components (assume-guarantee reasoning, defeaters, vacuity and mutation checks, inherited controls), is not covered here; it is in section 7b of [`model_local_proofs_travel_v1.md`](../drafts/model_local_proofs_travel_v1.md), read at search-summary level only.
 
 ## 6. Limitations
 

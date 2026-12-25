@@ -45,9 +45,21 @@ In addition, `#print axioms` on the Seymour main theorem reports `[propext, Clas
 
 ## 5. Results
 
-Eleven configs were attempted; {{ACC}} accepted, {{REJ}} rejected, {{UNF}} did not finish when this draft was last updated. "Accepted" is the Comparator's `Your solution is okay!`: the exported statement matches the challenge's, only the three permitted axioms are used, and the Lean default kernel accepts it.
+Eleven configs were attempted; 11 accepted, 0 rejected, 0 did not finish when this draft was last updated. "Accepted" is the Comparator's `Your solution is okay!`: the exported statement matches the challenge's, only the three permitted axioms are used, and the Lean default kernel accepts it.
 
-{{TABLE}}
+| Config | Main theorem | Challenge lines | Solution modules | Solution lines | Comparator result |
+|---|---|---|---|---|---|
+| `SeymourSecondNeighborhood` | `exists_goodVertex` | 40 | 43 | 4861 | accepted |
+| `FiniteCongruenceGraph` | `graph_criterion` | 63 | 2 | 469 | accepted |
+| `GrahamSpherical` | `full_main` | 65 | 18 | 969 | accepted |
+| `AbhyankarSathaye` | `exists_noncoordinate_polynomial` | 21 | 15 | 1445 | accepted |
+| `SecondKahnKalai` | `secondKahnKalaiBounds` | 74 | 37 | 6753 | accepted |
+| `GotsmanLinial` | `gotsmanLinialStatement` | 54 | 22 | 4022 | accepted |
+| `FormulaHitting` | `universal_hitting` | 66 | 24 | 3281 | accepted |
+| `ProjectionCounterexample` | `universal_simplex_upper_bound_false` | 45 | 41 | 3378 | accepted |
+| `Dixmier` | `main_theorem_all_universes` | 51 | 32 | 3559 | accepted |
+| `TalagrandDiscreteConvexity` | `talagrand_discrete_convexity` | 57 | 36 | 4259 | accepted |
+| `TalagrandExpectationThreshold` | `talagrand_expectation_threshold_equivalence` | 60 | 47 | 4834 | accepted |
 
 **Statement readings (route 2), for the accepted configs.** Reading each challenge statement against the English claim, as one reader. These are readings, not verification.
 
@@ -268,9 +280,19 @@ What the readings find is a match between the Lean statements and the paper's st
 
 **Where "harnessmaxxing" could still live.** In the unformalized majority, in statement fidelity for the formalized ones, and in selection: a release in which the machine-checked part is the part that is easy to check will show a clean pass rate on exactly the subset where a clean pass rate is cheap. None of these is excluded by this audit.
 
+### 6.1 A popular reading, checked against the census (added 2026-10-17)
+
+A commentary published on 16 October 2026 argues that the release shows a "91% failure rate": per its text, 372 successes out of roughly 4,000 attempts, produced by brute-forcing proofs "until the code compiles in a proof assistant like Lean". Two parts of that reading can be set against this audit's counts; the rest cannot be checked here.
+
+*The ratio.* The 4,000 attempts is the commentary's figure, and it cites no source; the census in section 2 records 722 manuscripts in 372 result families and no attempt count, so the denominator is not something this audit can confirm. A ratio of successes to attempts is a hit rate on a list of open problems, not an error rate, and "unsolved" is not "wrong". The quantity that bears on quality is the error rate among results the release claims, which this audit does not measure. The commentary reports that three manuscripts were withdrawn after a sign error; that is unverified here and, if it means three of 722, is under half of one percent of the manuscripts.
+
+*The mechanism.* "Compiles in Lean" can describe only the formalized subset: 162 of 722 manuscripts (22%) and 127 of 372 families (34%), per section 2. For the rest the catalogue's own review field reads `unchecked`, and that is where the risk described in section 6 sits. For the formalized subset, the 11 accepted configs and the two rejected controls (sections 4 and 5) show a derivation checked by the kernel, whatever search produced it. Whether that search deserves to be called reasoning is not tested here (section 6), and the commentary gives no operational test either: "cannot invent a new concept" and "fails 100% of the time" on problems needing a novel framework have no stated way to be wrong. The release includes explicit counterexamples to long-standing conjectures (for example `AbhyankarSathaye` and `ProjectionCounterexample`, section 5); this audit does not claim they show originality, only that an account of the release as interpolation has to say what they are.
+
+*What the audit supports.* The commentary's institutional point, that the difficulty is volume and verification rather than a demonstration of machine intellect, is consistent with route 4: most of the release is unchecked, and the checked part is the part that is cheap to check. Its claims about training data, about named researchers, and about the labour market are outside this audit and are not repeated.
+
 ## 7. Limitations
 
-{{ACC}} accepted configs out of 405, none rejected, so the harness's discriminating power rests on the two controls alone; configs chosen for build feasibility; one reader; a weaker sandbox; a single kernel; the Lean proofs themselves were not read beyond the top-level structure of one of them; the manuscripts were not read; the controls were run on one config; nothing here is independent of the model family that drafted the paper.
+11 accepted configs out of 405, none rejected, so the harness's discriminating power rests on the two controls alone; configs chosen for build feasibility; one reader; a weaker sandbox; a single kernel; the Lean proofs themselves were not read beyond the top-level structure of one of them; the manuscripts were not read; the controls were run on one config; nothing here is independent of the model family that drafted the paper.
 
 ## 8. Reproduction
 
@@ -278,10 +300,11 @@ The companion folder `openai_math_comparator_audit_v1/` holds `PINS.txt`, `setup
 
 ## References
 
-Sources: the repository itself (https://github.com/openai/math, commit adc7f1241); the Lean Comparator (https://github.com/leanprover/comparator) and its README for the trust model; `lean4export` (https://github.com/leanprover/lean4export); Lean 4 (https://github.com/leanprover/lean4); Mathlib (https://github.com/leanprover-community/mathlib4); `landrun` (https://github.com/Zouuup/landrun). Related in this repository: [`model_local_proofs_travel_v1.md`](model_local_proofs_travel_v1.md) (a check that passes inside one harness does not carry to a different one).
+Sources: the repository itself (https://github.com/openai/math, commit adc7f1241); the Lean Comparator (https://github.com/leanprover/comparator) and its README for the trust model; `lean4export` (https://github.com/leanprover/lean4export); Lean 4 (https://github.com/leanprover/lean4); Mathlib (https://github.com/leanprover-community/mathlib4); `landrun` (https://github.com/Zouuup/landrun). Related in this repository: [`model_local_proofs_travel_v1.md`](../drafts/model_local_proofs_travel_v1.md) (a check that passes inside one harness does not carry to a different one).
 
 ## Revision log
 
+- *2026-10-17.* Added section 6.1 (a popular reading checked against the census). No result, count or verdict above it changed.
 - *2026-10-07, v1.* Eleven short-statement configs run and accepted; two negative controls rejected; static census of the release at commit `adc7f1241`. Statement readings by one same-family reader.
 - *2026-10-27, v1.1.* Section 5.1 added: one config of the 26 October update (`LocalSmoothing`, 2,261 solution modules) run against the repository head `7ef5c0cc5ca4`, accepted, axioms checked separately, challenge file and definitions reproduced and read. Differences from the earlier setup: Mathlib from the public prebuilt cache instead of a source build, regenerable per-module setup files deleted during the run for disk space. The eleven-config results above are unchanged.
 - *Open for the next revision.* A full Mathlib build (multi-hour, several GB) to reach the 377 configs whose challenge files `import Mathlib`; an independent mathematician's read of the Lean statements, starting with the ones that define their objects from scratch (`FiniteCongruenceGraph`, `GrahamSpherical`); a run with a second kernel; a sandbox at the documented strength; for the 27 October run, a source rebuild of Mathlib in place of the cache. New results are added here with their date; a changed verdict is a correction, not an edit in place.
