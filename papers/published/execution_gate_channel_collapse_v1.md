@@ -1433,7 +1433,7 @@ drift this section's companion paper names. It did — in form, not in
 content.
 
 A separate companion check
-([`topology_with_no_exit_v1.md`](topology_with_no_exit_v1.md) §3.5's
+([`topology_with_no_exit_v1.md`](../drafts/topology_with_no_exit_v1.md) §3.5's
 Condition 5, drafts) tested this paper's own reply from §12 against
 four independent commercial LLMs, given zero framing, then compared all
 four completions directly against the reader's actual confirmation

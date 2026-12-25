@@ -27,7 +27,7 @@ vocabulary gets misread.
 - **Not** a claim that every human habit is "model collapse," or that
   people and language models are the same kind of thing. Where this
   project does compare a human case to a lab case —
-  [`register_invariance_self_falsification_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/drafts/register_invariance_self_falsification_v1.md)
+  [`register_invariance_self_falsification_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/register_invariance_self_falsification_v1.md)
   is the clearest example — it states directly what's claimed to
   transfer (a measurable pattern) and what isn't (register, aesthetic,
   institutional status). See its §1, which quotes
@@ -71,20 +71,20 @@ of every claim it publishes, including this one.
 | A safety rule that's recorded somewhere but doesn't change what actually happens, vs. one that does | **Three enforcement tiers** — zero-cost-but-logged, weak penalty folded into the reward signal, true hard constraint — [`governance_binding_axiom_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/governance_binding_axiom_v1.md) §4, with a stated, distinct defeat condition for each tier. |
 | A community that looks self-critical but never questions its actual goal | **The Illusion of Dissent** — insiders disagreeing about means while agreeing on ends — [`mirror_test_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/mirror_test_v1.md) §5.6. |
 | A vocabulary word borrowed from a real field to make a claim sound more rigorous than it is | **Semantic laundering** — [`basin_attractors_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v1.md) §2.8; the growing catalog of specific instances lives in [`laundered_vocabulary_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/laundered_vocabulary_v1.md). |
-| A critique that gets produced and shared but never actually changes anything | **The Critique Basin** — circulation (signatures, likes, citations) rewarded independently of correction — [`critique_basin_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/drafts/critique_basin_v1.md) (draft), with a stated two-tier test for telling real correction apart from a pause that later resumes unchanged. |
+| A critique that gets produced and shared but never actually changes anything | **The Critique Basin** — circulation (signatures, likes, citations) rewarded independently of correction — [`critique_basin_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/critique_basin_v1.md) (published), with a stated two-tier test for telling real correction apart from a pause that later resumes unchanged. |
 | Who actually absorbs and reinforces a claim once it's made | **The five-ring model** — labs, capital, academic legitimacy, social consensus, end users — [`mirror_test_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/mirror_test_v1.md) §5.3, with the specific mechanism by which each ring absorbs friction in §5.4. |
 
 ## Why the same table works for a lab and a person
 
 This isn't an assumption bolted on afterward — it's the specific,
 narrow thing
-[`register_invariance_self_falsification_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/drafts/register_invariance_self_falsification_v1.md)
+[`register_invariance_self_falsification_v1.md`](https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/register_invariance_self_falsification_v1.md)
 sets out to test. It takes one real, dated small-scale case and one
 real, dated lab-scale case and checks the *same* mechanisms above
 against both, row by row (its own §2 table). What differs between the
 two cases: register (technical polish vs. plain language), and which one
 a reader dismisses on sight versus takes seriously by default. What
-doesn't differ, per that draft's own explicit finding: whether the claim
+doesn't differ, per that paper's own explicit finding: whether the claim
 is falsifiable, whether the surrounding community corrects it, and
 whether it responds to challenge by engaging or by deploying one of
 `basin_attractors_v1.md`'s cataloged defensive moves. That's a specific,

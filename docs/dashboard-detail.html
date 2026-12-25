@@ -1,8 +1,9 @@
   <div class="card">
     <h2>Draft gate</h2>
     <p class="src">Source: <code>paper_rigor</code> and <code>verification_lint</code> run on each draft's main
-    document on 14 December 2026, plus word count and last commit date per entry.</p>
-    <p><strong>66 draft entries: 50 ready, 16 not ready.</strong> A draft is ready only when it passes all five
+    document on 25 December 2026, plus word count and last commit date per entry.</p>
+    <p><strong>16 draft entries: 0 ready, 16 not ready.</strong> Thirty ready documents passed the gate
+    and moved to <code>papers/published</code> on 25 December 2026. A draft is ready only when it passes all five
     checks: 0 structural gaps, 0 severe gaps, a scoping section, an end <em>Sources</em> or <em>References</em>
     section, and at least 1,000 words.</p>
     <p class="note">Of the 16 not-ready entries: twelve have no <em>Sources</em> or <em>References</em> section,
@@ -33,50 +34,9 @@
 
   <div class="card">
     <h2>Promotion backlog</h2>
-    <p class="src">Source: the drafts that pass all five gate checks and are still in <code>papers/drafts</code>;
-    days counted from each draft's last commit to 14 December 2026.</p>
-    <p><strong>30 documents pass the gate and none is published.</strong> The oldest, <code>soft_capture_v1</code>,
-    has waited 132 days. Six have waited more than 90 days, and 24 more than 30.</p>
-<div class="row"><span class="lbl">0-30 days</span><span class="track"><span class="fill" style="width:42.9%"></span></span><span class="val">6</span></div>
-<div class="row"><span class="lbl">31-60 days</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="val">14</span></div>
-<div class="row"><span class="lbl">61-90 days</span><span class="track"><span class="fill" style="width:28.6%"></span></span><span class="val">4</span></div>
-<div class="row"><span class="lbl">over 90 days</span><span class="track"><span class="fill" style="width:42.9%"></span></span><span class="val">6</span></div>
-    <p class="note">Ready drafts by time waited. "Waited" is a proxy: the repository records no date for when a
-    draft passes the gate, so a recent commit means the draft still moved and the real wait may be shorter.</p>
-    <div class="table-scroll">
-<table class="tbl"><thead><tr><th>Draft</th><th>Theme</th><th>Days waiting</th></tr></thead><tbody><tr><td><code>soft_capture_v1</code></td><td>Counter-models</td><td class="n old">132</td></tr>
-<tr><td><code>register_invariance_self_falsification_v1</code></td><td>Counter-models</td><td class="n old">118</td></tr>
-<tr><td><code>alphaevolve_singularity_claim_v1</code></td><td>Audits</td><td class="n old">117</td></tr>
-<tr><td><code>anthropic_biology_verification_layer_v1</code></td><td>Audits</td><td class="n old">117</td></tr>
-<tr><td><code>critique_basin_v1</code></td><td>Counter-models</td><td class="n old">112</td></tr>
-<tr><td><code>open_weights_transparency_v1</code></td><td>Audits</td><td class="n old">111</td></tr>
-<tr><td><code>pre_execution_gate_counter_models_v1</code></td><td>Counter-models</td><td class="n">72</td></tr>
-<tr><td><code>authorization_trajectory_counter_models_v1</code></td><td>Counter-models</td><td class="n">69</td></tr>
-<tr><td><code>second_formalisation_divergence_v1</code></td><td>Counter-models</td><td class="n">67</td></tr>
-<tr><td><code>public_admissibility_evaluators_v1</code></td><td>Replicas</td><td class="n">66</td></tr>
-<tr><td><code>gate_library_class_replication_v1</code></td><td>Replicas</td><td class="n">55</td></tr>
-<tr><td><code>guard_property_prior_art_v1</code></td><td>Audits</td><td class="n">55</td></tr>
-<tr><td><code>context_vs_weights_certificates_reading_v1</code></td><td>Readings</td><td class="n">52</td></tr>
-<tr><td><code>discoveryrsi_reading_v1</code></td><td>Readings</td><td class="n">52</td></tr>
-<tr><td><code>dream_rsi_versions_reading_v1</code></td><td>Readings</td><td class="n">52</td></tr>
-<tr><td><code>epi_reading_v1</code></td><td>Readings</td><td class="n">52</td></tr>
-<tr><td><code>agent4sci_hill_climbing_reading_v1</code></td><td>Readings</td><td class="n">49</td></tr>
-<tr><td><code>ami_labs_marcus_expressway_defeat_condition_v1</code></td><td>Audits</td><td class="n">49</td></tr>
-<tr><td><code>cultural_riddles_reading_v1</code></td><td>Readings</td><td class="n">49</td></tr>
-<tr><td><code>pnas_ai_persuasion_political_actions_reading_v1</code></td><td>Readings</td><td class="n">49</td></tr>
-<tr><td><code>research_mcp_failure_semantics_probe_v1</code></td><td>Counter-models</td><td class="n">49</td></tr>
-<tr><td><code>openai_math_comparator_audit_v1</code></td><td>Audits</td><td class="n">48</td></tr>
-<tr><td><code>convex_equilibrium_reading_v1</code></td><td>Readings</td><td class="n">35</td></tr>
-<tr><td><code>weight_editing_readings_v1</code></td><td>Readings</td><td class="n">31</td></tr>
-<tr><td><code>benchmark_validity_readings_v1</code></td><td>Readings</td><td class="n">30</td></tr>
-<tr><td><code>ai_assisted_null_cone_gravity_reading_v1</code></td><td>Readings</td><td class="n">17</td></tr>
-<tr><td><code>guard_regret_guided_harness_reading_v1</code></td><td>Readings</td><td class="n">17</td></tr>
-<tr><td><code>access_mediation_questionnaire_v1</code></td><td>Audits</td><td class="n">13</td></tr>
-<tr><td><code>lean_verification_layers_v1</code></td><td>Audits</td><td class="n">7</td></tr>
-<tr><td><code>scientisttwo_release_reading_v1</code></td><td>Readings</td><td class="n">7</td></tr></tbody></table>
-    </div>
-    <p class="note">Oldest first. Themes come from each draft's own title and opening paragraph: 13 readings,
-    7 counter-models, 2 replicas, 8 audits.</p>
+    <p class="src">Source: the drafts that pass all five gate checks and are still in <code>papers/drafts</code>.</p>
+    <p><strong>0 documents pass the gate and remain in <code>papers/drafts</code>.</strong> Thirty ready documents passed the gate and moved to <code>papers/published</code> on 25 December 2026.</p>
+    <p class="note">No draft now passes the gate and remains unpublished. The draft gate above lists the 16 entries that do not yet pass.</p>
   </div>
 
   <div class="card">
@@ -142,17 +102,15 @@
     tree; GitHub Actions runs from the API, to 12 December 2026.</p>
     <div class="kpis">
       <div class="kpi"><span class="n">320</span><span class="k">Markdown files scanned</span></div>
-      <div class="kpi"><span class="n">2</span><span class="k">Local links that miss</span></div>
+      <div class="kpi"><span class="n">0</span><span class="k">Local links that miss</span></div>
       <div class="kpi"><span class="n">375</span><span class="k">Workflow runs</span></div>
       <div class="kpi"><span class="n">13</span><span class="k">Failed runs</span></div>
     </div>
-    <p>The 320 Markdown files hold 279 links to files in this repo and 28 links to other files. Two local links miss,
+    <p>The 320 Markdown files hold 279 links to files in this repo and 28 links to other files. No local links miss,
     and one file is empty. 375 workflow runs hold 13 failures, so 96% pass; the last Pages failure was on
     25 November 2026. Six of the ten tools have no workflow file, so their tests never run in CI.</p>
     <div class="table-scroll">
-<table class="tbl"><thead><tr><th>Check</th><th>Where</th><th>Result</th><th>Detail</th></tr></thead><tbody><tr><td>Local link</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/execution_gate_channel_collapse_v1.md"><code>papers/published/execution_gate_channel_collapse_v1.md</code></a></td><td>No such file</td><td>Links topology_with_no_exit_v1.md, which exists only in papers/drafts.</td></tr>
-<tr><td>Local link</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/drafts/openai_math_comparator_audit_v1/paper_template.md"><code>papers/drafts/openai_math_comparator_audit_v1/paper_template.md</code></a></td><td>Wrong folder</td><td>Links model_local_proofs_travel_v1.md inside its own folder; the file sits one level up in papers/drafts.</td></tr>
-<tr><td>File</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/audits/evidence_index.jsonl"><code>audits/evidence_index.jsonl</code></a></td><td>Empty</td><td>0 bytes. No file or README in the repo refers to it, so nothing is indexed.</td></tr>
+<table class="tbl"><thead><tr><th>Check</th><th>Where</th><th>Result</th><th>Detail</th></tr></thead><tbody><tr><td>File</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/audits/evidence_index.jsonl"><code>audits/evidence_index.jsonl</code></a></td><td>Empty</td><td>0 bytes. No file or README in the repo refers to it, so nothing is indexed.</td></tr>
 <tr><td>CI</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/.github/workflows/attractor_scan_visual_proof_demo.yml"><code>attractor_scan visual-proof demo</code></a></td><td>3 of 4 runs failed</td><td>Manual start only. All 4 runs were on 17 Aug 2026; the last one passed.</td></tr>
 <tr><td>CI</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/.github/workflows/bifp_rebuttal_judge_demo.yml"><code>bifp rebuttal-judge demo</code></a></td><td>3 of 4 runs failed</td><td>Manual start only. All 4 runs were on 17 Aug 2026; the last one passed.</td></tr>
 <tr><td>CI</td><td><a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/.github/workflows/static.yml"><code>Deploy static content to Pages</code></a></td><td>5 of 179 runs failed</td><td>Runs on every push to Main. The last failure was on 25 Nov 2026.</td></tr>
