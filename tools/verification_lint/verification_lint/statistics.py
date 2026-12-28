@@ -41,6 +41,7 @@ _CITATION_SIGNALS = [
     re.compile(r'\bper\b|\baccording to\b|\bsource:\b|\bcited in\b|\bpublished\b', re.IGNORECASE),
     re.compile(r'\([A-Z][a-zA-Z.\'-]+(?:,|\set al\.,)?\s*(?:19|20)\d{2}\)'),  # (Author, 2026) / (Author et al., 2026)
     re.compile(r'\[\^?\d+\]'),  # footnote-style marker
+    re.compile(r'§\s?\d'),  # a section-number citation (quotes.py's counterpart signal)
 ]
 
 DEFAULT_WINDOW = 150

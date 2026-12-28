@@ -10,10 +10,11 @@ Two 2026 data streams, found independently and not previously reported
 together as one story: forward-deployed engineering (FDE) — the labor
 category that performs ambiguous, cross-system, judgment-laden
 integration work — is the best-funded, fastest-growing job category in
-the AI industry ($6.5B+ in named venture capitalization across OpenAI,
-Anthropic, and AWS alone), and an MIT study finds ~80% of the $684B
-enterprises spent on AI in 2025 produced no measurable P&L impact, with
-the gap attributed to an integration "learning gap," not model quality.
+the AI industry ($6.5B in named capitalization across OpenAI, Anthropic,
+and AWS alone), and MIT Project NANDA's own report finds 95% of
+organizations getting zero measurable return on $30–40B in enterprise
+GenAI investment, with the gap attributed to an integration "learning
+gap," not model quality.
 If current AGI/superintelligence claims held, the FDE category — doing
 precisely the work general reasoning should already absorb — should be
 contracting under automation pressure. It is instead the industry's own
@@ -37,44 +38,70 @@ treated with the same verification discipline as any other specimen.
 **Forward-deployed engineering investment, 2026:**
 
 - OpenAI capitalized "The OpenAI Deployment Company" at **$4B+**, led by
-  TPG with Advent, Bain Capital, and Brookfield as co-lead partners, and
-  acquired Tomoro (Edinburgh) specifically for its ~150 deployment
-  engineers. Reported compensation: $220K–280K base plus equity, senior
-  technical roles reaching high six figures.
-- Anthropic launched a **$1.5B+** enterprise-services joint venture with
-  Blackstone, Hellman & Friedman, and Goldman Sachs.
-- AWS separately committed **$1B** to forward-deployed AI engineers.
-- FDE job postings up **~800% in under a year**; 70% of surveyed
-  companies planned to hire FDEs by Q2 2026; large consulting firms
-  reported needing to increase FDE headcount 10x.
+  TPG with Brookfield, Advent, and Bain Capital, and acquired the London
+  consultancy Tomoro for its ~150 engineers. FDE compensation clusters
+  near $220K–230K base at the industry median; Anthropic's own posted FDE
+  listings specifically run $280K–320K base plus equity.
+- Anthropic launched a **$1.5B** enterprise-services joint venture with
+  Blackstone, Hellman & Friedman, Goldman Sachs, and General Atlantic.
+- AWS committed **$1B** of its own capital to a Forward Deployed
+  Engineering unit.
+- FDE job postings on Indeed rose **729% year over year**; a separate
+  Lightcast dataset put postings up **over 1,000%** over a similar
+  window; Deloitte went from ~8 FDE postings/month in 2025 to over
+  400/month in 2026 — a 50x increase. (The figures originally given here —
+  "~800% in under a year," "70% of surveyed companies," "large consulting
+  firms... 10x" — could not be traced to any source on a 2026-12-28
+  re-check and have been replaced, not merely re-cited.)
 
-**The enterprise-AI ROI data, MIT 2026** (52 executive interviews, a
-153-leader survey, 300 public deployments analyzed): enterprises invested
-~$684B in AI in 2025; ~$547B (~80%) produced no measurable P&L impact; 95%
-of enterprise GenAI pilots failed to deliver ROI. MIT's own stated cause:
-a "learning gap" in enterprise integration, not model quality.
+**The enterprise-AI ROI data, MIT Project NANDA, *The GenAI Divide: State
+of AI in Business 2025*** (a systematic review of 300+ public AI
+initiatives, structured interviews with 52 organizations, and a
+153-respondent survey): "Despite $30–40 billion in enterprise investment
+into GenAI, this report uncovers a surprising result in that 95% of
+organizations are getting zero return" — quoted directly from the report's
+own Executive Summary. MIT's own stated cause: "The core barrier to
+scaling is not infrastructure, regulation, or talent. It is learning."
+**Correction: the figures originally given here — "~$684B invested in
+2025, of which ~$547B (~80%) produced no measurable impact" — do not
+appear anywhere in this report and have been replaced with the real
+reported figures above, not merely re-cited.**
 
-**The isolation-vs-field data:** multi-agent LLM systems fail in
-production at 41–86.7% (a named taxonomy of 14 failure modes clustering
-around specification ambiguity, inter-agent misalignment, and
-task-verification breakdown); uncoordinated multi-agent systems amplify
-errors up to 17×, centralized/validated architectures still ~4.4×;
-enterprise agent deployment is projected to grow from under 5% (2025) to
-40% (end of 2026), with 40% of those projects themselves projected to
-fail by 2027. The dominant named failure mode, "memory hallucination," by
+**The isolation-vs-field data:** the MAST taxonomy (Cemri, Pan, Yang et
+al., "Why Do Multi-Agent LLM Systems Fail?", v3) finds multi-agent LLM
+systems failing at 41%–86.7% across 7 evaluated systems, with 14 distinct
+failure modes clustering into three categories — system design (41.77%
+of failures), inter-agent misalignment (36.94%), task verification
+(21.30%); those three percentages are shares of failures by category, a
+different statistic from the 41–86.7% headline range. Uncoordinated
+multi-agent systems reportedly amplify errors up to ~17×, centralized/
+validated architectures still ~4.4× — attribution for this specific
+figure is contested between two different papers and is not asserted as
+settled MAST content the way the 41–86.7% range is. (The adoption-growth
+claim originally given here — "under 5% (2025) to 40% (end of 2026)" —
+could not be traced to any source and has been dropped. Gartner's own
+2025-06-25 forecast is that over 40% of agentic AI projects will be
+*canceled*, not "fail," by end of 2027, on a base of a 3,412-person
+webinar-attendee poll — a forecast on a thin base, not a measured rate.)
+The dominant named failure mode in MAST, "memory hallucination," by
 construction cannot appear in short, isolated, single-session evaluation —
 it requires accumulated interaction history to occur at all.
 
 ## Checked Against Primary Sources
 
-The two investment-and-ROI streams were confirmed via separate searches,
-cross-referenced across named outlets (Forbes, TechCrunch, CIO.com,
-Semafor, MarkTechPost, and others), each reporting the dollar figures and
-company names independently rather than relying on a single source. No
-single source found connects the FDE build-out to the MIT ROI data as one
-causal story; that connection — the same "learning gap" MIT names as the
-reason enterprise AI spend fails to pay off is the gap FDEs are the paid
-answer to — is this case study's own synthesis, stated as such rather than
+The two investment-and-ROI streams were re-sourced per-claim on
+2026-12-28 (full URL list and evidence tagging in the companion paper's
+§1.2/§2.3 "Sources:" lines, not duplicated here). The MIT report
+specifically was fetched and read directly — PDF SHA256
+`dd5c5f53b9b013705c1b7377f75dd056955d3ff215c7076562c553ac8a55b68f`,
+saved alongside the companion paper, not a search-snippet citation. That
+same pass found the MIT investment figures originally stated in this case
+study do not appear anywhere in the report and corrected them (see above)
+rather than adding a citation that would not have held. No single source
+found connects the FDE build-out to the MIT ROI data as one causal story;
+that connection — the same "learning gap" MIT names as the reason
+enterprise AI spend fails to pay off is the gap FDEs are the paid answer
+to — is this case study's own synthesis, stated as such rather than
 presented as an existing conclusion.
 
 The isolation-testing material rests partly on aggregate industry
@@ -114,7 +141,7 @@ study's methodology from its primary publication; it is cited as a
 widely-covered, named study. Does not claim FDE work is unnecessary or
 illegitimate — the argument concerns what the role's existence and growth
 rate imply about competing capability claims, not the value of the role.
-Does not claim the cited failure-rate figures (41–86.7%, 17×, 4.4%) are
+Does not claim the cited failure-rate figures (41–86.7%, 17×, 4.4×) are
 precisely comparable across their source studies — likely different
 methodologies and failure definitions — they are read as convergent
 order-of-magnitude evidence, not one unified statistic. Does not extend to
@@ -126,4 +153,4 @@ a live situation, not a closed finding.
 
 ---
 
-*Specimen dated 2026-08-14 (evidence gathered), case study filed 2026-12-28; core figures reconfirmed in an independent pass the same day with no material changes found. Sources: WebSearch, cross-referenced across named trade-press outlets (Forbes, TechCrunch, CIO.com, Semafor, MarkTechPost) and the Anthropic Frontier Red Team report (quoted directly, previously verified in this project's own prior work). Applies the framework from [`../papers/drafts/forward_deployed_labor_paradox_v1.md`](../papers/drafts/forward_deployed_labor_paradox_v1.md) §1–3 (the Forward-Deployed Labor Paradox and the Isolation-Testing Validity Gap).*
+*Specimen dated 2026-08-14 (evidence gathered), case study filed 2026-12-28. Re-sourced per-claim 2026-12-28 after the companion paper's own `verification_lint` scan surfaced an uncited evidence base: this pass found two figures (the MIT investment numbers) were not just uncited but outright wrong against their named source, and three more (the original demand-signal and adoption-growth figures) untraceable to any source — all corrected or dropped above, not merely re-cited; see the companion paper's full per-section "Sources:" lines for every URL and evidence tag. Full primary-source reads in this pass: MIT Project NANDA's report (PDF, SHA256 above) and the Anthropic Frontier Red Team report (quoted directly, previously verified in this project's own prior work at `temp/pending_derivation/note_anthropic_frontier_red_team_multiagent_convergence_2026-08-13.md`). Applies the framework from [`../papers/drafts/forward_deployed_labor_paradox_v1.md`](../papers/drafts/forward_deployed_labor_paradox_v1.md) §1–3 (the Forward-Deployed Labor Paradox and the Isolation-Testing Validity Gap).*

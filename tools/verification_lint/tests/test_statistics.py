@@ -78,6 +78,20 @@ def test_large_comma_count_with_footnote_marker_not_flagged():
     assert findings == []
 
 
+def test_decimal_percent_with_section_citation_not_flagged():
+    """Regression: quotes.py already recognized a section-number
+    citation ("§3.7") as an attribution signal; this module's footnote-
+    marker signal ("[^3]" above) had no counterpart for the §-form, so
+    a statistic introduced by this project's own "(§N)" self-citation
+    convention was flagged as uncited. Caught scanning
+    levjepa_scaling_law_two_walls_reading_v1.md, where three statistics
+    in one sentence were introduced by "(§7)" with no other signal in
+    the 150-char window."""
+    text = "The three rows agree to within 0.14% (§7), per the recomputation."
+    findings = find_uncited_statistics(text)
+    assert findings == []
+
+
 def test_fraction_count_with_no_citation_is_flagged():
     text = "Roughly 3/47 of the sampled cases showed the pattern, unattributed."
     findings = find_uncited_statistics(text)

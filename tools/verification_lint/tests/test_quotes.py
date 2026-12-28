@@ -65,6 +65,21 @@ def test_quote_attributed_by_section_citation_not_flagged():
     assert findings == []
 
 
+def test_quote_attributed_by_footnote_marker_not_flagged():
+    """Regression: statistics.py's uncited-statistics detector already
+    recognized a bare footnote marker ("[1]", "[^3]") as a citation
+    signal; this module's section-citation signal (§3.7 above) had no
+    counterpart for the bracket-numeral form, so a quote followed
+    immediately by "[1]" with nothing else nearby was flagged as
+    unattributed even though it carries this project's own numbered-
+    reference convention. Caught scanning levjepa_scaling_law_two_walls_
+    reading_v1.md, where the closing quote mark was followed by "[1]"
+    with no other signal in window."""
+    text = f'The paper states directly: "{LONG_UNATTRIBUTED}" [1], and moves on.'
+    findings = find_unattributed_quotes(text)
+    assert findings == []
+
+
 def test_quote_attributed_by_markdown_link_not_flagged():
     text = f'Per [the source](https://example.com/post), the claim reads: "{LONG_UNATTRIBUTED}" verbatim.'
     findings = find_unattributed_quotes(text)

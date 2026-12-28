@@ -27,6 +27,7 @@ _ATTRIBUTION_SIGNALS = [
     re.compile(r'\b(19|20)\d{2}\b'),  # a year, loosely signaling a dated citation
     re.compile(r'\b[A-Z][a-z]+ [A-Z][a-z]+\b'),  # a plausible proper name (First Last)
     re.compile(r'§\s?\d'),  # a section-number citation (this project's own protocol/paper style)
+    re.compile(r'\[\^?\d+\]'),  # footnote-style numeric marker (statistics.py's counterpart signal)
     re.compile(r'\bPhase\s+\d\b', re.IGNORECASE),  # e.g. "BIFP Phase 5"
     re.compile(r'\b[A-Z]{2,}\b'),  # an acronym (BIFP, ICML, ...) standing in for a named source
     re.compile(r'\([^)]*\d[^)]*\)'),  # any parenthetical containing a digit (date, section, figure ref)
