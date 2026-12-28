@@ -341,5 +341,4 @@ NANDA's report (PDF fetched directly and read in full for pp.1-3; see
 §1.2). No reply has
 been sought from any company named in §1.2. Companion case study:
 [`../../case_studies/2026-12-28_fde_buildout_and_isolation_tested_claims.md`](../../case_studies/2026-12-28_fde_buildout_and_isolation_tested_claims.md)
-— not yet updated to match this re-sourcing pass; needs its own check
-before promotion.*
+— updated in the same pass to match these corrections.*
