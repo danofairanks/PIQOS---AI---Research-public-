@@ -1,0 +1,49 @@
+{
+  "path": "/home/user/PIQOS---AI---Research-public-/papers/drafts/levjepa_scaling_law_two_walls_reading_v1.md",
+  "ok": false,
+  "gap_count": 4,
+  "severe_gap_count": 4,
+  "unattributed_quotes": [
+    {
+      "quote": "an uncertainty of about 30% in the compute predicted when extrapolating over two orders of magnitude",
+      "start": 10691,
+      "end": 10793,
+      "context": "ribes \u2014 \"at scale\" [1], where \"training on fresh data at larger scales may be possible with aggressive scaling of model parameters\" [1] \u2014 is an extrapolation beyond the paper's own measured range. The paper states the resulting uncertainty directly: \"an uncertainty of about 30% in the compute predicted when extrapolating over two orders of magnitude\" [1], and names the fix needed \u2014 \"experiments at much larger scales, perhaps about 100 times our compute\" [1] \u2014 as future work, not something this paper has done.\n\n**4.4 The paper's own Discussion forecloses the comparison a \"beats LLMs\" reading of t"
+    }
+  ],
+  "uncited_statistics": [
+    {
+      "kind": "decimal_percent",
+      "value": "0.14%",
+      "start": 7670,
+      "end": 7675,
+      "context": " Table 5's printed ratios are internally consistent: \u03c1 = \u03b1/\u03b2 reproduces the printed value for all three rows (LeVJEPA, Chimera, Chinchilla) to within 0.14% (\u00a77).\n\n## 4. Findings (E1 for quotations and arithmetic, E2 for framing; leads, not verdicts)\n\n**4.1 \"Data efficient\" names a compute-allocation rati"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "0.14%",
+      "start": 17932,
+      "end": 17937,
+      "context": "rd library only; output in `checks_arithmetic_output.txt`) recomputes: \u03c1 = \u03b1/\u03b2 for all three rows of Table 5 against the printed \u03c1 values (all within 0.14%); the 27%-repeated / 73%-fresh figures summing to 100%; LeVJEPA's printed \u03c1 (0.489) against an exact square root (0.5, within 2.2%, supporting \"nearl"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "2.2%",
+      "start": 18064,
+      "end": 18068,
+      "context": "alues (all within 0.14%); the 27%-repeated / 73%-fresh figures summing to 100%; LeVJEPA's printed \u03c1 (0.489) against an exact square root (0.5, within 2.2%, supporting \"nearly\" as stated); and the derived (not printed in the paper) ratio of Chinchilla's to LeVJEPA's \u03c1, \u22482.43\u00d7, used in \u00a74.1. Plus the thre"
+    }
+  ],
+  "disclaimer": {
+    "present": true,
+    "applicable": true,
+    "word_count": 2975,
+    "min_word_count": 400,
+    "gap": false
+  },
+  "sourcing": {
+    "has_sources_statement": false,
+    "has_framework_citation": false,
+    "has_end_sourcing": false
+  }
+}

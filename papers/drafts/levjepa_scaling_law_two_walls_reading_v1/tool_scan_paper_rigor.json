@@ -1,0 +1,66 @@
+{
+  "path": "/home/user/PIQOS---AI---Research-public-/papers/drafts/levjepa_scaling_law_two_walls_reading_v1.md",
+  "ok": true,
+  "structural_gap_count": 0,
+  "total_gap_count": 0,
+  "placeholder_gaps": [],
+  "labeled_placeholders": [],
+  "falsifiability": {
+    "has_testable_markers": true,
+    "certainty_claims": [],
+    "gap": false
+  },
+  "n_references": 4,
+  "self_citation": {
+    "ratio": null,
+    "n_references": 4,
+    "n_self_cited": 0,
+    "self_cited_entries": []
+  },
+  "venue_mix": {
+    "n_formal": 3,
+    "n_informal": 0,
+    "n_unknown": 1,
+    "n_total": 4,
+    "informal_ratio": 0.0
+  },
+  "external_verification_worklist": [],
+  "limitations": {
+    "present": true,
+    "applicable": true,
+    "word_count": 2975,
+    "min_word_count": 400,
+    "has_inline_phrase": true,
+    "has_heading_section": false,
+    "gap": false
+  },
+  "citability_claim": {
+    "claims_citability": false,
+    "matched_phrases": [],
+    "n_references": 4,
+    "word_count": 2975,
+    "applicable": true,
+    "gap": false
+  },
+  "reference_parse": {
+    "section_found": true,
+    "n_entries": 4,
+    "mode": "line_heuristic",
+    "warning": "references were split by a line-end heuristic (no blank lines between entries): counts and author fields are approximate",
+    "highest_cited_number": 4
+  },
+  "hedge_density": {
+    "applicable": true,
+    "n_sentences": 73,
+    "n_hedged": 7,
+    "share": 0.0958904109589041,
+    "thesis_section_found": false,
+    "thesis_n_sentences": 0,
+    "thesis_n_hedged": 0,
+    "thesis_share": null,
+    "has_testable_markers": true,
+    "lead": false,
+    "thesis_examples": [],
+    "lead_share_threshold": 0.3
+  }
+}

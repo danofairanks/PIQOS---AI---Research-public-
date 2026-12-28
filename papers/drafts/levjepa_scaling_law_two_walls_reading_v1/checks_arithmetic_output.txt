@@ -1,0 +1,8 @@
+[PASS] rho=alpha/beta for LeVJEPA fresh-data law: computed=0.4883 printed=0.489 rel_diff=0.1377%
+[PASS] rho=alpha/beta for Chimera [Ge et al. 2026]: computed=0.8376 printed=0.838 rel_diff=0.0521%
+[PASS] rho=alpha/beta for Chinchilla [Hoffmann et al. 2022]: computed=1.1895 printed=1.19 rel_diff=0.0442%
+[PASS] repeated% + fresh% == 100: computed=100.0000 printed=100 rel_diff=0.0000%
+[PASS] LeVJEPA fresh-data rho vs exact sqrt (0.5): computed=0.4890 printed=0.5 rel_diff=2.2000%
+[DERIVED] Chinchilla rho / LeVJEPA fresh-data rho = 2.434x (Chinchilla's compute-optimal data size grows ~2.4x faster, relative to model size, than LeVJEPA's fresh-data law)
+
+5/5 printed-number checks pass within tolerance.
