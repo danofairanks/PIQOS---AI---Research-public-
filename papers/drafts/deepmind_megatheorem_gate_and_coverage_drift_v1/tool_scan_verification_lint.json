@@ -1,0 +1,70 @@
+{
+  "path": "papers/drafts/deepmind_megatheorem_gate_and_coverage_drift_v1.md",
+  "ok": false,
+  "gap_count": 7,
+  "severe_gap_count": 7,
+  "unattributed_quotes": [],
+  "uncited_statistics": [
+    {
+      "kind": "large_comma_count",
+      "value": "4,900",
+      "start": 3483,
+      "end": 3488,
+      "context": "ince \u2014 a check the earlier reading could only run once, immediately after the project's release, before most of that coverage existed.\n- Four of the ~4,900 `formal-papers-2026/arxiv` folders were read directly in the earlier pass (`2601.00032`, `2601.00040`, `2601.00113`, `2601.00135`); their content is "
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "4,900",
+      "start": 9203,
+      "end": 9208,
+      "context": "mpirical result, not an inference from the architecture alone \u2014 and it is a small, specific finding (one full build, a 60-folder static sample out of 4,900) that should be read at that scale, not generalized past it.\n\n**4.4 A clean axiom audit answers a narrower question than \"is this formalization trust"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "27,939",
+      "start": 11580,
+      "end": 11586,
+      "context": " other source checked here repeats and that does not appear anywhere in the project's own README or changelog text. A specific, non-round number like 27,939 reads as though someone actually counted something \u2014 but which something, counted how, by whom, is not stated by the source reporting it, and it is n"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "24,000",
+      "start": 19887,
+      "end": 19893,
+      "context": " against all 43\u201344 repositories (not estimated, not taken from a single secondary source), which would settle whether any of the circulating figures (24,000 / ~25k / 27,939 / nearly 28,000) is an actual tally rather than an approximation or a copied number.\n- A primary source \u2014 an arXiv paper or project p"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "27,939",
+      "start": 19903,
+      "end": 19909,
+      "context": "44 repositories (not estimated, not taken from a single secondary source), which would settle whether any of the circulating figures (24,000 / ~25k / 27,939 / nearly 28,000) is an actual tally rather than an approximation or a copied number.\n- A primary source \u2014 an arXiv paper or project page \u2014 for HumanL"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "28,000",
+      "start": 19919,
+      "end": 19925,
+      "context": "(not estimated, not taken from a single secondary source), which would settle whether any of the circulating figures (24,000 / ~25k / 27,939 / nearly 28,000) is an actual tally rather than an approximation or a copied number.\n- A primary source \u2014 an arXiv paper or project page \u2014 for HumanLean, which would"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "27,939",
+      "start": 21091,
+      "end": 21097,
+      "context": " \"DeepMind Formal Papers: Gemini 4 Put 27,939 Papers in Lean, 1,109 With Refutations,\" i10X, retrieved 2026-12-30 (i10x.ai); \"DeepMind Formal Papers: 27,939 Lean Proofs,\" Emergent News, dated 2026-12-06, retrieved 2026-12-30 (emergent.sh) \u2014 the earlier of the two and the only other source found naming the"
+    }
+  ],
+  "disclaimer": {
+    "present": true,
+    "applicable": true,
+    "word_count": 3272,
+    "min_word_count": 400,
+    "gap": false
+  },
+  "sourcing": {
+    "has_sources_statement": false,
+    "has_framework_citation": false,
+    "has_end_sourcing": false
+  }
+}
