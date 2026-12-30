@@ -1,0 +1,240 @@
+# Reviewer tag index for the GitHub-native reviewer pipeline.
+#
+# Add or update a paper's entry in the same commit that adds or moves the
+# paper. Keys are repository paths. Tags must come from the taxonomy list
+# below. A changed paper with no entry here does not open a review request.
+#
+# Tagging convention: one or more broad topics already used in
+# papers/README.md. Tags are reused as GitHub labels on reviewer signup
+# issues, so the form checkbox labels in
+# .github/ISSUE_TEMPLATE/reviewer_signup.yml must match taxonomy labels here.
+
+taxonomy:
+  - tag: attractors-and-rhetoric
+    label: "Attractors, semantic laundering, and rhetoric"
+    description: "Basin attractors, the Mirror Test, semantic laundering, register, and rhetorical patterns."
+  - tag: governance-and-binding
+    label: "Governance, binding, and execution gates"
+    description: "Binding axioms, execution gates, authorization, admissibility, and governance packets."
+  - tag: alignment-and-model-behavior
+    label: "Alignment, model behavior, and agent risk"
+    description: "Alignment, agent behavior, model collapse, deceptive or latent communication, and model risk."
+  - tag: rsi-and-ai-rd
+    label: "Recursive self-improvement and AI R&D"
+    description: "Recursive self-improvement, AI research agents, self-improvement gates, and scaling narratives."
+  - tag: benchmarks-and-readings
+    label: "Benchmarks, evaluations, and paper readings"
+    description: "Benchmarks, evaluation claims, releases, and close readings of papers and reports."
+  - tag: math-and-formal-verification
+    label: "Math, Lean, and formal verification"
+    description: "Mathematical claims, Lean and proof checkers, certificates, formalisation, and counter-models."
+  - tag: institutions-and-policy
+    label: "Institutions, policy, and social harm"
+    description: "Institutional incentives, policy, social harm, open weights, and public discourse."
+  - tag: meta-research-and-reproducibility
+    label: "Meta-research, validation, and reproducibility"
+    description: "Validation methods, reproducibility, self-checks, and evidence standards."
+
+papers:
+  papers/published/access_mediation_questionnaire_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility
+  papers/published/agent4sci_hill_climbing_reading_v1.md:
+    - benchmarks-and-readings
+    - rsi-and-ai-rd
+  papers/published/ai_assisted_null_cone_gravity_reading_v1.md:
+    - benchmarks-and-readings
+    - math-and-formal-verification
+  papers/published/ai_generated_csam_deepfake_scale_v1.md:
+    - alignment-and-model-behavior
+    - institutions-and-policy
+  papers/published/alphaevolve_singularity_claim_v1.md:
+    - alignment-and-model-behavior
+    - rsi-and-ai-rd
+  papers/published/ami_labs_marcus_expressway_defeat_condition_v1.md:
+    - rsi-and-ai-rd
+    - meta-research-and-reproducibility
+  papers/published/anthropic_biology_verification_layer_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility
+  papers/published/authorization_trajectory_counter_models_v1.md:
+    - governance-and-binding
+  papers/published/basin_attractors_v1.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v2.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v3.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v4.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v5.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v6.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v7.md:
+    - attractors-and-rhetoric
+  papers/published/basin_attractors_v8.md:
+    - attractors-and-rhetoric
+  papers/published/before_you_adopt_a_governance_packet_twenty_tests_v1.md:
+    - governance-and-binding
+  papers/published/benchmark_validity_readings_v1.md:
+    - benchmarks-and-readings
+  papers/published/closed_path_confirmation_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility
+  papers/published/conjecture_tracker_v1.md:
+    - math-and-formal-verification
+    - meta-research-and-reproducibility
+  papers/published/context_vs_weights_certificates_reading_v1.md:
+    - benchmarks-and-readings
+    - meta-research-and-reproducibility
+  papers/published/continuity_weighted_caring_risk_aversion_exclusion_v1.md:
+    - math-and-formal-verification
+    - meta-research-and-reproducibility
+  papers/published/convex_equilibrium_reading_v1.md:
+    - math-and-formal-verification
+  papers/published/critique_basin_v1.md:
+    - attractors-and-rhetoric
+    - institutions-and-policy
+  papers/published/cultural_riddles_reading_v1.md:
+    - benchmarks-and-readings
+    - institutions-and-policy
+  papers/published/discoveryrsi_reading_v1.md:
+    - benchmarks-and-readings
+    - rsi-and-ai-rd
+  papers/published/dream_rsi_versions_reading_v1.md:
+    - benchmarks-and-readings
+    - rsi-and-ai-rd
+  papers/published/epi_reading_v1.md:
+    - benchmarks-and-readings
+    - rsi-and-ai-rd
+  papers/published/execution_gate_channel_collapse_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility
+  papers/published/gate_library_class_replication_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility
+  papers/published/governance_binding_axiom_v1.md:
+    - governance-and-binding
+  papers/published/governance_binding_axiom_v2.md:
+    - governance-and-binding
+  papers/published/governance_packets_levels_depth_twenty_tests_v1.md:
+    - governance-and-binding
+  papers/published/governance_packets_levels_depth_twenty_tests_v2.md:
+    - governance-and-binding
+  papers/published/guard_property_prior_art_v1.md:
+    - governance-and-binding
+  papers/published/guard_regret_guided_harness_reading_v1.md:
+    - governance-and-binding
+    - rsi-and-ai-rd
+  papers/published/jagged_judges_meta_protocol_grounding_v1.md:
+    - attractors-and-rhetoric
+    - meta-research-and-reproducibility
+  papers/published/jagged_judges_meta_protocol_grounding_v2.md:
+    - attractors-and-rhetoric
+    - meta-research-and-reproducibility
+  papers/published/laundered_vocabulary_v1.md:
+    - attractors-and-rhetoric
+  papers/published/lean_verification_layers_v1.md:
+    - math-and-formal-verification
+  papers/published/metr_anthropic_assessments_reading_v1.md:
+    - alignment-and-model-behavior
+    - benchmarks-and-readings
+  papers/published/mirror_test_v1.md:
+    - attractors-and-rhetoric
+    - institutions-and-policy
+  papers/published/mission_premise_v1.md:
+    - attractors-and-rhetoric
+    - institutions-and-policy
+  papers/published/model_collapse_vs_alignment_failure_v1.md:
+    - alignment-and-model-behavior
+  papers/published/neuralese_claim_chain_reading_v1.md:
+    - alignment-and-model-behavior
+    - benchmarks-and-readings
+  papers/published/open_weights_transparency_v1.md:
+    - governance-and-binding
+    - institutions-and-policy
+  papers/published/openai_eim1_wedding_report_reading_v1.md:
+    - alignment-and-model-behavior
+    - benchmarks-and-readings
+  papers/published/openai_math_comparator_audit_v1.md:
+    - benchmarks-and-readings
+    - math-and-formal-verification
+  papers/published/pnas_ai_persuasion_political_actions_reading_v1.md:
+    - benchmarks-and-readings
+    - institutions-and-policy
+  papers/published/pre_execution_gate_counter_models_v1.md:
+    - governance-and-binding
+  papers/published/public_admissibility_evaluators_v1.md:
+    - governance-and-binding
+  papers/published/register_invariance_self_falsification_v1.md:
+    - attractors-and-rhetoric
+    - institutions-and-policy
+  papers/published/research_mcp_failure_semantics_probe_v1.md:
+    - benchmarks-and-readings
+    - meta-research-and-reproducibility
+  papers/published/rsi_gate_audit_preregistered_predictions_v1.md:
+    - governance-and-binding
+    - rsi-and-ai-rd
+  papers/published/rsi_gate_audit_results_v1.md:
+    - governance-and-binding
+    - rsi-and-ai-rd
+  papers/published/scientisttwo_release_reading_v1.md:
+    - benchmarks-and-readings
+    - meta-research-and-reproducibility
+  papers/published/second_formalisation_divergence_v1.md:
+    - math-and-formal-verification
+    - meta-research-and-reproducibility
+  papers/published/soft_capture_v1.md:
+    - attractors-and-rhetoric
+    - institutions-and-policy
+  papers/published/substrate_binding_deficit_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility
+  papers/published/validation_that_can_fail_v1.md:
+    - meta-research-and-reproducibility
+  papers/published/weight_editing_readings_v1.md:
+    - alignment-and-model-behavior
+    - benchmarks-and-readings
+
+  papers/drafts/anti_ai_pushback_taxonomy_v1.md:
+    - attractors-and-rhetoric
+    - institutions-and-policy
+  papers/drafts/authorization_trajectory_blind_pass_v1/README.md:
+    - governance-and-binding
+  papers/drafts/eth_preprint_toy_checks_lean_kit_v1/README.md:
+    - math-and-formal-verification
+  papers/drafts/forward_deployed_labor_paradox_v1.md:
+    - institutions-and-policy
+    - rsi-and-ai-rd
+  papers/drafts/levjepa_scaling_law_two_walls_reading_v1.md:
+    - benchmarks-and-readings
+    - rsi-and-ai-rd
+  papers/drafts/mem_proposal_reading_v1.md:
+    - alignment-and-model-behavior
+    - benchmarks-and-readings
+  papers/drafts/model_local_proofs_travel_v1.md:
+    - math-and-formal-verification
+    - meta-research-and-reproducibility
+  papers/drafts/register_dressing_v1.md:
+    - alignment-and-model-behavior
+    - attractors-and-rhetoric
+  papers/drafts/repository_self_check_v1.md:
+    - attractors-and-rhetoric
+    - meta-research-and-reproducibility
+  papers/drafts/runtime_authority_candidate_defeat_conditions_v1.md:
+    - governance-and-binding
+  papers/drafts/softmax_fix_versions_reading_v1.md:
+    - benchmarks-and-readings
+  papers/drafts/ssa_r5.3.8_review/countermodel_analysis_v1.md:
+    - math-and-formal-verification
+    - meta-research-and-reproducibility
+  papers/drafts/ssa_r5.3.8_review/descendant_standing_v1_2_note_v1.md:
+    - math-and-formal-verification
+    - meta-research-and-reproducibility
+  papers/drafts/topology_with_no_exit_v1.md:
+    - alignment-and-model-behavior
+    - attractors-and-rhetoric
+  papers/drafts/two_closed_paths_mutual_audit_v1.md:
+    - governance-and-binding
+    - meta-research-and-reproducibility

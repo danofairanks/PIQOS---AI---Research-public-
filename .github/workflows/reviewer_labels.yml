@@ -1,0 +1,38 @@
+name: Ensure reviewer pipeline labels
+
+# Runs when the pipeline files or the reviewer tag index change on Main.
+# Creates the static labels and expertise labels if they do not exist yet.
+on:
+  push:
+    branches: ["Main"]
+    paths:
+      - ".github/workflows/reviewer_*.yml"
+      - ".github/ISSUE_TEMPLATE/reviewer_*.yml"
+      - ".github/scripts/reviewer_*.py"
+      - "papers/reviewer_index.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Create missing labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/reviewer_labels.py

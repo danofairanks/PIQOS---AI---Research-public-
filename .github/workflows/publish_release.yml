@@ -1,0 +1,30 @@
+name: Announce new published papers
+
+# Creates one GitHub Release for each newly added top-level paper under
+# papers/published/. Watchers can choose "Releases only" for an email,
+# and readers can subscribe to the releases Atom feed. No email list is
+# stored or managed by this repository.
+on:
+  push:
+    branches: ["Main"]
+    paths:
+      - "papers/published/**"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout history for the push diff
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Create one release per new paper
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: python3 .github/scripts/publish_release.py

@@ -1,0 +1,30 @@
+name: Reviewer due-date reminders
+
+# Checks open review-requested issues once a day. Posts one reminder at
+# the due date (default 14 days), adds one overdue label at the later
+# threshold (default 30 days), and does not send email.
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Comment reminders and add overdue labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Override in repository Settings -> Variables.
+          REVIEW_DUE_DAYS: ${{ vars.REVIEW_DUE_DAYS || '14' }}
+          REVIEW_OVERDUE_DAYS: ${{ vars.REVIEW_OVERDUE_DAYS || '30' }}
+        run: python3 .github/scripts/reviewer_reminders.py

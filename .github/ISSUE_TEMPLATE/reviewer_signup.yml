@@ -1,0 +1,54 @@
+name: Reviewer signup
+description: Sign up to review papers in this repository.
+title: "[Reviewer signup] "
+labels:
+  - reviewer-signup
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for offering to review. This form opens a GitHub issue.
+        Pick the topics you can review. The issue gets one label per topic,
+        and new or changed papers in those topics can match your signup.
+        No email is sent from this repository. The email field is optional
+        and public if you fill it in.
+  - type: input
+    id: name
+    attributes:
+      label: Name or handle
+      description: How we should refer to you in a review request.
+      placeholder: Your name or handle
+    validations:
+      required: true
+  - type: input
+    id: github
+    attributes:
+      label: GitHub handle
+      description: Optional. Used to @mention you on review requests. If empty, the issue author's handle is used.
+      placeholder: "@your-handle"
+    validations:
+      required: false
+  - type: input
+    id: email
+    attributes:
+      label: Email
+      description: Optional contact email. It is public in this issue. This repository does not send email reminders.
+      placeholder: you@example.com
+    validations:
+      required: false
+  - type: checkboxes
+    id: expertise
+    attributes:
+      label: Expertise areas
+      description: Pick all topics you can review.
+      options:
+        - label: Attractors, semantic laundering, and rhetoric
+        - label: Governance, binding, and execution gates
+        - label: Alignment, model behavior, and agent risk
+        - label: Recursive self-improvement and AI R&D
+        - label: Benchmarks, evaluations, and paper readings
+        - label: Math, Lean, and formal verification
+        - label: Institutions, policy, and social harm
+        - label: Meta-research, validation, and reproducibility
+    validations:
+      required: true

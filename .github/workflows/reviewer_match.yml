@@ -1,0 +1,42 @@
+name: Match changed papers to reviewers
+
+# Triggers on paper changes in both published/ and drafts/ (operator
+# decision, 2026-12-30). Matches changed papers against open reviewer
+# signup issues by shared expertise labels, then opens or updates one
+# review-requested issue per matched reviewer. No external service.
+on:
+  push:
+    branches: ["Main"]
+    paths:
+      - "papers/published/**"
+      - "papers/drafts/**"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout history for the push diff
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Match papers and open review requests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          # Override in repository Settings -> Variables. Default: 14 days.
+          REVIEW_DUE_DAYS: ${{ vars.REVIEW_DUE_DAYS || '14' }}
+        run: python3 .github/scripts/reviewer_match.py

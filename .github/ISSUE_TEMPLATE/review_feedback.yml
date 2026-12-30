@@ -1,0 +1,41 @@
+name: Review feedback
+description: Submit structured feedback on a paper in this repository.
+title: "[Review feedback] "
+labels:
+  - review-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit feedback for a paper in this repository. The workflow links
+        this issue to the matching open review request and closes that
+        request. Your GitHub handle is visible on the issue. Do not include
+        private contact details.
+  - type: input
+    id: paper
+    attributes:
+      label: Paper reference
+      description: Paper path such as papers/published/name.md, or the GitHub file URL.
+      placeholder: papers/published/example_v1.md
+    validations:
+      required: true
+  - type: dropdown
+    id: recommendation
+    attributes:
+      label: Recommendation
+      options:
+        - Comment only
+        - Accept
+        - Minor revisions
+        - Major revisions
+        - Reject
+    validations:
+      required: true
+  - type: textarea
+    id: comments
+    attributes:
+      label: Comments
+      description: What you checked, what holds, and what needs work. Link evidence where you can.
+      render: markdown
+    validations:
+      required: true
