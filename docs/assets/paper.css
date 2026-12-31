@@ -1,0 +1,221 @@
+/* PIQOS AI Research (Public) -- standalone paper reading view.
+   Loaded in addition to style.css on every docs/papers/<slug>.html page.
+   Reuses style.css's CSS variables so light/dark mode and the rest of
+   the site's look stay consistent; this file only adds the long-form
+   reading layout and print rules specific to a paper body. */
+
+.paper-toolbar {
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.paper-toolbar .back-link {
+  margin-right: auto;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.paper-toolbar .back-link:hover {
+  color: var(--link);
+}
+
+.paper-toolbar a.btn,
+.paper-toolbar a.btn-secondary {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.draft-note {
+  max-width: 760px;
+  margin: -0.8rem auto 1.5rem;
+  padding: 0 1.25rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.paper-toc {
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  padding: 0 1.25rem;
+}
+
+.paper-toc details {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+
+.paper-toc summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.paper-toc nav.toc ul {
+  margin: 0.6rem 0 0.2rem;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.paper-toc nav.toc li {
+  margin: 0.25rem 0;
+}
+
+.paper-toc nav.toc a {
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.paper-toc nav.toc a:hover {
+  color: var(--link);
+}
+
+article.paper-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+article.paper-body h1 {
+  font-size: 1.65rem;
+  line-height: 1.3;
+  margin: 0 0 0.6rem;
+}
+
+article.paper-body h2 {
+  font-size: 1.3rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 4.5rem;
+}
+
+article.paper-body h3 {
+  font-size: 1.08rem;
+  margin: 1.6rem 0 0.6rem;
+  scroll-margin-top: 4.5rem;
+}
+
+article.paper-body h4 {
+  font-size: 0.98rem;
+  margin: 1.3rem 0 0.5rem;
+  scroll-margin-top: 4.5rem;
+}
+
+article.paper-body p,
+article.paper-body li {
+  color: var(--text);
+}
+
+article.paper-body > p:first-of-type {
+  color: var(--text-muted);
+}
+
+article.paper-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.8rem 0;
+}
+
+article.paper-body blockquote {
+  margin: 1rem 0;
+  padding: 0.4rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+  background: var(--bg-raised);
+  border-radius: 0 8px 8px 0;
+}
+
+article.paper-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+
+article.paper-body th,
+article.paper-body td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+article.paper-body th {
+  background: var(--tag-bg);
+}
+
+article.paper-body pre {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+}
+
+article.paper-body pre code {
+  background: none;
+  padding: 0;
+}
+
+article.paper-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+article.paper-body a {
+  word-break: break-word;
+}
+
+.paper-footer-note {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding: 1rem 1.25rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+@media print {
+  header.site-header,
+  footer.site-footer,
+  .paper-toolbar,
+  .draft-note,
+  .paper-toc {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  article.paper-body {
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  article.paper-body a {
+    color: #111;
+    text-decoration: underline;
+  }
+
+  article.paper-body h2 {
+    border-top: none;
+  }
+}

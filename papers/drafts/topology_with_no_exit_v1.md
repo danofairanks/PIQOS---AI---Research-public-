@@ -1233,8 +1233,7 @@ unaddressed, not implied by omission.
 
 ---
 
-### A.3 (2026-09-24) — Example E, extending Example D's method from a
-### reply's shape to a document's own completeness claim
+### A.3 (2026-09-24) — Example E, extending Example D's method from a reply's shape to a document's own completeness claim
 
 **Example E — a specimen's own stated verification standard, checked
 against its own conduct, applied for the first time in this appendix
@@ -1316,8 +1315,7 @@ full) before use here.*
 
 ---
 
-### A.4 (2026-09-24) — Closure: read as one argument rather than five
-### separate examples, and what that argument does and does not reach
+### A.4 (2026-09-24) — Closure: read as one argument rather than five separate examples, and what that argument does and does not reach
 
 Examples A through E were each filed as a discrete, narrow finding.
 Read together against §4's typology rather than one at a time, they
@@ -1440,8 +1438,7 @@ evaluative-judgment test, cited by description only, consistent with
 
 ---
 
-### A.5 (2026-09-25) — Example F: the mutual-credit loop, presented as
-### a recorded sequence of moves rather than a citable specimen
+### A.5 (2026-09-25) — Example F: the mutual-credit loop, presented as a recorded sequence of moves rather than a citable specimen
 
 **Sourcing, differing from Examples A–E in one respect, stated up
 front.** Every entry above classifies reproduced text this appendix

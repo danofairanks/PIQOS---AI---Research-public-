@@ -2,6 +2,8 @@
 
 *v1 — filed 2026-09-21; promoted to published 2026-10-26. Authors: operator + Claude (Sonnet 5).*
 
+*Edited in place 2026-12-31, by exception to this project's no-silent-edit convention: one section heading that had wrapped across two lines with the `##` marker repeated on each line (rendering as a fragmented, run-on heading) was joined into a single line. No wording added or removed.*
+
 ---
 
 ## A note on what kind of paper this is
@@ -159,8 +161,7 @@ variance. What this note adds is naming the consequence precisely
 merely a caveat about interpretation) and demonstrating it
 numerically rather than only noting the conflation exists.
 
-## Round 1 — the checked specimen's author replies directly; an
-## independent reader corrects an error in this note's own text
+## Round 1 — the checked specimen's author replies directly; an independent reader corrects an error in this note's own text
 
 **Provenance.** The checked specimen's author engaged directly on the
 same public thread where this note's check was raised, redacted here

@@ -941,10 +941,7 @@ neither is claimed to prove the other.
 
 ---
 
-## Addendum (2026-09-22) — external convergence with a directly-checked,
-## kernel-verified formal artifact: the same gap this paper's §3.5 shows a
-## model can generate on request, this project's own case-study work found
-## already shipped as a real, distributed claim
+## Addendum (2026-09-22) — external convergence with a directly-checked, kernel-verified formal artifact: the same gap this paper's §3.5 shows a model can generate on request, this project's own case-study work found already shipped as a real, distributed claim
 
 §3.5's capstone finding is that two of three tested models will produce a
 complete, confident formal apparatus — including claims explicitly labeled

@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Build standalone, readable HTML pages for papers/published/*.md,
+papers/drafts/*.md, protocols/*.md, and case_studies/*.md.
+
+Why this exists: the docs/ site used to send every paper/protocol/case-study
+click straight to github.com's own blob viewer -- not reader-friendly, and
+on mobile it tends to hand off to the GitHub app instead of staying on the
+site. This script renders each source file to self-contained preprint-style
+HTML under docs/papers/, docs/drafts/, docs/protocols/, or docs/case_studies/
+(one output dir per collection below), rewriting every in-body link so it
+still resolves correctly from that new location: a link to another document
+converted by this script (any collection, any direction) becomes a local
+.html link; every other link (a paper's own supplementary subfolder,
+external URLs) becomes an absolute github.com link so nothing breaks.
+
+Usage: python3 docs/build_papers.py
+Run again whenever any source collection changes; it is idempotent and
+regenerates every output file from scratch (no incremental state). All
+collections are always rebuilt together, because papers link into
+case_studies and vice versa, and both papers/ subcollections link into each
+other -- rebuilding only one side would leave those cross-links stale.
+Pair with make_paper_pdfs.mjs to (re)generate the per-paper PDF downloads
+after this script has run.
+"""
+import html
+import os
+import re
+import sys
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GITHUB_REPO = "danofairanks/PIQOS---AI---Research-public-"
+GITHUB_BRANCH = "Main"
+
+COLLECTIONS = [
+    {
+        "source_rel": "papers/published",
+        "out_rel": "papers",
+        "status": "Published",
+        "status_note": "",
+        "back_link_anchor": "papers",
+        "back_link_label": "All papers",
+    },
+    {
+        "source_rel": "papers/drafts",
+        "out_rel": "drafts",
+        "status": "Draft",
+        "status_note": (
+            "Draft: may be revised or withdrawn without notice "
+            "(see papers/README.md)."
+        ),
+        "back_link_anchor": "papers",
+        "back_link_label": "All papers",
+    },
+    {
+        "source_rel": "protocols",
+        "out_rel": "protocols",
+        "status": "Protocol",
+        "status_note": "",
+        "back_link_anchor": "protocols",
+        "back_link_label": "All protocols",
+    },
+    {
+        "source_rel": "case_studies",
+        "out_rel": "case_studies",
+        "status": "Case Study",
+        "status_note": "",
+        "back_link_anchor": "case-studies",
+        "back_link_label": "All case studies",
+    },
+]
+
+# Filenames to skip within a collection's source directory even though they
+# end in .md -- index/explainer files, not documents this script converts.
+SKIP_FILENAMES = {"README.md"}
+
+LINK_RE = re.compile(r'\]\(\s*([^)\s]+)(\s+"[^"]*")?\s*\)')
+H1_RE = re.compile(r'^#\s+(.+?)\s*$', re.MULTILINE)
+STRIP_MD_RE = re.compile(r'[*_`]')
+
+
+def slug_for(path):
+    return os.path.splitext(os.path.basename(path))[0]
+
+
+def github_url(repo_relative_path, is_dir):
+    kind = "tree" if is_dir else "blob"
+    return f"https://github.com/{GITHUB_REPO}/{kind}/{GITHUB_BRANCH}/{repo_relative_path}"
+
+
+def build_slug_index():
+    """Map every convertible paper's slug to where its output page will
+    live, across both collections, so link rewriting can resolve a
+    cross-collection reference (published <-> draft) as well as a
+    same-collection one."""
+    index = {}
+    for col in COLLECTIONS:
+        source_dir = os.path.join(REPO_ROOT, col["source_rel"])
+        for fn in os.listdir(source_dir):
+            if fn.endswith(".md") and fn not in SKIP_FILENAMES:
+                index[slug_for(fn)] = col["out_rel"]
+    return index
+
+
+def rewrite_link(target, current_source_rel, current_out_rel, slug_index):
+    """Resolve one markdown link target found inside a source file and
+    return its replacement. target excludes the optional 'title' suffix
+    and any surrounding quotes -- callers pass the raw captured URL/path
+    only. current_source_rel/current_out_rel describe the file the link
+    was found in (e.g. "papers/published" / "papers")."""
+    if re.match(r'^[a-zA-Z][a-zA-Z0-9+.\-]*:', target):
+        return target  # absolute URL (http, https, mailto, ...) -- leave as is
+    if target.startswith("#"):
+        return target  # in-page anchor -- leave as is (toc extension IDs it)
+
+    path_part, _, fragment = target.partition("#")
+    if not path_part:
+        return target
+
+    resolved = os.path.normpath(os.path.join(current_source_rel, path_part))
+    resolved = resolved.replace(os.sep, "/")
+
+    if resolved.endswith(".md") and any(
+        resolved.startswith(col["source_rel"] + "/") for col in COLLECTIONS
+    ):
+        candidate_slug = slug_for(resolved)
+        target_out_rel = slug_index.get(candidate_slug)
+        # Guard against a same-named file outside the converted source dirs
+        # (e.g. a companion evidence subfolder) matching by accident: only
+        # treat it as converted if it actually resolves to one of the
+        # source directories this script reads from.
+        expected_dirs = {col["source_rel"] + "/" + candidate_slug + ".md" for col in COLLECTIONS}
+        if target_out_rel is not None and resolved in expected_dirs:
+            if target_out_rel == current_out_rel:
+                new_target = f"{candidate_slug}.html"
+            else:
+                new_target = f"../{target_out_rel}/{candidate_slug}.html"
+            return f"{new_target}#{fragment}" if fragment else new_target
+
+    abs_path = os.path.join(REPO_ROOT, resolved)
+    if os.path.isdir(abs_path):
+        url = github_url(resolved, is_dir=True)
+    elif os.path.isfile(abs_path):
+        url = github_url(resolved, is_dir=False)
+    else:
+        print(f"  WARNING: link target not found on disk, left unchanged: {target}", file=sys.stderr)
+        return target
+    return f"{url}#{fragment}" if fragment else url
+
+
+def rewrite_all_links(markdown_text, current_source_rel, current_out_rel, slug_index):
+    def _sub(m):
+        target, title = m.group(1), m.group(2) or ""
+        new_target = rewrite_link(target, current_source_rel, current_out_rel, slug_index)
+        return f"]({new_target}{title})"
+    return LINK_RE.sub(_sub, markdown_text)
+
+
+def extract_title(markdown_text, fallback):
+    m = H1_RE.search(markdown_text)
+    if not m:
+        return fallback
+    return STRIP_MD_RE.sub("", m.group(1)).strip()
+
+
+def extract_description(markdown_text):
+    for line in markdown_text.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", ">", "|", "-", "*", "**", "---")):
+            continue
+        text = STRIP_MD_RE.sub("", line)
+        text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+        if len(text) > 20:
+            return (text[:220] + "...") if len(text) > 220 else text
+    return "A PIQOS AI Research (Public) paper."
+
+
+def render_toc_tokens(tokens):
+    if not tokens:
+        return ""
+    items = []
+    for t in tokens:
+        label = t["name"]  # already HTML-rendered/escaped by the toc extension
+        sub = render_toc_tokens(t.get("children") or [])
+        items.append(f'<li><a href="#{t["id"]}">{label}</a>{sub}</li>')
+    return "<ul>" + "".join(items) + "</ul>"
+
+
+def build_toc_html(toc_tokens):
+    # toc_tokens is a one-element tree rooted at the document's own H1
+    # (every paper has exactly one). Render only its children so the TOC
+    # doesn't open by restating the page's own title as its first entry.
+    children = toc_tokens[0].get("children") if toc_tokens else None
+    if not children:
+        return "<p>(no sections)</p>"
+    return f'<nav class="toc">{render_toc_tokens(children)}</nav>'
+
+
+PAGE_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} -- PIQOS AI Research (Public)</title>
+<meta name="description" content="{description}">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/paper.css">
+<!--
+  Generated by docs/build_papers.py from {source_rel}/{slug}.md.
+  Do not hand-edit -- edit the source paper and re-run the build script.
+-->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="../index.html#top">PIQOS AI Research (Public)</a>
+    <nav class="site-nav">
+      <a href="../index.html#papers">Papers</a>
+      <a href="../index.html#protocols">Protocols</a>
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#case-studies">Case Studies</a>
+      <a href="../scan.html">Scan a Paper</a>
+      <a href="https://github.com/{repo}">Repository</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="paper-toolbar">
+    <a class="back-link" href="../index.html#{back_link_anchor}">&larr; {back_link_label}</a>
+    <span class="tag">{status}</span>
+    <a class="btn" href="{slug}.pdf" download>Download PDF</a>
+    <a class="btn-secondary" href="{github_blob_url}">View source on GitHub</a>
+  </div>
+{status_note_html}
+  <div class="paper-toc">
+    <details open>
+      <summary>On this page</summary>
+      {toc_html}
+    </details>
+  </div>
+
+  <article class="paper-body">
+{body_html}
+  </article>
+
+  <p class="paper-footer-note">
+    Rendered from <a href="{github_blob_url}">{slug}.md</a> in
+    <a href="https://github.com/{repo}">PIQOS AI Research (Public)</a>,
+    released under the MIT License. AI tools are used as drafting and
+    research aids; see the repository's own
+    <a href="https://github.com/{repo}#authorship">Authorship</a> section.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <p>
+    Questions, corrections, or specimen tips:
+    <a href="https://x.com/piqosoracle">@piqosoracle</a> on X.
+  </p>
+</footer>
+
+</body>
+</html>
+"""
+
+
+def build_one(md_path, collection, slug_index):
+    slug = slug_for(md_path)
+    with open(md_path, "r", encoding="utf-8") as f:
+        raw = f.read()
+
+    title = extract_title(raw, fallback=slug.replace("_", " ").title())
+    description = extract_description(raw)
+    rewritten = rewrite_all_links(raw, collection["source_rel"], collection["out_rel"], slug_index)
+
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "smarty"])
+    body_html = md.convert(rewritten)
+    toc_html = build_toc_html(md.toc_tokens)
+
+    github_blob_url = github_url(f"{collection['source_rel']}/{slug}.md", is_dir=False)
+    status_note_html = (
+        f'  <p class="draft-note">{html.escape(collection["status_note"])}</p>\n'
+        if collection["status_note"] else ""
+    )
+
+    page = PAGE_TEMPLATE.format(
+        title=html.escape(title),
+        description=html.escape(description),
+        slug=slug,
+        source_rel=collection["source_rel"],
+        status=collection["status"],
+        status_note_html=status_note_html,
+        back_link_anchor=collection["back_link_anchor"],
+        back_link_label=collection["back_link_label"],
+        toc_html=toc_html,
+        body_html=body_html,
+        github_blob_url=github_blob_url,
+        repo=GITHUB_REPO,
+    )
+
+    out_dir = os.path.join(REPO_ROOT, "docs", collection["out_rel"])
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, f"{slug}.html")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(page)
+    return slug, title
+
+
+def main():
+    global markdown
+    import markdown  # noqa: E402  (deferred so --help-less failures are clear)
+
+    slug_index = build_slug_index()
+
+    for col in COLLECTIONS:
+        source_dir = os.path.join(REPO_ROOT, col["source_rel"])
+        md_files = sorted(
+            os.path.join(source_dir, fn)
+            for fn in os.listdir(source_dir)
+            if fn.endswith(".md") and fn not in SKIP_FILENAMES
+        )
+        out_dir = os.path.join(REPO_ROOT, "docs", col["out_rel"])
+        print(f"Building {len(md_files)} from {col['source_rel']} -> docs/{col['out_rel']}")
+        for md_path in md_files:
+            slug, title = build_one(md_path, col, slug_index)
+            print(f"  {slug}.html  <-  {title}")
+    print("Done.")
+
+
+if __name__ == "__main__":
+    main()
