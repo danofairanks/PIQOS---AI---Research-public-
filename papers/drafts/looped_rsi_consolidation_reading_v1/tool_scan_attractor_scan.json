@@ -37,8 +37,8 @@
         {
           "pattern": "safety",
           "text": "safety",
-          "start": 14248,
-          "end": 14254
+          "start": 16047,
+          "end": 16053
         },
         {
           "pattern": "reasoning",
@@ -49,8 +49,8 @@
         {
           "pattern": "reasoning",
           "text": "reasoning",
-          "start": 15056,
-          "end": 15065
+          "start": 16855,
+          "end": 16864
         }
       ]
     },
@@ -108,8 +108,8 @@
         {
           "pattern": "alignment_safety",
           "text": "safety",
-          "start": 14248,
-          "end": 14254
+          "start": 16047,
+          "end": 16053
         }
       ]
     },

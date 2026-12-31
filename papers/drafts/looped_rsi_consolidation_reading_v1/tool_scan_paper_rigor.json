@@ -28,7 +28,7 @@
   "limitations": {
     "present": true,
     "applicable": true,
-    "word_count": 2512,
+    "word_count": 2871,
     "min_word_count": 400,
     "has_inline_phrase": true,
     "has_heading_section": false,
@@ -38,7 +38,7 @@
     "claims_citability": false,
     "matched_phrases": [],
     "n_references": 1,
-    "word_count": 2512,
+    "word_count": 2871,
     "applicable": true,
     "gap": false
   },
@@ -51,9 +51,9 @@
   },
   "hedge_density": {
     "applicable": true,
-    "n_sentences": 75,
+    "n_sentences": 80,
     "n_hedged": 2,
-    "share": 0.02666666666666667,
+    "share": 0.025,
     "thesis_section_found": false,
     "thesis_n_sentences": 0,
     "thesis_n_hedged": 0,

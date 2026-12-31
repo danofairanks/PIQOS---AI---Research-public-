@@ -1,9 +1,16 @@
 {
   "path": "../looped_rsi_consolidation_reading_v1.md",
   "ok": false,
-  "gap_count": 20,
-  "severe_gap_count": 20,
-  "unattributed_quotes": [],
+  "gap_count": 21,
+  "severe_gap_count": 21,
+  "unattributed_quotes": [
+    {
+      "quote": "We rerun that ablation and reproduce the gap under the original prompt, but find that this gap substantially narrows when the starting prompt states the location of evaluation logs",
+      "start": 13421,
+      "end": 13603,
+      "context": "s one of HyperAgent's own internal ablations (an evolved editor compared against the initial editor on shared, fixed targets) and reports, verbatim: \"a simple prompt change substantially narrows the reported advantage of evolved editors\" (abstract); \"We rerun that ablation and reproduce the gap under the original prompt, but find that this gap substantially narrows when the starting prompt states the location of evaluation logs\" (introduction); \"Much of the observed advantage can therefore be recovered by directing the fixed initial editor to information already available in the environment\" (introduction). These sentences were checked directly against arXiv:2612.06167's ow"
+    }
+  ],
   "uncited_statistics": [
     {
       "kind": "fraction_count",
@@ -127,29 +134,29 @@
     {
       "kind": "decimal_percent",
       "value": "0.8%",
-      "start": 15825,
-      "end": 15829,
+      "start": 17624,
+      "end": 17628,
       "context": "adline ratios and their spread; the two stated ratios (5.0\u00d7, 9.9\u00d7) against the paper's printed scores; the synthesis-call share of the BabyAI total (\u22480.8%); the Paper Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim; the Table 13 means and sample standard deviations for both method"
     },
     {
       "kind": "large_comma_count",
       "value": "13,649",
-      "start": 15862,
-      "end": 15868,
+      "start": 17661,
+      "end": 17667,
       "context": "wo stated ratios (5.0\u00d7, 9.9\u00d7) against the paper's printed scores; the synthesis-call share of the BabyAI total (\u22480.8%); the Paper Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim; the Table 13 means and sample standard deviations for both methods plus a descriptive pooled-standard-de"
     },
     {
       "kind": "large_comma_count",
       "value": "129,582",
-      "start": 15873,
-      "end": 15880,
+      "start": 17672,
+      "end": 17679,
       "context": "atios (5.0\u00d7, 9.9\u00d7) against the paper's printed scores; the synthesis-call share of the BabyAI total (\u22480.8%); the Paper Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim; the Table 13 means and sample standard deviations for both methods plus a descriptive pooled-standard-deviation gap;"
     }
   ],
   "disclaimer": {
     "present": true,
     "applicable": true,
-    "word_count": 2512,
+    "word_count": 2871,
     "min_word_count": 400,
     "gap": false
   },
