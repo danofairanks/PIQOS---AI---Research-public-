@@ -2,6 +2,8 @@
 
 *Version note (v2, October 2026): removes one clause from the sourcing paragraph that gave a file path in a non-public repository. No other content changed from v1. The same clause was also removed from v1 in place, by exception to the no-silent-edit convention, so both versions are clean; cite v2.*
 
+*Edited in place 2026-12-31, same exception: three addendum headings that had wrapped across multiple lines with the `##` marker repeated on each line (rendering as fragmented, run-on headings) were joined into single lines. No wording added or removed. v1 carries the same fix.*
+
 *Status: PUBLISHED COMPANION ADDENDUM. Filed 2026-08-18; promoted to published 2026-10-26. Authors: operator + Claude (Sonnet 5).
 External grounding for `basin_attractors_v1.md` §3.9 (Meta-Protocol:
 Substrate Independence). `basin_attractors_v2.md` and later carry a short
@@ -163,8 +165,7 @@ broader (any-sustained-pressure) case.
   enough in kind to the RLHF/classifier mechanism §4(b) describes to
   count as the same category, rather than a related-but-distinct one.
 
-## Addendum (2026-08-21): CoDaS — a live, external instance of an
-## LLM-adjudicated validation gate outside AI-claim adjudication
+## Addendum (2026-08-21): CoDaS — a live, external instance of an LLM-adjudicated validation gate outside AI-claim adjudication
 
 The specimens above (§ "Secondary connections") are informal case studies
 and a proposed theoretical link. This addendum is different in kind: a
@@ -263,8 +264,7 @@ confirms or corrects the Critic/Defender description above, this addendum
 should be updated to primary-source tier and the sourcing-tier caveat
 removed or revised accordingly.
 
-## Addendum (2026-08-21, second): the legal profession's time-tested
-## answer to the same problem is human certification, not AI-checking-AI
+## Addendum (2026-08-21, second): the legal profession's time-tested answer to the same problem is human certification, not AI-checking-AI
 
 The CoDaS addendum above names an open question — whether an
 LLM-adjudicated validation gate is itself reliable under the kind of
@@ -346,8 +346,7 @@ medical/biomarker governance still being early enough that it has not yet
 had the sanctioned-failure cycle that pushed legal past the
 AI-checks-AI shape.
 
-## Addendum (2026-08-21, third): a positive contrast case — mechanical
-## verification instead of AI-adjudicated or human-certified judgment
+## Addendum (2026-08-21, third): a positive contrast case — mechanical verification instead of AI-adjudicated or human-certified judgment
 
 The two addenda above name two answers to "how do you check an AI-
 generated claim": legal's mandatory human certification, and CoDaS's
