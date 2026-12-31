@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Generate a downloadable PDF for every docs/papers/, docs/drafts/,
-// docs/protocols/, and docs/case_studies/ <slug>.html page built by
+// docs/protocols/, and docs/case_studies/ <slug>.html page, plus the
+// root-level docs/lay_bridge.html reading guide, all built by
 // build_papers.py. Run build_papers.py first (this script expects its
 // output to already exist); run this again whenever that output changes.
 //
@@ -77,6 +78,16 @@ async function main() {
       console.log(`  ${slug}.pdf`);
     }
   }
+
+  console.log("Rendering 1 PDF -> docs/lay_bridge.pdf");
+  await page.goto(`http://127.0.0.1:${PORT}/lay_bridge.html`, { waitUntil: "networkidle" });
+  await page.pdf({
+    path: path.join(DOCS_DIR, "lay_bridge.pdf"),
+    format: "A4",
+    printBackground: true,
+    margin: { top: "20mm", bottom: "20mm", left: "18mm", right: "18mm" },
+  });
+  console.log("  lay_bridge.pdf");
 
   await browser.close();
   server.close();
