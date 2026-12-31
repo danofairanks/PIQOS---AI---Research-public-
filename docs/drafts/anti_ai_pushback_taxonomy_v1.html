@@ -371,6 +371,40 @@ study:
 <a href="../case_studies/2026-12-28_anti_ai_pushback_fourth_category.html"><code>../../case_studies/2026-12-28_anti_ai_pushback_fourth_category.md</code></a>.</em></p>
   </article>
 
+  <div class="cite-box">
+    <p class="cite-label">Cite this work</p>
+    <pre class="cite-text">Fairbanks, D. &quot;The Fourth Category: A Taxonomy of AI Pushback, a Live Conflation Problem, and a Hypothesis on Where the Fear Comes From,&quot; v1.0, PIQOS AI Research (Public), 2026. https://danofairanks.github.io/PIQOS---AI---Research-public-/drafts/anti_ai_pushback_taxonomy_v1.html</pre>
+    <button type="button" class="btn-secondary cite-copy-btn">Copy citation</button>
+    <script>
+    (function() {
+      var box = document.currentScript.parentElement;
+      var btn = box.querySelector(".cite-copy-btn");
+      var pre = box.querySelector(".cite-text");
+      btn.addEventListener("click", function() {
+        var text = pre.textContent;
+        var done = function() {
+          var original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function() { btn.textContent = original; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+    </script>
+  </div>
+
   <p class="paper-footer-note">
     Rendered from <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/drafts/anti_ai_pushback_taxonomy_v1.md">anti_ai_pushback_taxonomy_v1.md</a> in
     <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-">PIQOS AI Research (Public)</a>,

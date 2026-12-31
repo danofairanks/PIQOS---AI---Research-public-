@@ -660,6 +660,40 @@ pressure untested by that paper. Full detail:
 <p>*Revision, v5 (cont&rsquo;d), 2026-09-11 (later still, cont&rsquo;d): one further addition to §2.4 (Attractor 4), from an operator-supplied ACL 2025 peer-reviewed paper, checked against what this section already documents rather than treated as a novel finding. Adds a paragraph citing Berezin, Farahbakhsh &amp; Crespi (ACL 2025, &ldquo;The TIP of the Iceberg&rdquo;), read directly from the primary source (pages 1–8 of 15 read in full). The paper formally defines and benchmarks <em>Task-in-Prompt</em> (TIP) attacks — jailbreaks that embed a seq2seq task (cipher decoding, riddles, Python execution) in the prompt so the target model reconstructs and acts on disallowed content as a side effect of solving the task, never stating the request in cleartext — via the PHRYGE benchmark (10 encodings × 4 objectives × 3 difficulty tiers = 120 prompts across 6 models). Read as a second, independent mechanism confirming the same structural finding this section already grounds in the tokenizer-fertility gap: direct-request sanity checks scored 0/100 ASR across all six tested models, while TIP attacks reached ASR up to 1.00 on four of the six — the safety layer holds against the request it was trained to recognize and fails against a logically equivalent one dressed as an unrelated task. Sharper than the tokenizer-fertility parallel alone: the paper&rsquo;s own defense-evaluation section reports keyword filtering at 0% detection across all four TIP variants (versus 50–100% against older, direct-request attacks in the same test), Llama Guard 3&rsquo;s detection dropping from 98% on direct requests to 7–61% on TIP variants, and Prompt Guard dropping from 30% to 9–17% — quoted in the paper&rsquo;s own words as bypassing keyword and pattern-based filters while appearing benign to neural content-moderation classifiers trained on direct-request patterns. Cited directly as a &ldquo;defeated condition&rdquo;: a documented, quantified defense failure against a named, peer-reviewed attack class, extending rather than duplicating this section&rsquo;s existing JBFuzz/OWASP counter-evidence. New citable source added to the reference list below.</p>
   </article>
 
+  <div class="cite-box">
+    <p class="cite-label">Cite this work</p>
+    <pre class="cite-text">Fairbanks, D. &quot;Basin Attractors, Semantic Laundering, and the Noether-Coherence Coupling: A Formal Account of Epistemic Immune Structures in Contemporary AI Discourse,&quot; v5.0, PIQOS AI Research (Public), 2026. https://danofairanks.github.io/PIQOS---AI---Research-public-/papers/basin_attractors_v5.html</pre>
+    <button type="button" class="btn-secondary cite-copy-btn">Copy citation</button>
+    <script>
+    (function() {
+      var box = document.currentScript.parentElement;
+      var btn = box.querySelector(".cite-copy-btn");
+      var pre = box.querySelector(".cite-text");
+      btn.addEventListener("click", function() {
+        var text = pre.textContent;
+        var done = function() {
+          var original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function() { btn.textContent = original; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+    </script>
+  </div>
+
   <p class="paper-footer-note">
     Rendered from <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/basin_attractors_v5.md">basin_attractors_v5.md</a> in
     <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-">PIQOS AI Research (Public)</a>,

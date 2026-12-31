@@ -282,6 +282,40 @@ are not independently re-verified here, only the specimen&rsquo;s own
 application of them.</p>
   </article>
 
+  <div class="cite-box">
+    <p class="cite-label">Cite this work</p>
+    <pre class="cite-text">Fairbanks, D. &quot;The Risk-Aversion Exclusion: A Defeat-Condition Check on a Continuity-Weighted Utility for Everettian Branches,&quot; v1.0, PIQOS AI Research (Public), 2026. https://danofairanks.github.io/PIQOS---AI---Research-public-/papers/continuity_weighted_caring_risk_aversion_exclusion_v1.html</pre>
+    <button type="button" class="btn-secondary cite-copy-btn">Copy citation</button>
+    <script>
+    (function() {
+      var box = document.currentScript.parentElement;
+      var btn = box.querySelector(".cite-copy-btn");
+      var pre = box.querySelector(".cite-text");
+      btn.addEventListener("click", function() {
+        var text = pre.textContent;
+        var done = function() {
+          var original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function() { btn.textContent = original; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+    </script>
+  </div>
+
   <p class="paper-footer-note">
     Rendered from <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-/blob/Main/papers/published/continuity_weighted_caring_risk_aversion_exclusion_v1.md">continuity_weighted_caring_risk_aversion_exclusion_v1.md</a> in
     <a href="https://github.com/danofairanks/PIQOS---AI---Research-public-">PIQOS AI Research (Public)</a>,
