@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Build standalone, readable HTML pages for every papers/published/*.md file.
+"""Build standalone, readable HTML pages for papers/published/*.md and
+papers/drafts/*.md.
 
 Why this exists: the docs/ site used to send every paper click straight to
 github.com's own blob viewer -- not reader-friendly, and on mobile it tends
 to hand off to the GitHub app instead of staying on the site. This script
-renders each paper to self-contained preprint-style HTML under docs/papers/,
-rewriting every in-body link so it still resolves correctly from that new
-location: links to another paper in this same converted set become local
-.html links, and every other link (case studies, protocols, drafts, a
-paper's own supplementary subfolder, external URLs) becomes an absolute
-github.com link so nothing breaks.
+renders each paper to self-contained preprint-style HTML under docs/papers/
+(published) or docs/drafts/ (drafts), rewriting every in-body link so it
+still resolves correctly from that new location: a link to another paper
+converted by this script (published or draft, either direction) becomes a
+local .html link; every other link (case studies, protocols, a paper's own
+supplementary subfolder, external URLs) becomes an absolute github.com link
+so nothing breaks.
 
 Usage: python3 docs/build_papers.py
-Run again whenever papers/published/*.md changes; it is idempotent and
-regenerates every output file from scratch (no incremental state).
+Run again whenever papers/published/*.md or papers/drafts/*.md changes; it
+is idempotent and regenerates every output file from scratch (no
+incremental state). Both collections are always rebuilt together, because
+a handful of published papers link into papers/drafts/ and vice versa --
+rebuilding only one side would leave those cross-links stale.
 Pair with make_paper_pdfs.mjs to (re)generate the per-paper PDF downloads
 after this script has run.
 """
@@ -23,10 +28,26 @@ import re
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUBLISHED_DIR = os.path.join(REPO_ROOT, "papers", "published")
-OUT_DIR = os.path.join(REPO_ROOT, "docs", "papers")
 GITHUB_REPO = "danofairanks/PIQOS---AI---Research-public-"
 GITHUB_BRANCH = "Main"
+
+COLLECTIONS = [
+    {
+        "source_rel": "papers/published",
+        "out_rel": "papers",
+        "status": "Published",
+        "status_note": "",
+    },
+    {
+        "source_rel": "papers/drafts",
+        "out_rel": "drafts",
+        "status": "Draft",
+        "status_note": (
+            "Draft: may be revised or withdrawn without notice "
+            "(see papers/README.md)."
+        ),
+    },
+]
 
 LINK_RE = re.compile(r'\]\(\s*([^)\s]+)(\s+"[^"]*")?\s*\)')
 H1_RE = re.compile(r'^#\s+(.+?)\s*$', re.MULTILINE)
@@ -42,11 +63,26 @@ def github_url(repo_relative_path, is_dir):
     return f"https://github.com/{GITHUB_REPO}/{kind}/{GITHUB_BRANCH}/{repo_relative_path}"
 
 
-def rewrite_link(target, published_slugs):
-    """Resolve one markdown link target found inside a papers/published/*.md
-    file and return its replacement. target excludes the optional
-    'title' suffix and any surrounding quotes -- callers pass the raw
-    captured URL/path only."""
+def build_slug_index():
+    """Map every convertible paper's slug to where its output page will
+    live, across both collections, so link rewriting can resolve a
+    cross-collection reference (published <-> draft) as well as a
+    same-collection one."""
+    index = {}
+    for col in COLLECTIONS:
+        source_dir = os.path.join(REPO_ROOT, col["source_rel"])
+        for fn in os.listdir(source_dir):
+            if fn.endswith(".md"):
+                index[slug_for(fn)] = col["out_rel"]
+    return index
+
+
+def rewrite_link(target, current_source_rel, current_out_rel, slug_index):
+    """Resolve one markdown link target found inside a source file and
+    return its replacement. target excludes the optional 'title' suffix
+    and any surrounding quotes -- callers pass the raw captured URL/path
+    only. current_source_rel/current_out_rel describe the file the link
+    was found in (e.g. "papers/published" / "papers")."""
     if re.match(r'^[a-zA-Z][a-zA-Z0-9+.\-]*:', target):
         return target  # absolute URL (http, https, mailto, ...) -- leave as is
     if target.startswith("#"):
@@ -56,13 +92,22 @@ def rewrite_link(target, published_slugs):
     if not path_part:
         return target
 
-    resolved = os.path.normpath(os.path.join("papers", "published", path_part))
+    resolved = os.path.normpath(os.path.join(current_source_rel, path_part))
     resolved = resolved.replace(os.sep, "/")
 
-    if resolved.startswith("papers/published/") and resolved.endswith(".md"):
+    if resolved.startswith("papers/") and resolved.endswith(".md"):
         candidate_slug = slug_for(resolved)
-        if candidate_slug in published_slugs:
-            new_target = f"{candidate_slug}.html"
+        target_out_rel = slug_index.get(candidate_slug)
+        # Guard against a same-named file outside the two converted source
+        # dirs (e.g. a companion evidence subfolder) matching by accident:
+        # only treat it as converted if it actually resolves to one of the
+        # two source directories this script reads from.
+        expected_dirs = {col["source_rel"] + "/" + candidate_slug + ".md" for col in COLLECTIONS}
+        if target_out_rel is not None and resolved in expected_dirs:
+            if target_out_rel == current_out_rel:
+                new_target = f"{candidate_slug}.html"
+            else:
+                new_target = f"../{target_out_rel}/{candidate_slug}.html"
             return f"{new_target}#{fragment}" if fragment else new_target
 
     abs_path = os.path.join(REPO_ROOT, resolved)
@@ -76,10 +121,10 @@ def rewrite_link(target, published_slugs):
     return f"{url}#{fragment}" if fragment else url
 
 
-def rewrite_all_links(markdown_text, published_slugs):
+def rewrite_all_links(markdown_text, current_source_rel, current_out_rel, slug_index):
     def _sub(m):
         target, title = m.group(1), m.group(2) or ""
-        new_target = rewrite_link(target, published_slugs)
+        new_target = rewrite_link(target, current_source_rel, current_out_rel, slug_index)
         return f"]({new_target}{title})"
     return LINK_RE.sub(_sub, markdown_text)
 
@@ -134,7 +179,7 @@ PAGE_TEMPLATE = """<!doctype html>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/paper.css">
 <!--
-  Generated by docs/build_papers.py from papers/published/{slug}.md.
+  Generated by docs/build_papers.py from {source_rel}/{slug}.md.
   Do not hand-edit -- edit the source paper and re-run the build script.
 -->
 </head>
@@ -161,7 +206,7 @@ PAGE_TEMPLATE = """<!doctype html>
     <a class="btn" href="{slug}.pdf" download>Download PDF</a>
     <a class="btn-secondary" href="{github_blob_url}">View source on GitHub</a>
   </div>
-
+{status_note_html}
   <div class="paper-toc">
     <details open>
       <summary>On this page</summary>
@@ -194,34 +239,41 @@ PAGE_TEMPLATE = """<!doctype html>
 """
 
 
-def build_one(md_path, published_slugs):
+def build_one(md_path, collection, slug_index):
     slug = slug_for(md_path)
     with open(md_path, "r", encoding="utf-8") as f:
         raw = f.read()
 
     title = extract_title(raw, fallback=slug.replace("_", " ").title())
     description = extract_description(raw)
-    rewritten = rewrite_all_links(raw, published_slugs)
+    rewritten = rewrite_all_links(raw, collection["source_rel"], collection["out_rel"], slug_index)
 
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "smarty"])
     body_html = md.convert(rewritten)
     toc_html = build_toc_html(md.toc_tokens)
 
-    github_blob_url = github_url(f"papers/published/{slug}.md", is_dir=False)
+    github_blob_url = github_url(f"{collection['source_rel']}/{slug}.md", is_dir=False)
+    status_note_html = (
+        f'  <p class="draft-note">{html.escape(collection["status_note"])}</p>\n'
+        if collection["status_note"] else ""
+    )
 
     page = PAGE_TEMPLATE.format(
         title=html.escape(title),
         description=html.escape(description),
         slug=slug,
-        status="Published",
+        source_rel=collection["source_rel"],
+        status=collection["status"],
+        status_note_html=status_note_html,
         toc_html=toc_html,
         body_html=body_html,
         github_blob_url=github_blob_url,
         repo=GITHUB_REPO,
     )
 
-    os.makedirs(OUT_DIR, exist_ok=True)
-    out_path = os.path.join(OUT_DIR, f"{slug}.html")
+    out_dir = os.path.join(REPO_ROOT, "docs", collection["out_rel"])
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, f"{slug}.html")
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(page)
     return slug, title
@@ -231,17 +283,20 @@ def main():
     global markdown
     import markdown  # noqa: E402  (deferred so --help-less failures are clear)
 
-    md_files = sorted(
-        os.path.join(PUBLISHED_DIR, fn)
-        for fn in os.listdir(PUBLISHED_DIR)
-        if fn.endswith(".md")
-    )
-    published_slugs = {slug_for(p) for p in md_files}
+    slug_index = build_slug_index()
 
-    print(f"Building {len(md_files)} papers -> {OUT_DIR}")
-    for md_path in md_files:
-        slug, title = build_one(md_path, published_slugs)
-        print(f"  {slug}.html  <-  {title}")
+    for col in COLLECTIONS:
+        source_dir = os.path.join(REPO_ROOT, col["source_rel"])
+        md_files = sorted(
+            os.path.join(source_dir, fn)
+            for fn in os.listdir(source_dir)
+            if fn.endswith(".md")
+        )
+        out_dir = os.path.join(REPO_ROOT, "docs", col["out_rel"])
+        print(f"Building {len(md_files)} from {col['source_rel']} -> docs/{col['out_rel']}")
+        for md_path in md_files:
+            slug, title = build_one(md_path, col, slug_index)
+            print(f"  {slug}.html  <-  {title}")
     print("Done.")
 
 

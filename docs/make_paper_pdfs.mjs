@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Generate a downloadable PDF for every docs/papers/<slug>.html page built by
-// build_papers.py. Run build_papers.py first (this script expects its output
-// to already exist); run this again whenever that output changes.
+// Generate a downloadable PDF for every docs/papers/<slug>.html and
+// docs/drafts/<slug>.html page built by build_papers.py. Run build_papers.py
+// first (this script expects its output to already exist); run this again
+// whenever that output changes.
 //
 // Renders each page in headless Chromium under print media -- same CSS rule
 // that hides the site's nav/toolbar for an actual browser print -- so the
@@ -23,7 +24,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const DOCS_DIR = path.dirname(fileURLToPath(import.meta.url));
-const PAPERS_DIR = path.join(DOCS_DIR, "papers");
+const COLLECTIONS = ["papers", "drafts"];
 const PORT = 8972;
 
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
@@ -52,26 +53,29 @@ function startServer() {
 }
 
 async function main() {
-  const htmlFiles = (await fs_promises.readdir(PAPERS_DIR)).filter((f) => f.endsWith(".html"));
-  htmlFiles.sort();
-  console.log(`Rendering ${htmlFiles.length} paper PDFs -> ${PAPERS_DIR}`);
-
   const server = await startServer();
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.emulateMedia({ media: "print" });
 
-  for (const fn of htmlFiles) {
-    const slug = fn.replace(/\.html$/, "");
-    const url = `http://127.0.0.1:${PORT}/papers/${fn}`;
-    await page.goto(url, { waitUntil: "networkidle" });
-    await page.pdf({
-      path: path.join(PAPERS_DIR, `${slug}.pdf`),
-      format: "A4",
-      printBackground: true,
-      margin: { top: "20mm", bottom: "20mm", left: "18mm", right: "18mm" },
-    });
-    console.log(`  ${slug}.pdf`);
+  for (const collection of COLLECTIONS) {
+    const dir = path.join(DOCS_DIR, collection);
+    const htmlFiles = (await fs_promises.readdir(dir)).filter((f) => f.endsWith(".html"));
+    htmlFiles.sort();
+    console.log(`Rendering ${htmlFiles.length} PDFs -> docs/${collection}`);
+
+    for (const fn of htmlFiles) {
+      const slug = fn.replace(/\.html$/, "");
+      const url = `http://127.0.0.1:${PORT}/${collection}/${fn}`;
+      await page.goto(url, { waitUntil: "networkidle" });
+      await page.pdf({
+        path: path.join(dir, `${slug}.pdf`),
+        format: "A4",
+        printBackground: true,
+        margin: { top: "20mm", bottom: "20mm", left: "18mm", right: "18mm" },
+      });
+      console.log(`  ${slug}.pdf`);
+    }
   }
 
   await browser.close();
