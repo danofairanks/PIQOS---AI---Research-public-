@@ -1,0 +1,168 @@
+{
+  "path": "../looped_rsi_consolidation_reading_v1.md",
+  "ok": false,
+  "gap_count": 21,
+  "severe_gap_count": 21,
+  "unattributed_quotes": [
+    {
+      "quote": "We rerun that ablation and reproduce the gap under the original prompt, but find that this gap substantially narrows when the starting prompt states the location of evaluation logs",
+      "start": 13421,
+      "end": 13603,
+      "context": "s one of HyperAgent's own internal ablations (an evolved editor compared against the initial editor on shared, fixed targets) and reports, verbatim: \"a simple prompt change substantially narrows the reported advantage of evolved editors\" (abstract); \"We rerun that ablation and reproduce the gap under the original prompt, but find that this gap substantially narrows when the starting prompt states the location of evaluation logs\" (introduction); \"Much of the observed advantage can therefore be recovered by directing the fixed initial editor to information already available in the environment\" (introduction). These sentences were checked directly against arXiv:2612.06167's ow"
+    }
+  ],
+  "uncited_statistics": [
+    {
+      "kind": "fraction_count",
+      "value": "1996/1997",
+      "start": 2460,
+      "end": 2469,
+      "context": "-RSI or HyperAgent.\n- The eleven prior RSI methods named in the paper's own Related Work (Good 1966; Schmidhuber 1987, 2003; Success-Story Algorithm, 1996/1997; STOP, 2024; G\u00f6del Agent and SICA, 2025; Darwin G\u00f6del Machine, Huxley-G\u00f6del Machine, Mendel G\u00f6del Machine, Red Queen G\u00f6del Machine, and HyperAgent, a"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "13,649",
+      "start": 4523,
+      "end": 4529,
+      "context": " 51.4 vs. 51.0 units on BabyAI and 86.8 vs. 88.0 on Crafter (Looped-RSI is not winning by spending more); Table 12 breaks the Paper Review appendix's 13,649 vs. 129,582 total LLM calls into named line items.\n- Failures are disclosed, not smoothed over: on the Qwen-Crafter run, \"none of the six task consol"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "129,582",
+      "start": 4534,
+      "end": 4541,
+      "context": "1.0 units on BabyAI and 86.8 vs. 88.0 on Crafter (Looped-RSI is not winning by spending more); Table 12 breaks the Paper Review appendix's 13,649 vs. 129,582 total LLM calls into named line items.\n- Failures are disclosed, not smoothed over: on the Qwen-Crafter run, \"none of the six task consolidations cha"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "0.8%",
+      "start": 5146,
+      "end": 5150,
+      "context": "two stated headline ratios (5.0\u00d7, 9.9\u00d7), the Paper-Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim, the synthesis-call share (\u22480.8% of the BabyAI total), and the Table 13 means and sample standard deviations (0.884\u00b10.022 vs. 0.802\u00b10.008) all reproduce from the paper's own printed "
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "9.09%",
+      "start": 5856,
+      "end": 5861,
+      "context": "ot verdicts)\n\n**4.1 (E1) Every headline comparative number is a single trajectory against a single trajectory.** BabyAI (100% vs. 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs."
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "5.45%",
+      "start": 5866,
+      "end": 5871,
+      "context": "s)\n\n**4.1 (E1) Every headline comparative number is a single trajectory against a single trajectory.** BabyAI (100% vs. 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "49.1%",
+      "start": 5890,
+      "end": 5895,
+      "context": "dline comparative number is a single trajectory against a single trajectory.** BabyAI (100% vs. 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "9.8%",
+      "start": 5900,
+      "end": 5904,
+      "context": "arative number is a single trajectory against a single trajectory.** BabyAI (100% vs. 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI again"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "41.7%",
+      "start": 5924,
+      "end": 5929,
+      "context": "le trajectory against a single trajectory.** BabyAI (100% vs. 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI against one run of HyperAgent."
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "4.2%",
+      "start": 5934,
+      "end": 5938,
+      "context": "ory against a single trajectory.** BabyAI (100% vs. 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI against one run of HyperAgent. No seeds"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "47.5%",
+      "start": 5985,
+      "end": 5990,
+      "context": " 84%), Crafter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI against one run of HyperAgent. No seeds, no repeats, no variance estimate anywhere in the m"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "2.5%",
+      "start": 5995,
+      "end": 5999,
+      "context": "fter/Qwen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI against one run of HyperAgent. No seeds, no repeats, no variance estimate anywhere in the main resul"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "19.09%",
+      "start": 6001,
+      "end": 6007,
+      "context": "wen (9.09% vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI against one run of HyperAgent. No seeds, no repeats, no variance estimate anywhere in the main results. The "
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "0.0%",
+      "start": 6012,
+      "end": 6016,
+      "context": "vs. 5.45%), Crafter/Gemini (49.1% vs. 9.8%), MiniHack/Gemini (41.7% vs. 4.2%), and both cross-environment transfer tables (47.5% vs. 2.5%; 19.09% vs. 0.0%) are each one run of Looped-RSI against one run of HyperAgent. No seeds, no repeats, no variance estimate anywhere in the main results. The one place"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "19.09%",
+      "start": 7849,
+      "end": 7855,
+      "context": "age has an untested alternative explanation sitting in the paper's own appendix.** Section 4.2 and Table 3 attribute Looped-RSI's transfer win (e.g., 19.09% vs. 0.0% on BabyAI\u2192Crafter) to the consolidated improver being a generally better self-improvement mechanism. But Appendix B.2 discloses, in its own "
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "0.0%",
+      "start": 7860,
+      "end": 7864,
+      "context": "untested alternative explanation sitting in the paper's own appendix.** Section 4.2 and Table 3 attribute Looped-RSI's transfer win (e.g., 19.09% vs. 0.0% on BabyAI\u2192Crafter) to the consolidated improver being a generally better self-improvement mechanism. But Appendix B.2 discloses, in its own words, th"
+    },
+    {
+      "kind": "fraction_count",
+      "value": "3/10",
+      "start": 12627,
+      "end": 12631,
+      "context": "mes external to the proposing LLM rather than the LLM's own narrative, and the paper discloses its own negative results (rejected consolidations, the 3/10 non-convergent resamples). This is a standard empirical paper with a real, checkable mechanism; the issues above are about evidentiary weight and fra"
+    },
+    {
+      "kind": "decimal_percent",
+      "value": "0.8%",
+      "start": 17624,
+      "end": 17628,
+      "context": "adline ratios and their spread; the two stated ratios (5.0\u00d7, 9.9\u00d7) against the paper's printed scores; the synthesis-call share of the BabyAI total (\u22480.8%); the Paper Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim; the Table 13 means and sample standard deviations for both method"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "13,649",
+      "start": 17661,
+      "end": 17667,
+      "context": "wo stated ratios (5.0\u00d7, 9.9\u00d7) against the paper's printed scores; the synthesis-call share of the BabyAI total (\u22480.8%); the Paper Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim; the Table 13 means and sample standard deviations for both methods plus a descriptive pooled-standard-de"
+    },
+    {
+      "kind": "large_comma_count",
+      "value": "129,582",
+      "start": 17672,
+      "end": 17679,
+      "context": "atios (5.0\u00d7, 9.9\u00d7) against the paper's printed scores; the synthesis-call share of the BabyAI total (\u22480.8%); the Paper Review call totals (13,649 and 129,582) and their 9.5\u00d7 reduction claim; the Table 13 means and sample standard deviations for both methods plus a descriptive pooled-standard-deviation gap;"
+    }
+  ],
+  "disclaimer": {
+    "present": true,
+    "applicable": true,
+    "word_count": 2871,
+    "min_word_count": 400,
+    "gap": false
+  },
+  "sourcing": {
+    "has_sources_statement": false,
+    "has_framework_citation": false,
+    "has_end_sourcing": false
+  }
+}
