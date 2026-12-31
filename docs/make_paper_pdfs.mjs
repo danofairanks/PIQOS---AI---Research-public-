@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Generate a downloadable PDF for every docs/papers/<slug>.html and
-// docs/drafts/<slug>.html page built by build_papers.py. Run build_papers.py
-// first (this script expects its output to already exist); run this again
-// whenever that output changes.
+// Generate a downloadable PDF for every docs/papers/, docs/drafts/,
+// docs/protocols/, and docs/case_studies/ <slug>.html page built by
+// build_papers.py. Run build_papers.py first (this script expects its
+// output to already exist); run this again whenever that output changes.
 //
 // Renders each page in headless Chromium under print media -- same CSS rule
 // that hides the site's nav/toolbar for an actual browser print -- so the
@@ -24,7 +24,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const DOCS_DIR = path.dirname(fileURLToPath(import.meta.url));
-const COLLECTIONS = ["papers", "drafts"];
+const COLLECTIONS = ["papers", "drafts", "protocols", "case_studies"];
 const PORT = 8972;
 
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };

@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Build standalone, readable HTML pages for papers/published/*.md and
-papers/drafts/*.md.
+"""Build standalone, readable HTML pages for papers/published/*.md,
+papers/drafts/*.md, protocols/*.md, and case_studies/*.md.
 
-Why this exists: the docs/ site used to send every paper click straight to
-github.com's own blob viewer -- not reader-friendly, and on mobile it tends
-to hand off to the GitHub app instead of staying on the site. This script
-renders each paper to self-contained preprint-style HTML under docs/papers/
-(published) or docs/drafts/ (drafts), rewriting every in-body link so it
-still resolves correctly from that new location: a link to another paper
-converted by this script (published or draft, either direction) becomes a
-local .html link; every other link (case studies, protocols, a paper's own
-supplementary subfolder, external URLs) becomes an absolute github.com link
-so nothing breaks.
+Why this exists: the docs/ site used to send every paper/protocol/case-study
+click straight to github.com's own blob viewer -- not reader-friendly, and
+on mobile it tends to hand off to the GitHub app instead of staying on the
+site. This script renders each source file to self-contained preprint-style
+HTML under docs/papers/, docs/drafts/, docs/protocols/, or docs/case_studies/
+(one output dir per collection below), rewriting every in-body link so it
+still resolves correctly from that new location: a link to another document
+converted by this script (any collection, any direction) becomes a local
+.html link; every other link (a paper's own supplementary subfolder,
+external URLs) becomes an absolute github.com link so nothing breaks.
 
 Usage: python3 docs/build_papers.py
-Run again whenever papers/published/*.md or papers/drafts/*.md changes; it
-is idempotent and regenerates every output file from scratch (no
-incremental state). Both collections are always rebuilt together, because
-a handful of published papers link into papers/drafts/ and vice versa --
-rebuilding only one side would leave those cross-links stale.
+Run again whenever any source collection changes; it is idempotent and
+regenerates every output file from scratch (no incremental state). All
+collections are always rebuilt together, because papers link into
+case_studies and vice versa, and both papers/ subcollections link into each
+other -- rebuilding only one side would leave those cross-links stale.
 Pair with make_paper_pdfs.mjs to (re)generate the per-paper PDF downloads
 after this script has run.
 """
@@ -37,6 +37,8 @@ COLLECTIONS = [
         "out_rel": "papers",
         "status": "Published",
         "status_note": "",
+        "back_link_anchor": "papers",
+        "back_link_label": "All papers",
     },
     {
         "source_rel": "papers/drafts",
@@ -46,8 +48,30 @@ COLLECTIONS = [
             "Draft: may be revised or withdrawn without notice "
             "(see papers/README.md)."
         ),
+        "back_link_anchor": "papers",
+        "back_link_label": "All papers",
+    },
+    {
+        "source_rel": "protocols",
+        "out_rel": "protocols",
+        "status": "Protocol",
+        "status_note": "",
+        "back_link_anchor": "protocols",
+        "back_link_label": "All protocols",
+    },
+    {
+        "source_rel": "case_studies",
+        "out_rel": "case_studies",
+        "status": "Case Study",
+        "status_note": "",
+        "back_link_anchor": "case-studies",
+        "back_link_label": "All case studies",
     },
 ]
+
+# Filenames to skip within a collection's source directory even though they
+# end in .md -- index/explainer files, not documents this script converts.
+SKIP_FILENAMES = {"README.md"}
 
 LINK_RE = re.compile(r'\]\(\s*([^)\s]+)(\s+"[^"]*")?\s*\)')
 H1_RE = re.compile(r'^#\s+(.+?)\s*$', re.MULTILINE)
@@ -72,7 +96,7 @@ def build_slug_index():
     for col in COLLECTIONS:
         source_dir = os.path.join(REPO_ROOT, col["source_rel"])
         for fn in os.listdir(source_dir):
-            if fn.endswith(".md"):
+            if fn.endswith(".md") and fn not in SKIP_FILENAMES:
                 index[slug_for(fn)] = col["out_rel"]
     return index
 
@@ -95,13 +119,15 @@ def rewrite_link(target, current_source_rel, current_out_rel, slug_index):
     resolved = os.path.normpath(os.path.join(current_source_rel, path_part))
     resolved = resolved.replace(os.sep, "/")
 
-    if resolved.startswith("papers/") and resolved.endswith(".md"):
+    if resolved.endswith(".md") and any(
+        resolved.startswith(col["source_rel"] + "/") for col in COLLECTIONS
+    ):
         candidate_slug = slug_for(resolved)
         target_out_rel = slug_index.get(candidate_slug)
-        # Guard against a same-named file outside the two converted source
-        # dirs (e.g. a companion evidence subfolder) matching by accident:
-        # only treat it as converted if it actually resolves to one of the
-        # two source directories this script reads from.
+        # Guard against a same-named file outside the converted source dirs
+        # (e.g. a companion evidence subfolder) matching by accident: only
+        # treat it as converted if it actually resolves to one of the
+        # source directories this script reads from.
         expected_dirs = {col["source_rel"] + "/" + candidate_slug + ".md" for col in COLLECTIONS}
         if target_out_rel is not None and resolved in expected_dirs:
             if target_out_rel == current_out_rel:
@@ -201,7 +227,7 @@ PAGE_TEMPLATE = """<!doctype html>
 
 <main id="top">
   <div class="paper-toolbar">
-    <a class="back-link" href="../index.html#papers">&larr; All papers</a>
+    <a class="back-link" href="../index.html#{back_link_anchor}">&larr; {back_link_label}</a>
     <span class="tag">{status}</span>
     <a class="btn" href="{slug}.pdf" download>Download PDF</a>
     <a class="btn-secondary" href="{github_blob_url}">View source on GitHub</a>
@@ -265,6 +291,8 @@ def build_one(md_path, collection, slug_index):
         source_rel=collection["source_rel"],
         status=collection["status"],
         status_note_html=status_note_html,
+        back_link_anchor=collection["back_link_anchor"],
+        back_link_label=collection["back_link_label"],
         toc_html=toc_html,
         body_html=body_html,
         github_blob_url=github_blob_url,
@@ -290,7 +318,7 @@ def main():
         md_files = sorted(
             os.path.join(source_dir, fn)
             for fn in os.listdir(source_dir)
-            if fn.endswith(".md")
+            if fn.endswith(".md") and fn not in SKIP_FILENAMES
         )
         out_dir = os.path.join(REPO_ROOT, "docs", col["out_rel"])
         print(f"Building {len(md_files)} from {col['source_rel']} -> docs/{col['out_rel']}")
