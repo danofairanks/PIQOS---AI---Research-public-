@@ -1,0 +1,20 @@
+[INFO] BabyAI/Qwen ratio: computed=1.1905 (paper states absolute scores only, no ratio printed)
+[INFO] Crafter/Qwen ratio: computed=1.6679 (paper states absolute scores only, no ratio printed)
+[PASS] Crafter/Gemini ratio (paper states 5.0x): computed=5.0102 printed=5.0 rel_diff=0.2041%
+[PASS] MiniHack/Gemini ratio (paper states 9.9x, abstract 'up to 9.9x'): computed=9.9286 printed=9.9 rel_diff=0.2886%
+[INFO] Spread of all 4 ratios: 1.19x - 9.93x (abstract headlines the maximum, 'up to 9.9x')
+[PASS] synthesis calls as % of BabyAI total (paper states 'approximately 0.8%'): computed=0.8178 printed=0.8 rel_diff=2.2287%
+[PASS] Looped-RSI Paper-Review total calls (sum of 3 line items): computed=13649.0000 printed=13649 rel_diff=0.0000%
+[PASS] HyperAgent Paper-Review total calls (sum of 2 line items): computed=129582.0000 printed=129582 rel_diff=0.0000%
+[PASS] Paper-Review call-reduction ratio (paper states 'approximately 9.5x fewer'): computed=9.4939 printed=9.5 rel_diff=0.0644%
+[PASS] Looped-RSI test mean (5 runs): computed=0.8840 printed=0.884 rel_diff=0.0000%
+[PASS] Looped-RSI test sample stdev (5 runs): computed=0.0219 printed=0.022 rel_diff=0.4141%
+[PASS] HyperAgent test mean (5 runs): computed=0.8020 printed=0.802 rel_diff=0.0000%
+[PASS] HyperAgent test sample stdev (5 runs): computed=0.0084 printed=0.008 rel_diff=4.5825%
+[INFO] (rsi_mean - hyper_mean) / pooled_sd ~= 4.94 -- reported descriptively only; the paper computes no significance test and neither does this script (n=5 per arm, no independence/normality claim made).
+[INFO] Author overlap: 7/8 of this paper's authors also appear on the Huxley-Godel Machine author list.
+[INFO] This-paper-only: ['Yifan Xu']
+[INFO] HGM-only: ['Mingchen Zhuge']
+[PASS] Author overlap count (Looped-RSI vs HGM): computed=7.0000 printed=7 rel_diff=0.0000%
+
+Summary: 11/11 checks passed.
