@@ -33,11 +33,13 @@ after this script has run.
 import html
 import os
 import re
+import subprocess
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GITHUB_REPO = "danofairanks/PIQOS---AI---Research-public-"
 GITHUB_BRANCH = "Main"
+SITE_URL = "https://danofairanks.github.io/PIQOS---AI---Research-public-"
 
 COLLECTIONS = [
     {
@@ -187,6 +189,83 @@ def rewrite_lay_bridge_links(markdown_text, slug_index):
     return LAY_BRIDGE_BLOB_RE.sub(_sub, markdown_text)
 
 
+DATE_PREFIX_RE = re.compile(r'^(\d{4}-\d{2}-\d{2})_')
+VERSION_SUFFIX_RE = re.compile(r'_v(\d+)$')
+
+
+def git_year(repo_relative_path):
+    """Year of the source file's last commit, for the citation box's
+    plain-text "vN.0, PIQOS AI Research (Public), <year>" clause -- derived
+    rather than hardcoded so it can't silently go stale. None if git has no
+    history for the path (e.g. not yet committed)."""
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%ad", "--date=format:%Y", "--", repo_relative_path],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5,
+        )
+        return result.stdout.strip() or None
+    except Exception:
+        return None
+
+
+def build_citation(title, slug, source_rel, page_url):
+    """Plain-text citation string for the copy-paste box, adapted from the
+    citation example already in this repo's own README.md Attribution
+    section (Fairbanks, D. *Title*, vN.0, PIQOS AI Research (Public),
+    year.) -- quotes instead of markdown-italics so the copied text is
+    plain and portable, not markdown source. Papers/drafts/protocols are
+    versioned (slug ends _vN): cite by version + year of last commit.
+    Case studies are dated snapshots, not versions (slug starts
+    <date>_): cite by that date instead -- it's already the citable unit
+    the rest of the site keys case studies by."""
+    date_match = DATE_PREFIX_RE.match(slug)
+    version_match = VERSION_SUFFIX_RE.search(slug)
+    if date_match:
+        when_clause = f"PIQOS AI Research (Public), {date_match.group(1)}"
+    elif version_match:
+        year = git_year(f"{source_rel}/{slug}.md") or "2026"
+        when_clause = f"v{version_match.group(1)}.0, PIQOS AI Research (Public), {year}"
+    else:
+        when_clause = "PIQOS AI Research (Public)"
+    return f'Fairbanks, D. "{title}," {when_clause}. {page_url}'
+
+
+CITE_BOX_TEMPLATE = """  <div class="cite-box">
+    <p class="cite-label">Cite this work</p>
+    <pre class="cite-text">{citation_text}</pre>
+    <button type="button" class="btn-secondary cite-copy-btn">Copy citation</button>
+    <script>
+    (function() {{
+      var box = document.currentScript.parentElement;
+      var btn = box.querySelector(".cite-copy-btn");
+      var pre = box.querySelector(".cite-text");
+      btn.addEventListener("click", function() {{
+        var text = pre.textContent;
+        var done = function() {{
+          var original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function() {{ btn.textContent = original; }}, 1500);
+        }};
+        if (navigator.clipboard && navigator.clipboard.writeText) {{
+          navigator.clipboard.writeText(text).then(done);
+        }} else {{
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }}
+      }});
+    }})();
+    </script>
+  </div>
+"""
+
+
 def extract_title(markdown_text, fallback):
     m = H1_RE.search(markdown_text)
     if not m:
@@ -276,6 +355,7 @@ PAGE_TEMPLATE = """<!doctype html>
 {body_html}
   </article>
 
+{cite_box_html}
   <p class="paper-footer-note">
     Rendered from <a href="{github_blob_url}">{slug}.md</a> in
     <a href="https://github.com/{repo}">PIQOS AI Research (Public)</a>,
@@ -316,6 +396,10 @@ def build_one(md_path, collection, slug_index):
         if collection["status_note"] else ""
     )
 
+    page_url = f"{SITE_URL}/{collection['out_rel']}/{slug}.html"
+    citation_text = build_citation(title, slug, collection["source_rel"], page_url)
+    cite_box_html = CITE_BOX_TEMPLATE.format(citation_text=html.escape(citation_text))
+
     page = PAGE_TEMPLATE.format(
         title=html.escape(title),
         description=html.escape(description),
@@ -327,6 +411,7 @@ def build_one(md_path, collection, slug_index):
         back_link_label=collection["back_link_label"],
         toc_html=toc_html,
         body_html=body_html,
+        cite_box_html=cite_box_html,
         github_blob_url=github_blob_url,
         repo=GITHUB_REPO,
     )
@@ -387,6 +472,7 @@ LAY_BRIDGE_PAGE_TEMPLATE = """<!doctype html>
 {body_html}
   </article>
 
+{cite_box_html}
   <p class="paper-footer-note">
     Rendered from <a href="{github_blob_url}">lay_bridge.md</a> in
     <a href="https://github.com/{repo}">PIQOS AI Research (Public)</a>,
@@ -423,11 +509,18 @@ def build_lay_bridge(slug_index):
 
     github_blob_url = github_url("docs/lay_bridge.md", is_dir=False)
 
+    filed_match = re.search(r'Filed (\d{4}-\d{2}-\d{2})', raw)
+    page_url = f"{SITE_URL}/lay_bridge.html"
+    when_clause = f"PIQOS AI Research (Public), {filed_match.group(1)}" if filed_match else "PIQOS AI Research (Public)"
+    citation_text = f'Fairbanks, D. "{title}," {when_clause}. {page_url}'
+    cite_box_html = CITE_BOX_TEMPLATE.format(citation_text=html.escape(citation_text))
+
     page = LAY_BRIDGE_PAGE_TEMPLATE.format(
         title=html.escape(title),
         description=html.escape(description),
         toc_html=toc_html,
         body_html=body_html,
+        cite_box_html=cite_box_html,
         github_blob_url=github_blob_url,
         repo=GITHUB_REPO,
     )
