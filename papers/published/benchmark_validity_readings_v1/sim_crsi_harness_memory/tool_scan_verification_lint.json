@@ -1,7 +1,7 @@
 {
   "path": "README.md",
   "ok": true,
-  "gap_count": 1,
+  "gap_count": 2,
   "severe_gap_count": 0,
   "unattributed_quotes": [],
   "uncited_statistics": [
@@ -11,12 +11,19 @@
       "start": 2682,
       "end": 2685,
       "context": "g uses the prose statements of their margins, not a re-derivation of the chart's own bars, and does not claim to have independently recomputed Figure 3/4 from their raw numbers. The paper does not evaluate models from the assisting model's developer; its own Opus-evolved-harness source-RSI arm does, an"
+    },
+    {
+      "kind": "fraction_count",
+      "value": "100/165",
+      "start": 5834,
+      "end": 5841,
+      "context": "-task, 5-rollout split (Table 4: \"33 / 165\"), and pass@1 is a percentage over those 165 graded rollouts (eq. 4, Appendix B.3) \u2014 each rollout is worth 100/165 \u2248 0.606 points, fixed by the split size and not stated by the paper itself. The paired mean advantage, 2.36 points, is therefore \u2248 3.9 rollouts out o"
     }
   ],
   "disclaimer": {
     "present": true,
     "applicable": true,
-    "word_count": 2435,
+    "word_count": 3076,
     "min_word_count": 400,
     "gap": false
   },

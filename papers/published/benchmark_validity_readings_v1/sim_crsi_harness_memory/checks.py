@@ -58,3 +58,17 @@ print(f"\n  Recomputed paired t-statistic: t({n-1}) = {t_stat:.2f} (printed: t(9
 print(f"  Recomputed SD of deltas: {d_sd:.3f}, SE: {se:.3f}")
 ci_lo, ci_hi = d_mean - 2.262 * se, d_mean + 2.262 * se  # t critical value for df=9, 95%
 print(f"  Approx 95% CI (t_crit=2.262, df=9): [{ci_lo:.2f}, {ci_hi:.2f}] (printed: [1.05, 3.68])")
+print()
+
+# Table 4 | Coding target (TB4) held-out split: 33 tasks x 5 rollouts = 165.
+# Eq. (4), Appendix B.3: pass@1 = (100/n) * (1/5) * sum(y_ir), so each rollout
+# is worth 100/(n*5) points of the aggregate, fixed by n and the rollout count.
+held_out_tasks = 33
+rollouts_per_task = 5
+held_out_rollouts = held_out_tasks * rollouts_per_task
+points_per_rollout = 100 / held_out_rollouts
+rollout_equivalent = mean(deltas) / points_per_rollout
+print("Granularity check (Table 4 held-out split, applied to the Table 3 paired mean):")
+print(f"  Held-out set: {held_out_tasks} tasks x {rollouts_per_task} rollouts = {held_out_rollouts} rollouts (Table 4: '33 / 165')")
+print(f"  Points per rollout: 100 / {held_out_rollouts} = {points_per_rollout:.4f}")
+print(f"  {mean(deltas):.2f} points / {points_per_rollout:.4f} per rollout = {rollout_equivalent:.2f} rollouts (~3.9 of 165)")

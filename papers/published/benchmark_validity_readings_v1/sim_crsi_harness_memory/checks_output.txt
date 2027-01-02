@@ -16,3 +16,8 @@ Table 3 recomputation:
   Recomputed paired t-statistic: t(9) = 4.06 (printed: t(9) = 4.06)
   Recomputed SD of deltas: 1.842, SE: 0.582
   Approx 95% CI (t_crit=2.262, df=9): [1.05, 3.68] (printed: [1.05, 3.68])
+
+Granularity check (Table 4 held-out split, applied to the Table 3 paired mean):
+  Held-out set: 33 tasks x 5 rollouts = 165 rollouts (Table 4: '33 / 165')
+  Points per rollout: 100 / 165 = 0.6061
+  2.36 points / 0.6061 per rollout = 3.90 rollouts (~3.9 of 165)

@@ -61,6 +61,9 @@ QUOTES = [
     "we adopt RRSI",
     "s environments, seed harnesses,",
     "and evaluation interfaces",
+    "the same HS with",
+    "root causes only, omitting modifications, out",
+    "comes, and provenance",
 ]
 
 

@@ -48,5 +48,8 @@ Matches committed sha256 in README: True
   [OK] 'we adopt RRSI'
   [OK] 's environments, seed harnesses,'
   [OK] 'and evaluation interfaces'
+  [OK] 'the same HS with'
+  [OK] 'root causes only, omitting modifications, out'
+  [OK] 'comes, and provenance'
 
-48 of 48 quoted fragments found in the text layer.
+51 of 51 quoted fragments found in the text layer.
