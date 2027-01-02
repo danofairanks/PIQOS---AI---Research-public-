@@ -1,0 +1,35 @@
+{
+  "path": "../harness_learning_test_time_adaptation_v1.md",
+  "ok": true,
+  "gap_count": 2,
+  "severe_gap_count": 0,
+  "unattributed_quotes": [],
+  "uncited_statistics": [
+    {
+      "kind": "fraction_count",
+      "value": "4/8",
+      "start": 4582,
+      "end": 4585,
+      "context": "section on page 9, which was not shown to either blind model. Scored by hand against the same primary-source extraction used throughout this reading: 4/8 and 4/7 clean hits respectively (plus one partial for DeepSeek), with both models independently expecting a weight-updating comparison condition that"
+    },
+    {
+      "kind": "fraction_count",
+      "value": "4/7",
+      "start": 4590,
+      "end": 4593,
+      "context": "on page 9, which was not shown to either blind model. Scored by hand against the same primary-source extraction used throughout this reading: 4/8 and 4/7 clean hits respectively (plus one partial for DeepSeek), with both models independently expecting a weight-updating comparison condition that the pap"
+    }
+  ],
+  "disclaimer": {
+    "present": true,
+    "applicable": true,
+    "word_count": 3249,
+    "min_word_count": 400,
+    "gap": false
+  },
+  "sourcing": {
+    "has_sources_statement": true,
+    "has_framework_citation": false,
+    "has_end_sourcing": true
+  }
+}

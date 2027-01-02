@@ -1,0 +1,94 @@
+{
+  "deepseek/deepseek-v3.2": {
+    "id": "gen-1798916622-d8snVxSLijyICIc7iU0A",
+    "object": "chat.completion",
+    "created": 1798916622,
+    "model": "deepseek/deepseek-v3.2",
+    "provider": "DeepInfra",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "P1: The proposer model is a neural network, likely an encoder-decoder Transformer, that takes as input the current harness code and execution feedback (e.g., logs or scores) and outputs revised harness code as a sequence of tokens. (0.85)\n\nP2: The \"execution feedback\" used for training the proposer consists of, at minimum, a binary success/failure signal or a scalar reward derived from task performance metrics (e.g., accuracy or F1 score). (0.9)\n\nP3: The experimental evaluation compares harness learning against at least one baseline method that performs test-time adaptation via gradient-based fine-tuning of the solver model's parameters. (0.8)\n\nP4: The paper will include at least one ablation study removing the use of execution feedback during test-time adaptation, resulting in a performance drop. (0.75)\n\nP5: For the \"unseen tasks\" transfer experiment, the test tasks are from the same broad domain (e.g., reasoning, QA) as the training tasks but involve distinct formats or knowledge not seen during proposer training. (0.7)\n\nP6: The harness is represented as code in a specific, defined programming language or domain-specific language (DSL), and the paper will include examples of harness code before and after revision. (0.95)\n\nP7: The \"policies trained on individual revisions\" are a variant where the proposer is trained only on single-step revision data, whereas the \"revision sequences\" variant is trained on trajectories of multiple successive revisions; the paper will present separate results for these two training schemes. (0.9)\n\nP8: A stated limitation will be that harness learning is ineffective or degrades performance when the proposer model is significantly smaller or less capable than the solver model it is adapting. (0.6)",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 545,
+      "completion_tokens": 375,
+      "total_tokens": 920,
+      "cost": 0.0002842,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002842,
+        "upstream_inference_prompt_cost": 0.0001417,
+        "upstream_inference_completions_cost": 0.0001425
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "meta-llama/llama-4-maverick": {
+    "id": "gen-1798916637-z4ih50KHzbPpvW28w5vt",
+    "object": "chat.completion",
+    "created": 1798916637,
+    "model": "meta-llama/llama-4-maverick",
+    "provider": "Parasail",
+    "system_fingerprint": null,
+    "service_tier": null,
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Here are my predictions:\n\nP1. The proposer model is likely a neural network, given that it is trained with reinforcement learning and is used to revise harnesses. (0.8)\nP2. The paper will include a comparison between harness learning and other meta-learning or test-time adaptation methods that update model weights. (0.7)\nP3. The experiments on reasoning and multi-hop question answering will use existing benchmark datasets, such as those from the NLP or machine learning literature. (0.9)\nP4. The reinforcement learning algorithm used to train the proposer model is likely an off-policy method, such as Q-learning or a variant of it. (0.6)\nP5. The authors will analyze the types of harness revisions that the proposer model tends to propose, and discuss their relevance to the task at hand. (0.8)\nP6. The paper will discuss the computational cost of harness learning, particularly in comparison to other test-time adaptation methods. (0.7)\nP7. The results will show that harness learning is more effective for certain types of tasks or datasets than others. (0.8)\n\nI have made 7 predictions based on the title, author block, and abstract.",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 550,
+      "completion_tokens": 249,
+      "total_tokens": 799,
+      "cost": 0.0004415,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004415,
+        "upstream_inference_prompt_cost": 0.0001925,
+        "upstream_inference_completions_cost": 0.000249
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

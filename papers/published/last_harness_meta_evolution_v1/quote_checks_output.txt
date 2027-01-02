@@ -1,0 +1,26 @@
+PDF sha256: 7e2ca0b38d334f4ff10bbe30634c5fe50f2d3131aba75938ba8df4367a2bee73
+Matches committed sha256 in reading: True
+  [OK] 'Technical Report'
+  [OK] 'so that adapting an agent to a novel domain requires no human harness engineering at all'
+  [OK] 'painstaking'
+  [OK] 'expert-driven'
+  [OK] 'checklist of verifiable conditions the evaluator uses to judge completion'
+  [OK] 'automated prompt optimization methods such as LLM-AutoDiff (Yin & Wang, 2025)'
+  [OK] 'they do not address the full harness'
+  [OK] 'AdaL (SylphAI, 2026), Claude Code (Anthropic, 2025), and Codex (OpenAI, 2025) are harnesses for general-purpose software engineering'
+  [OK] 'The harness-based agents described in Section 2.1—AdaL, Claude Code, Codex, and OpAgent—can all be set as worker agents WH'
+  [OK] 'In the current system, Λ is designed by human engineers and remains fixed throughout the evolution process.'
+  [OK] 'Λ is designed by human engineers and remains fixed'
+  [OK] 'initial evolution blueprint Λ(0)'
+  [OK] 'Final performance: task pass rate after a fixed number of iterations'
+  [OK] 'well-optimized Λ(best)'
+  [OK] 'enable the harness evolution loop to rapidly adapt to any novel task—producing effective worker harnesses with fewer iterations and less compute than a manually designed harness evolution loop.'
+  [OK] 'We plan to follow up with empirical results on diverse workflows that have resisted easy automation even with state-of-the-art agents and harnesses'
+  [OK] 'empirical results on diverse workflows'
+  [OK] 'we will release a product built on the learned evolution blueprint Λ(best)'
+  [OK] 'product built on the learned evolution blueprint'
+  [OK] 'no harness engineering expertise required'
+  [OK] 'achieved state-of-the-art results on We'
+  [OK] 'are themselves products of highly intensive, specialized human engineering'
+
+22 of 22 quoted fragments found in the text layer.

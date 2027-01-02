@@ -1,0 +1,32 @@
+PDF sha256: 7e2ca0b38d334f4ff10bbe30634c5fe50f2d3131aba75938ba8df4367a2bee73
+Matches committed sha256 in reading: True
+
+'Technical Report' running-header count: 7 (expected 7, one per page)
+
+Empirical-result-marker scan (every match, with line number):
+  line 194: Reflector, and Summarizer into a multi-agent pipeline that achieved state-of-the-art results on We-
+  line 350: • Final performance: task pass rate after a fixed number of iterations.
+  2 line(s) matched.
+  Expected 2: one naming OpAgent's (cited related work's) WebArena result, one from S3.3's prospective list of metrics the evaluation protocol *would* measure -- neither is a number this paper itself reports.
+
+Reference list classification:
+  [company_blog] Anthropic, Claude code: Best practices for agentic coding (2025)
+  [preprint_non_peer_reviewed] Guo et al., OpAgent (arXiv:2602.13559, 2026)
+  [company_blog] Lopopolo, Harness engineering... (OpenAI Engineering Blog, 2026)
+  [company_blog] OpenAI, Introducing Codex (2025)
+  [company_blog] Rajasekaran, Harness design for long-running application development (Anthropic Engineering Blog, 2026)
+  [same_company_no_venue] SylphAI, AdaL: The self-evolving AI coding agent (2026)
+  [peer_reviewed_book] Thrun & Pratt, Learning to Learn (Springer, 1998)
+  [company_blog] Trivedy, The anatomy of an agent harness (LangChain Blog, 2026)
+  [self_citation_no_venue] Yin & Wang, LLM-AutoDiff (2025, no venue/identifier given)
+  [peer_reviewed_conference] Zhou et al., WebArena (ICLR, 2024)
+
+  Totals: {'company_blog': 5, 'preprint_non_peer_reviewed': 1, 'same_company_no_venue': 1, 'peer_reviewed_book': 1, 'self_citation_no_venue': 1, 'peer_reviewed_conference': 1}
+  10 references total; 5 company engineering blog posts, 2 same-company/self-citations with no independent venue, 2 peer-reviewed.
+
+Symbol-consistency check (Eq. 1 vs Algorithm 1 Require line vs Algorithm 2 body):
+  Eq. 1 line found: True -> '                                                 Λ = (WH , H(0) , V, E) itself across diverse tasks, learning a blueprint Λ(best)'
+  Algorithm 1 Require line found: True -> 'Require: Task t, Worker Agent WH , initial worker harness H(0) , Evaluator Agent V , Evolution'
+  Algorithm 2 inner-loop call line found: True -> ' 6:      Hi        , best scorei , historyi ← H ARNESS E VOLUTION L OOP(ti , Λ(j) , K) {Alg. 1}'
+
+Table 1 row check: 7 of 7 expected left-column cells found verbatim.

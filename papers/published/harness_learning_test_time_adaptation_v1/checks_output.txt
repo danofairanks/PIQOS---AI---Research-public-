@@ -1,0 +1,32 @@
+Table 9's own four aggregate rows, RL mean minus Teacher mean:
+  all 33                : RL 0.52 - Teacher 0.52 = +0.00
+  28 families           : RL 0.59 - Teacher 0.57 = +0.02
+  21 OOD families       : RL 0.62 - Teacher 0.56 = +0.06
+  27 teacher families   : RL 0.60 - Teacher 0.57 = +0.03
+
+Same rows, best-of-eight (oracle selection), RL minus Teacher:
+  all 33                : RL 0.72 - Teacher 0.84 = -0.12
+  28 families           : RL 0.79 - Teacher 0.86 = -0.07
+  21 OOD families       : RL 0.83 - Teacher 0.85 = -0.02
+  27 teacher families   : RL 0.81 - Teacher 0.86 = -0.05
+  (Paper's own text, Section 5.2: 'The teacher achieves higher scores under
+   oracle best-of-eight selection.' -- confirmed in all four rows above.)
+
+Appendix B.1, full 26-family unseen population (no exclusions):
+  RL 0.528 - Teacher 0.501 = +0.027
+
+Headline (21-family, abstract/Fig. 3) gap:  +0.060
+Full unseen-population (26-family) gap:     +0.027
+Ratio (headline gap / full-population gap): 2.22x
+
+The five families excluded from the 21-family headline set (Table 9 rows):
+  ab            : RL 0.16, Teacher 0.21 (Teacher ahead by +0.05)
+  knight_swap   : RL 0.08, Teacher 0.24 (Teacher ahead by +0.16)
+  letter_jumble : RL 0.34, Teacher 0.48 (Teacher ahead by +0.14)
+  modulo_grid   : RL 0.02, Teacher 0.14 (Teacher ahead by +0.12)
+  sokoban       : RL 0.03, Teacher 0.17 (Teacher ahead by +0.14)
+
+  Teacher ahead of RL on 5 of 5 excluded families (all 5).
+
+Single-step RL: mean over the 5 excluded families implied by (26-mean, 21-mean) = 0.142; directly averaging the 5 printed rows = 0.126
+Teacher: mean over the 5 excluded families implied by (26-mean, 21-mean) = 0.253; directly averaging the 5 printed rows = 0.248
